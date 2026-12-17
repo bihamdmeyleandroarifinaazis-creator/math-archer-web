@@ -1,0 +1,11 @@
+# Cache lokal Godot 4+
+.godot/
+
+# File hasil export build web
+builds/
+export/
+*.zip
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
