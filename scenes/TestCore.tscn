@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://chubaxka50sp0"]
+
+[sub_resource type="GDScript" id="GDScript_n2off"]
+script/source = "extends Node
+
+func _ready() -> void:
+	print(\"=== 1. TES MATH PARSER ===\")
+	var contoh_rumus: Array[String] = [
+		\"y = 2\",
+		\"4x + 4y = 16\",
+		\"y = x² - 3\",
+		\"x² + y² = 16\",
+		\"4x ++ 4y = 16\", # sengaja salah
+		\"y = x^3\",       # sengaja salah
+	]
+	for rumus in contoh_rumus:
+		var hasil := MathParser.parse_equation(rumus)
+		if hasil[\"valid\"]:
+			print(\"OK  | \", rumus, \" -> tipe: \", hasil[\"equation_type\"], \" | titik: \", hasil[\"points\"].size(), \" | awal: \", hasil[\"points\"][0])
+		else:
+			print(\"ERR | \", rumus, \" -> \", hasil[\"error\"])
+
+	print(\"\\n=== 2. TES GAME MANAGER & SAVE SYSTEM ===\")
+	SaveSystem.reset_save()
+	GameManager.start_level(1, false)
+	print(\"Level aktif: \", GameManager.current_level, \" | State: \", GameManager.current_state)
+	EventBus.level_won.emit()
+	print(\"Setelah menang -> State: \", GameManager.current_state, \" | Max level tersimpan: \", SaveSystem.get_max_unlocked_level())
+"
+
+[node name="TestCore" type="Node" unique_id=2023193270]
+script = SubResource("GDScript_n2off")
