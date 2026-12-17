@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ukdu3yhlj6hi"]
+
+[ext_resource type="Script" uid="uid://dsac74lbtt8us" path="res://scenes/gameplay/arrow.gd" id="1_04lui"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ffk3"]
+size = Vector2(24, 8)
+
+[node name="Arrow" type="Area2D" unique_id=1295848573]
+script = ExtResource("1_04lui")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2124085156]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968462814]
+shape = SubResource("RectangleShape2D_8ffk3")
