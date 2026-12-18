@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ukdu3yhlj6hi"]
 
 [ext_resource type="Script" uid="uid://dsac74lbtt8us" path="res://scenes/gameplay/arrow.gd" id="1_04lui"]
+[ext_resource type="Texture2D" uid="uid://clpjymc018me" path="res://assets/sprites/environment/anak panah.png" id="2_80tuv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ffk3"]
 size = Vector2(24, 8)
@@ -9,6 +10,8 @@ size = Vector2(24, 8)
 script = ExtResource("1_04lui")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2124085156]
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("2_80tuv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968462814]
 shape = SubResource("RectangleShape2D_8ffk3")

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dj0ac1cptv3ci"]
 
 [ext_resource type="Script" uid="uid://bgsiqx2f8iboa" path="res://scenes/gameplay/cartesian_grid.gd" id="1_nw47b"]
+[ext_resource type="PackedScene" uid="uid://ukdu3yhlj6hi" path="res://scenes/gameplay/arrow.tscn" id="2_fuuq5"]
 
 [node name="CartesianGrid" type="Node2D" unique_id=324718563]
 script = ExtResource("1_nw47b")
+arrow_scene = ExtResource("2_fuuq5")

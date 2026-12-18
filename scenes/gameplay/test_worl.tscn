@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b57wqcy1futnn"]
+
+[ext_resource type="Script" uid="uid://crfavtabx2tpr" path="res://scenes/gameplay/test_worl.gd" id="1_r3q3y"]
+[ext_resource type="PackedScene" uid="uid://4whyjh4b8ff6" path="res://scenes/gameplay/platform.tscn" id="1_v87bt"]
+[ext_resource type="PackedScene" uid="uid://n8h5p5emrw1o" path="res://scenes/gameplay/fall_zone.tscn" id="2_gaiiu"]
+[ext_resource type="PackedScene" uid="uid://dj0ac1cptv3ci" path="res://scenes/gameplay/cartesian_grid.tscn" id="3_vwy7x"]
+[ext_resource type="PackedScene" uid="uid://brxhwa550vvtm" path="res://scenes/gameplay/obstacle.tscn" id="4_r3q3y"]
+[ext_resource type="PackedScene" uid="uid://cngsi8ifatohy" path="res://scenes/gameplay/player.tscn" id="5_nn5ru"]
+[ext_resource type="PackedScene" uid="uid://c8fcyox8r8gry" path="res://scenes/gameplay/target.tscn" id="7_nn5ru"]
+[ext_resource type="PackedScene" uid="uid://b33myuj8ig2ve" path="res://scenes/ui/game_hud.tscn" id="8_qqy2b"]
+
+[node name="test world" type="Node2D" unique_id=1493601594]
+script = ExtResource("1_r3q3y")
+
+[node name="CartesianGrid" parent="." unique_id=324718563 instance=ExtResource("3_vwy7x")]
+
+[node name="FallZone" parent="." unique_id=999397272 instance=ExtResource("2_gaiiu")]
+position = Vector2(611, 726)
+
+[node name="Obstacle" parent="." unique_id=1081163029 instance=ExtResource("4_r3q3y")]
+position = Vector2(478, 386)
+padding_samping = 10.0
+padding_atas_bawah = 4.0
+
+[node name="Platform" parent="." unique_id=1330465579 instance=ExtResource("1_v87bt")]
+position = Vector2(271, 330)
+padding_samping = 6.0
+padding_atas = 8.0
+padding_bawah = 4.0
+
+[node name="Platform2" parent="." unique_id=580964623 instance=ExtResource("1_v87bt")]
+position = Vector2(115, 263)
+padding_samping = 6.0
+padding_atas = 8.0
+padding_bawah = 4.0
+
+[node name="Target" parent="." unique_id=1229044206 instance=ExtResource("7_nn5ru")]
+position = Vector2(604, 230)
+
+[node name="Player" parent="." unique_id=423217573 instance=ExtResource("5_nn5ru")]
+position = Vector2(268, 253)
+
+[node name="GameHUD" parent="." unique_id=1001618576 instance=ExtResource("8_qqy2b")]
