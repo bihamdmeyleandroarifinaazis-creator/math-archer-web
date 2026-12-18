@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b0kjyp62cyyp1" path="res://assets/sprites/ui/panel soal bg.png" id="1_x2kh2"]
 [ext_resource type="Texture2D" uid="uid://esjv16kb11or" path="res://assets/sprites/ui/input box.png" id="2_47ldv"]
 [ext_resource type="Script" uid="uid://b7ibda1fiyevs" path="res://scenes/ui/question_panel.gd" id="2_qs7l2"]
+[ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="3_qs7l2"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8ffk3"]
 content_margin_left = 0.0
@@ -10,6 +11,9 @@ content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
 texture = ExtResource("1_x2kh2")
+
+[sub_resource type="FontVariation" id="FontVariation_r3q3y"]
+base_font = ExtResource("3_qs7l2")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qbfot"]
 texture = ExtResource("2_47ldv")
@@ -36,6 +40,12 @@ theme_override_constants/separation = 4
 
 [node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1738048547]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.36862746, 0.21960784, 0.12941177, 1)
+theme_override_colors/font_outline_color = Color(0.7302169, 0.5510227, 0.17240825, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("FontVariation_r3q3y")
+text = "title"
+horizontal_alignment = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=6399391]
 custom_minimum_size = Vector2(0, 55)
@@ -46,6 +56,9 @@ size_flags_vertical = 3
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.36862746, 0.21960784, 0.12941177, 1)
+theme_override_fonts/font = ExtResource("3_qs7l2")
+text = "takonan e"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -59,4 +72,6 @@ placeholder_text = "4x + 4y =16"
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.79607844, 0.22745098, 0.3137255, 1)
+text = "erorrroro"
+horizontal_alignment = 1
 autowrap_mode = 3

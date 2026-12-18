@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c8fcyox8r8gry"]
+
+[ext_resource type="Texture2D" uid="uid://cfua58anp3lv4" path="res://assets/sprites/environment/target board .png" id="1_ctc6c"]
+[ext_resource type="Script" uid="uid://c21gxmw3p7dyw" path="res://scenes/gameplay/target.gd" id="1_fyucv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8ffk3"]
+radius = 22.0
+
+[node name="Target" type="Area2D" unique_id=912504298]
+script = ExtResource("1_fyucv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=692189327]
+texture = ExtResource("1_ctc6c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=303532957]
+shape = SubResource("CircleShape2D_8ffk3")

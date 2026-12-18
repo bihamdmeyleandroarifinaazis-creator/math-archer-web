@@ -5,11 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://b0kjyp62cyyp1" path="res://assets/sprites/ui/panel soal bg.png" id="2_20ki6"]
 [ext_resource type="Texture2D" uid="uid://cv4iuib8h0sbt" path="res://assets/sprites/ui/btn up.png" id="2_sd8kv"]
 [ext_resource type="Texture2D" uid="uid://d0g0sytw4fx6t" path="res://assets/sprites/ui/btn down.png" id="3_1ryph"]
-[ext_resource type="Script" uid="uid://b7ibda1fiyevs" path="res://scenes/ui/question_panel.gd" id="3_n5j44"]
 [ext_resource type="Texture2D" uid="uid://bwfg4htlntumf" path="res://assets/sprites/ui/btn left.png" id="4_j6s3p"]
 [ext_resource type="PackedScene" uid="uid://cv4lmx5d5f1xb" path="res://scenes/ui/math_keypad.tscn" id="4_x6mpk"]
 [ext_resource type="Texture2D" uid="uid://d36ausjwvm77v" path="res://assets/sprites/ui/btn right.png" id="5_6ns2j"]
-[ext_resource type="Script" uid="uid://bjsnlbr026o0k" path="res://scenes/ui/math_keypad.gd" id="5_ehshv"]
 [ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="6_j2336"]
 [ext_resource type="Texture2D" uid="uid://cgoswtt04ty2l" path="res://assets/sprites/ui/btn pouse.png" id="7_1ryph"]
 [ext_resource type="Texture2D" uid="uid://cgs71xxbpuoyf" path="res://assets/sprites/ui/btn home.png" id="8_j6s3p"]
@@ -32,6 +30,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
 [node name="DPadContainer" type="Control" parent="RootControl" unique_id=1293868116]
@@ -125,13 +125,9 @@ texture_normal = ExtResource("8_j6s3p")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="QuestionPanel" type="PanelContainer" parent="RootControl/RightPanel/MarginContainer/VBoxContainer" unique_id=355179946 instance=ExtResource("1_acb04")]
-custom_minimum_size = Vector2(368, 230)
+[node name="QuestionPanel" parent="RootControl/RightPanel/MarginContainer/VBoxContainer" unique_id=355179946 instance=ExtResource("1_acb04")]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_8ffk3")
-script = ExtResource("3_n5j44")
 
-[node name="MathKeypad" type="VBoxContainer" parent="RootControl/RightPanel/MarginContainer/VBoxContainer" unique_id=1900244532 instance=ExtResource("4_x6mpk")]
-custom_minimum_size = Vector2(368, 0)
+[node name="MathKeypad" parent="RootControl/RightPanel/MarginContainer/VBoxContainer" unique_id=1900244532 instance=ExtResource("4_x6mpk")]
 layout_mode = 2
-script = ExtResource("5_ehshv")

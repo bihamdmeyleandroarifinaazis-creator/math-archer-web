@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://n8h5p5emrw1o"]
+
+[ext_resource type="Script" uid="uid://dojgn5w0m6mru" path="res://scenes/gameplay/fall_zone.gd" id="1_j08sq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ffk3"]
+
+[node name="FallZone" type="Area2D" unique_id=999397272]
+script = ExtResource("1_j08sq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=301655273]
+shape = SubResource("RectangleShape2D_8ffk3")

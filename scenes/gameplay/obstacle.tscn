@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://brxhwa550vvtm"]
+
+[ext_resource type="Script" uid="uid://c8n67bpq2aisf" path="res://scenes/gameplay/obstacle.gd" id="1_02x7v"]
+[ext_resource type="Texture2D" uid="uid://6s5ufcpxmkuh" path="res://assets/sprites/environment/halangan.png" id="2_bmr32"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_02x7v"]
+resource_local_to_scene = true
+size = Vector2(36, 192)
+
+[node name="Obstacle" type="StaticBody2D" unique_id=1081163029]
+script = ExtResource("1_02x7v")
+
+[node name="Visual" type="NinePatchRect" parent="." unique_id=1792183682]
+offset_left = -20.0
+offset_top = -120.0
+offset_right = 20.0
+offset_bottom = 120.0
+texture = ExtResource("2_bmr32")
+region_rect = Rect2(208, 176, 625, 3777)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=41797165]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_02x7v")
