@@ -1,0 +1,327 @@
+[gd_scene format=3 uid="uid://cv4lmx5d5f1xb"]
+
+[ext_resource type="Script" uid="uid://bjsnlbr026o0k" path="res://scenes/ui/math_keypad.gd" id="1_6mt0h"]
+[ext_resource type="Texture2D" uid="uid://calnxdphps78n" path="res://assets/sprites/ui/btn key normal.png" id="1_x3exn"]
+[ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="2_7lqfw"]
+[ext_resource type="Texture2D" uid="uid://cpm02j07i3nb8" path="res://assets/sprites/ui/btn key press.png" id="2_rpnfn"]
+[ext_resource type="Texture2D" uid="uid://bocc548utbn47" path="res://assets/sprites/ui/btn.png" id="3_j3keg"]
+[ext_resource type="Texture2D" uid="uid://cx801ke2q4fvv" path="res://assets/sprites/ui/btn shoot.png" id="3_ld3rk"]
+[ext_resource type="Texture2D" uid="uid://bpflkuqkxu1f2" path="res://assets/sprites/ui/btn presss.png" id="5_7lqfw"]
+[ext_resource type="Texture2D" uid="uid://esjv16kb11or" path="res://assets/sprites/ui/input box.png" id="8_j3keg"]
+
+[sub_resource type="FontVariation" id="FontVariation_24c26"]
+base_font = ExtResource("2_7lqfw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qbfot"]
+texture = ExtResource("3_j3keg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y3bpi"]
+texture = ExtResource("2_rpnfn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6mt0h"]
+texture = ExtResource("5_7lqfw")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cflca"]
+load_path = "res://.godot/imported/btn.png-bd45f8e557a11a14120cb3da42c1eaa8.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_70kkb"]
+texture = SubResource("CompressedTexture2D_cflca")
+modulate_color = Color(0.7490196, 0.27450982, 0.3254902, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rk1nu"]
+load_path = "res://.godot/imported/btn.png-bd45f8e557a11a14120cb3da42c1eaa8.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ws3my"]
+texture = SubResource("CompressedTexture2D_rk1nu")
+modulate_color = Color(0.7357484, 0.32664263, 0.30109346, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_24c26"]
+texture = ExtResource("1_x3exn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_74rit"]
+texture = ExtResource("2_rpnfn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j3keg"]
+texture = ExtResource("5_7lqfw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u4x7b"]
+texture = ExtResource("3_ld3rk")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cflca"]
+texture = ExtResource("8_j3keg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rk1nu"]
+texture = ExtResource("3_ld3rk")
+
+[node name="MathKeypad" type="VBoxContainer" unique_id=1900244532]
+custom_minimum_size = Vector2(368, 0)
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_6mt0h")
+
+[node name="KeysGrid" type="GridContainer" parent="." unique_id=1880113084]
+layout_mode = 2
+columns = 4
+
+[node name="Btn1" type="Button" parent="KeysGrid" unique_id=993165019]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "1"
+
+[node name="Btn2" type="Button" parent="KeysGrid" unique_id=1546930141]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "2"
+
+[node name="Btn3" type="Button" parent="KeysGrid" unique_id=741015736]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "3"
+
+[node name="BtnDel" type="Button" parent="KeysGrid" unique_id=812077545]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.9318104, 0.720331, 0.59655666, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_70kkb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "DEL"
+
+[node name="Btn4" type="Button" parent="KeysGrid" unique_id=482087016]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "4"
+
+[node name="Btn5" type="Button" parent="KeysGrid" unique_id=643255864]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "5"
+
+[node name="Btn6" type="Button" parent="KeysGrid" unique_id=1701102370]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "6
+"
+
+[node name="BtnClear" type="Button" parent="KeysGrid" unique_id=1873053069]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.93333334, 0.72156864, 0.59607846, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_ws3my")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "clear"
+
+[node name="Btn7" type="Button" parent="KeysGrid" unique_id=413546759]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "7"
+
+[node name="Btn8" type="Button" parent="KeysGrid" unique_id=1259168371]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "8"
+
+[node name="Btn9" type="Button" parent="KeysGrid" unique_id=2001703534]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "9"
+
+[node name="BtnPlus" type="Button" parent="KeysGrid" unique_id=16426493]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "+"
+
+[node name="Btn0" type="Button" parent="KeysGrid" unique_id=681217322]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "0"
+
+[node name="BtnDot" type="Button" parent="KeysGrid" unique_id=1957551582]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "."
+
+[node name="BtnSlash" type="Button" parent="KeysGrid" unique_id=1671568241]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "/"
+
+[node name="BtnMinus" type="Button" parent="KeysGrid" unique_id=1091263043]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "-"
+
+[node name="BtnX" type="Button" parent="KeysGrid" unique_id=505116015]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "X"
+
+[node name="BtnX2" type="Button" parent="KeysGrid" unique_id=50625362]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "X²"
+
+[node name="BtnY" type="Button" parent="KeysGrid" unique_id=1069569469]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "Y"
+
+[node name="BtnY2" type="Button" parent="KeysGrid" unique_id=567418408]
+custom_minimum_size = Vector2(86, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.35042974, 0.19737723, 0.09924879, 1)
+theme_override_fonts/font = SubResource("FontVariation_24c26")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_y3bpi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mt0h")
+text = "Y²"
+
+[node name="BottomRow" type="HBoxContainer" parent="." unique_id=821800092]
+layout_mode = 2
+
+[node name="BtnEqual" type="Button" parent="BottomRow" unique_id=1680195697]
+custom_minimum_size = Vector2(86, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34901962, 0.19607843, 0.09803922, 1)
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxTexture_24c26")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_74rit")
+theme_override_styles/hover = SubResource("StyleBoxTexture_j3keg")
+text = "="
+
+[node name="BtnTembak" type="Button" parent="BottomRow" unique_id=2137131421]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_u4x7b")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cflca")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rk1nu")

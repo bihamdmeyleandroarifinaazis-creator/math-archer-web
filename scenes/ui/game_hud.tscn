@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://b33myuj8ig2ve"]
+
+[ext_resource type="PackedScene" uid="uid://1758tv0wdfn7" path="res://scenes/ui/question_panel.tscn" id="1_acb04"]
+[ext_resource type="Script" uid="uid://gfev0qst41i2" path="res://scenes/ui/game_hud.gd" id="1_tldsg"]
+[ext_resource type="Texture2D" uid="uid://b0kjyp62cyyp1" path="res://assets/sprites/ui/panel soal bg.png" id="2_20ki6"]
+[ext_resource type="Texture2D" uid="uid://cv4iuib8h0sbt" path="res://assets/sprites/ui/btn up.png" id="2_sd8kv"]
+[ext_resource type="Texture2D" uid="uid://d0g0sytw4fx6t" path="res://assets/sprites/ui/btn down.png" id="3_1ryph"]
+[ext_resource type="Script" uid="uid://b7ibda1fiyevs" path="res://scenes/ui/question_panel.gd" id="3_n5j44"]
+[ext_resource type="Texture2D" uid="uid://bwfg4htlntumf" path="res://assets/sprites/ui/btn left.png" id="4_j6s3p"]
+[ext_resource type="PackedScene" uid="uid://cv4lmx5d5f1xb" path="res://scenes/ui/math_keypad.tscn" id="4_x6mpk"]
+[ext_resource type="Texture2D" uid="uid://d36ausjwvm77v" path="res://assets/sprites/ui/btn right.png" id="5_6ns2j"]
+[ext_resource type="Script" uid="uid://bjsnlbr026o0k" path="res://scenes/ui/math_keypad.gd" id="5_ehshv"]
+[ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="6_j2336"]
+[ext_resource type="Texture2D" uid="uid://cgoswtt04ty2l" path="res://assets/sprites/ui/btn pouse.png" id="7_1ryph"]
+[ext_resource type="Texture2D" uid="uid://cgs71xxbpuoyf" path="res://assets/sprites/ui/btn home.png" id="8_j6s3p"]
+
+[sub_resource type="FontVariation" id="FontVariation_tldsg"]
+base_font = ExtResource("6_j2336")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8ffk3"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = ExtResource("2_20ki6")
+
+[node name="GameHUD" type="CanvasLayer" unique_id=1001618576]
+script = ExtResource("1_tldsg")
+
+[node name="RootControl" type="Control" parent="." unique_id=483252796]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="DPadContainer" type="Control" parent="RootControl" unique_id=1293868116]
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 516.0
+offset_right = 204.0
+offset_bottom = 696.0
+
+[node name="BtnUp" type="TextureButton" parent="RootControl/DPadContainer" unique_id=634762691]
+layout_mode = 0
+offset_left = 62.0
+offset_right = 122.0
+offset_bottom = 60.0
+scale = Vector2(1.1, 1.1)
+texture_normal = ExtResource("2_sd8kv")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnDown" type="TextureButton" parent="RootControl/DPadContainer" unique_id=1291757950]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 124.0
+offset_right = 118.0
+offset_bottom = 180.0
+scale = Vector2(1.27, 1.27)
+texture_normal = ExtResource("3_1ryph")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnLeft" type="TextureButton" parent="RootControl/DPadContainer" unique_id=1889180823]
+layout_mode = 0
+offset_top = 69.0
+offset_right = 56.0
+offset_bottom = 125.0
+texture_normal = ExtResource("4_j6s3p")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnRight" type="TextureButton" parent="RootControl/DPadContainer" unique_id=1654408842]
+layout_mode = 0
+offset_left = 124.0
+offset_top = 62.0
+offset_right = 180.0
+offset_bottom = 118.0
+scale = Vector2(1.27, 1.27)
+texture_normal = ExtResource("5_6ns2j")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="RightPanel" type="PanelContainer" parent="RootControl" unique_id=5042540]
+layout_mode = 0
+offset_left = 880.0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="MarginContainer" type="MarginContainer" parent="RootControl/RightPanel" unique_id=44245249]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RootControl/RightPanel/MarginContainer" unique_id=1353553872]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TopBar" type="HBoxContainer" parent="RootControl/RightPanel/MarginContainer/VBoxContainer" unique_id=984594100]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HudTitle" type="Label" parent="RootControl/RightPanel/MarginContainer/VBoxContainer/TopBar" unique_id=1388750563]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = SubResource("FontVariation_tldsg")
+theme_override_font_sizes/font_size = 26
+text = "MATH ARCHER"
+vertical_alignment = 1
+
+[node name="BtnPause" type="TextureButton" parent="RootControl/RightPanel/MarginContainer/VBoxContainer/TopBar" unique_id=1388201271]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture_normal = ExtResource("7_1ryph")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnHome" type="TextureButton" parent="RootControl/RightPanel/MarginContainer/VBoxContainer/TopBar" unique_id=739941081]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture_normal = ExtResource("8_j6s3p")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="QuestionPanel" type="PanelContainer" parent="RootControl/RightPanel/MarginContainer/VBoxContainer" unique_id=355179946 instance=ExtResource("1_acb04")]
+custom_minimum_size = Vector2(368, 230)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_8ffk3")
+script = ExtResource("3_n5j44")
+
+[node name="MathKeypad" type="VBoxContainer" parent="RootControl/RightPanel/MarginContainer/VBoxContainer" unique_id=1900244532 instance=ExtResource("4_x6mpk")]
+custom_minimum_size = Vector2(368, 0)
+layout_mode = 2
+script = ExtResource("5_ehshv")
