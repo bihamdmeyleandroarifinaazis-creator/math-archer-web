@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://bdilon5x4h0wx"]
+
+[ext_resource type="Script" uid="uid://ckerm0l64uw6h" path="res://scenes/ui/game_over_overlay.gd" id="1_uq0tq"]
+[ext_resource type="Texture2D" uid="uid://r8xcsntbupms" path="res://assets/sprites/ui/panel hud bg.png" id="2_wsn6u"]
+[ext_resource type="Texture2D" uid="uid://dcxqgtprr7c03" path="res://assets/sprites/ui/lose.png" id="3_g7io2"]
+[ext_resource type="FontFile" uid="uid://dxw434epq87ph" path="res://assets/fonts/Skranji-Bold.ttf" id="4_1oavw"]
+[ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="5_cc1ga"]
+[ext_resource type="Texture2D" uid="uid://cri5ybwaqmjia" path="res://assets/sprites/ui/slide bar.png" id="6_i3ucb"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eulkf"]
+texture = ExtResource("2_wsn6u")
+expand_margin_top = 77.0
+expand_margin_bottom = 77.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c63xx"]
+texture = ExtResource("6_i3ucb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vl64w"]
+texture = ExtResource("6_i3ucb")
+
+[node name="GameOverOverlay" type="CanvasLayer" unique_id=1664659005]
+process_mode = 3
+layer = 20
+script = ExtResource("1_uq0tq")
+
+[node name="DimBackground" type="ColorRect" parent="." unique_id=242723549]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.65)
+
+[node name="CenterContainer" type="CenterContainer" parent="DimBackground" unique_id=783149917]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelCard" type="PanelContainer" parent="DimBackground/CenterContainer" unique_id=1287813813]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 380)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_eulkf")
+
+[node name="MarginContainer" type="MarginContainer" parent="DimBackground/CenterContainer/PanelCard" unique_id=2073458334]
+layout_mode = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 34
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 34
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DimBackground/CenterContainer/PanelCard/MarginContainer" unique_id=1852403882]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="GameOverIcon" type="TextureRect" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=1448432259]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+texture = ExtResource("3_g7io2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=627146048]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8666667, 0.35686275, 0.2509804, 1)
+theme_override_fonts/font = ExtResource("4_1oavw")
+theme_override_font_sizes/font_size = 28
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=2077225249]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.49411765, 0.3254902, 0.20784314, 1)
+theme_override_fonts/font = ExtResource("5_cc1ga")
+text = "Jangan menyerah! Ayo coba sekali lagi."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnRetry" type="Button" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=1321381315]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.24313726, 0.14901961, 0.08627451, 1)
+theme_override_fonts/font = ExtResource("5_cc1ga")
+theme_override_styles/normal = SubResource("StyleBoxTexture_c63xx")
+text = "COBA LAGI"
+
+[node name="BtnMainMenu" type="Button" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=1345587347]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.24313726, 0.14901961, 0.08627451, 1)
+theme_override_fonts/font = ExtResource("5_cc1ga")
+theme_override_styles/normal = SubResource("StyleBoxTexture_vl64w")
+text = "MAIN MENU"

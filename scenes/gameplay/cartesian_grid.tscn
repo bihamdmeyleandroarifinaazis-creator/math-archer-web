@@ -1,8 +1,18 @@
 [gd_scene format=3 uid="uid://dj0ac1cptv3ci"]
 
 [ext_resource type="Script" uid="uid://bgsiqx2f8iboa" path="res://scenes/gameplay/cartesian_grid.gd" id="1_nw47b"]
-[ext_resource type="PackedScene" uid="uid://ukdu3yhlj6hi" path="res://scenes/gameplay/arrow.tscn" id="2_fuuq5"]
+[ext_resource type="PackedScene" uid="uid://ukdu3yhlj6hi" path="res://scenes/gameplay/Arrow.tscn" id="2_fuuq5"]
+[ext_resource type="Texture2D" uid="uid://c3rpnrg1kaoyf" path="res://assets/sprites/ui/latar.jpeg" id="2_w0wl6"]
+[ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="3_0f5i5"]
 
 [node name="CartesianGrid" type="Node2D" unique_id=324718563]
 script = ExtResource("1_nw47b")
+background_texture = ExtResource("2_w0wl6")
+overlay_kabut_color = Color(0, 0, 0, 0.5529412)
+grid_color = Color(1, 1, 1, 0.23137255)
+axis_color = Color(1, 1, 1, 1)
+custom_font = ExtResource("3_0f5i5")
+label_color = Color(1, 1, 1, 1)
+label_outline_color = Color(0, 0, 0, 0.9019608)
 arrow_scene = ExtResource("2_fuuq5")
+preview_line_color = Color(0.6660128, 0.37353554, 0.1998466, 0.9019608)

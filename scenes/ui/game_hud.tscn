@@ -8,9 +8,21 @@
 [ext_resource type="Texture2D" uid="uid://bwfg4htlntumf" path="res://assets/sprites/ui/btn left.png" id="4_j6s3p"]
 [ext_resource type="PackedScene" uid="uid://cv4lmx5d5f1xb" path="res://scenes/ui/math_keypad.tscn" id="4_x6mpk"]
 [ext_resource type="Texture2D" uid="uid://d36ausjwvm77v" path="res://assets/sprites/ui/btn right.png" id="5_6ns2j"]
+[ext_resource type="Texture2D" uid="uid://cpgronowwhpvs" path="res://assets/sprites/ui/Gemini_Generated_Image_5e50fd9093a6404a-Photoroom.png" id="6_6ns2j"]
 [ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="6_j2336"]
 [ext_resource type="Texture2D" uid="uid://cgoswtt04ty2l" path="res://assets/sprites/ui/btn pouse.png" id="7_1ryph"]
 [ext_resource type="Texture2D" uid="uid://cgs71xxbpuoyf" path="res://assets/sprites/ui/btn home.png" id="8_j6s3p"]
+[ext_resource type="PackedScene" uid="uid://cknxpsw47vxnq" path="res://scenes/ui/pause_overlay.tscn" id="13_j2336"]
+[ext_resource type="PackedScene" uid="uid://bdilon5x4h0wx" path="res://scenes/ui/game_over_overlay.tscn" id="14_kgd86"]
+[ext_resource type="PackedScene" uid="uid://blrhoj272s58i" path="res://scenes/ui/game_win_overlay.tscn" id="15_81w0g"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r3q3y"]
+texture = ExtResource("6_6ns2j")
+expand_margin_left = 75.0
+expand_margin_top = 97.0
+expand_margin_right = 60.0
+expand_margin_bottom = 87.0
+modulate_color = Color(0.56125283, 0.5406941, 0.52926546, 1)
 
 [sub_resource type="FontVariation" id="FontVariation_tldsg"]
 base_font = ExtResource("6_j2336")
@@ -43,15 +55,17 @@ offset_bottom = 696.0
 
 [node name="BtnUp" type="TextureButton" parent="RootControl/DPadContainer" unique_id=634762691]
 layout_mode = 0
-offset_left = 62.0
-offset_right = 122.0
-offset_bottom = 60.0
+offset_left = 717.0
+offset_top = 107.0
+offset_right = 777.0
+offset_bottom = 167.0
 scale = Vector2(1.1, 1.1)
 texture_normal = ExtResource("2_sd8kv")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="BtnDown" type="TextureButton" parent="RootControl/DPadContainer" unique_id=1291757950]
+visible = false
 layout_mode = 0
 offset_left = 62.0
 offset_top = 124.0
@@ -64,19 +78,20 @@ stretch_mode = 5
 
 [node name="BtnLeft" type="TextureButton" parent="RootControl/DPadContainer" unique_id=1889180823]
 layout_mode = 0
-offset_top = 69.0
-offset_right = 56.0
-offset_bottom = 125.0
+offset_left = 20.0
+offset_top = 112.0
+offset_right = 76.0
+offset_bottom = 168.0
 texture_normal = ExtResource("4_j6s3p")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="BtnRight" type="TextureButton" parent="RootControl/DPadContainer" unique_id=1654408842]
 layout_mode = 0
-offset_left = 124.0
-offset_top = 62.0
-offset_right = 180.0
-offset_bottom = 118.0
+offset_left = 77.00001
+offset_top = 103.0
+offset_right = 133.0
+offset_bottom = 159.0
 scale = Vector2(1.27, 1.27)
 texture_normal = ExtResource("5_6ns2j")
 ignore_texture_size = true
@@ -87,6 +102,7 @@ layout_mode = 0
 offset_left = 880.0
 offset_right = 1280.0
 offset_bottom = 720.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_r3q3y")
 
 [node name="MarginContainer" type="MarginContainer" parent="RootControl/RightPanel" unique_id=44245249]
 layout_mode = 2
@@ -131,3 +147,9 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_8ffk3")
 
 [node name="MathKeypad" parent="RootControl/RightPanel/MarginContainer/VBoxContainer" unique_id=1900244532 instance=ExtResource("4_x6mpk")]
 layout_mode = 2
+
+[node name="PauseOverlay" parent="." unique_id=1717845510 instance=ExtResource("13_j2336")]
+
+[node name="GameOverOverlay" parent="." unique_id=1664659005 instance=ExtResource("14_kgd86")]
+
+[node name="GameWinOverlay" parent="." unique_id=875480428 instance=ExtResource("15_81w0g")]

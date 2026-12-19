@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://cknxpsw47vxnq"]
+
+[ext_resource type="Script" uid="uid://dpi3e0885dsil" path="res://scenes/ui/pause_overlay.gd" id="1_7oarj"]
+[ext_resource type="Texture2D" uid="uid://bdylnuhrgqek" path="res://assets/sprites/ui/teksboks.png" id="2_e5751"]
+[ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="3_f8idx"]
+[ext_resource type="Texture2D" uid="uid://calnxdphps78n" path="res://assets/sprites/ui/btn key normal.png" id="4_7togo"]
+[ext_resource type="Texture2D" uid="uid://bpflkuqkxu1f2" path="res://assets/sprites/ui/btn presss.png" id="5_d6joe"]
+[ext_resource type="Texture2D" uid="uid://cpm02j07i3nb8" path="res://assets/sprites/ui/btn key press.png" id="6_sy4y3"]
+[ext_resource type="Texture2D" uid="uid://co4o205rph212" path="res://assets/sprites/ui/lanjut.png" id="7_4dvs4"]
+[ext_resource type="Texture2D" uid="uid://cri5ybwaqmjia" path="res://assets/sprites/ui/slide bar.png" id="8_ftbp8"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_88f2f"]
+texture = ExtResource("2_e5751")
+expand_margin_left = 106.0
+expand_margin_top = 10.0
+expand_margin_right = 106.0
+expand_margin_bottom = 87.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2gcfb"]
+texture = ExtResource("4_7togo")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nowtg"]
+texture = ExtResource("5_d6joe")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4mayu"]
+texture = ExtResource("6_sy4y3")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hmgpa"]
+texture = ExtResource("7_4dvs4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5nx8c"]
+texture = ExtResource("7_4dvs4")
+modulate_color = Color(0.15199637, 0.15199634, 0.15199634, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g385o"]
+texture = ExtResource("7_4dvs4")
+modulate_color = Color(0.32201052, 0.30450317, 0.28939527, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pm0n0"]
+texture = ExtResource("8_ftbp8")
+texture_margin_left = 29.0
+texture_margin_right = 29.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dwf47"]
+texture = ExtResource("8_ftbp8")
+texture_margin_left = 29.0
+texture_margin_right = 29.0
+
+[node name="PauseOverlay" type="CanvasLayer" unique_id=1717845510]
+process_mode = 3
+layer = 20
+script = ExtResource("1_7oarj")
+
+[node name="DimBackground" type="ColorRect" parent="." unique_id=2120288428]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.65)
+
+[node name="CenterContainer" type="CenterContainer" parent="DimBackground" unique_id=1042963357]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -53.0
+
+[node name="PanelCard" type="PanelContainer" parent="DimBackground/CenterContainer" unique_id=1272601305]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 420)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_88f2f")
+
+[node name="MarginContainer" type="MarginContainer" parent="DimBackground/CenterContainer/PanelCard" unique_id=1293482291]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 34
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 34
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DimBackground/CenterContainer/PanelCard/MarginContainer" unique_id=1320650322]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BadgeIcon" type="TextureRect" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=2018980065]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=876183850]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3764706, 0.23921569, 0.13725491, 1)
+theme_override_fonts/font = ExtResource("3_f8idx")
+theme_override_font_sizes/font_size = 26
+text = "PERMAINAN DIJEDA"
+horizontal_alignment = 1
+
+[node name="SoundRow" type="HBoxContainer" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=64631056]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SoundLabel" type="Label" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer/SoundRow" unique_id=683339478]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3764706, 0.23921569, 0.13725491, 1)
+theme_override_fonts/font = ExtResource("3_f8idx")
+text = "Suara"
+
+[node name="VolumeSlider" type="HSlider" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer/SoundRow" unique_id=1820038702]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 0
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="BtnMute" type="Button" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer/SoundRow" unique_id=744962386]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 34)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.3764706, 0.23921569, 0.13725491, 1)
+theme_override_fonts/font = ExtResource("3_f8idx")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxTexture_2gcfb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_nowtg")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4mayu")
+text = "ON"
+
+[node name="BtnResume" type="Button" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=2106316320]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_hmgpa")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5nx8c")
+theme_override_styles/hover = SubResource("StyleBoxTexture_g385o")
+
+[node name="BtnRestart" type="Button" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=1566486843]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.30980393, 0.18431373, 0.101960786, 1)
+theme_override_fonts/font = ExtResource("3_f8idx")
+theme_override_styles/normal = SubResource("StyleBoxTexture_pm0n0")
+text = "ULANGI LEVEL"
+
+[node name="BtnMainMenu" type="Button" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=1145145120]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.30588236, 0.18039216, 0.101960786, 1)
+theme_override_fonts/font = ExtResource("3_f8idx")
+theme_override_styles/normal = SubResource("StyleBoxTexture_dwf47")
+text = "MAIN MENU"
