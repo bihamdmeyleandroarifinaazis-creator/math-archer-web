@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b0kjyp62cyyp1" path="res://assets/sprites/ui/panel soal bg.png" id="1_x2kh2"]
 [ext_resource type="Texture2D" uid="uid://esjv16kb11or" path="res://assets/sprites/ui/input box.png" id="2_47ldv"]
 [ext_resource type="Script" uid="uid://b7ibda1fiyevs" path="res://scenes/ui/question_panel.gd" id="2_qs7l2"]
+[ext_resource type="FontFile" uid="uid://dxw434epq87ph" path="res://assets/fonts/Skranji-Bold.ttf" id="3_4c2hd"]
 [ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="3_qs7l2"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8ffk3"]
@@ -13,7 +14,7 @@ content_margin_bottom = 0.0
 texture = ExtResource("1_x2kh2")
 
 [sub_resource type="FontVariation" id="FontVariation_r3q3y"]
-base_font = ExtResource("3_qs7l2")
+base_font = ExtResource("3_4c2hd")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qbfot"]
 texture = ExtResource("2_47ldv")
@@ -29,10 +30,10 @@ script = ExtResource("2_qs7l2")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=389082278]
 layout_mode = 2
-theme_override_constants/margin_left = 38
-theme_override_constants/margin_top = 55
-theme_override_constants/margin_right = 38
-theme_override_constants/margin_bottom = 57
+theme_override_constants/margin_left = 49
+theme_override_constants/margin_top = 65
+theme_override_constants/margin_right = 49
+theme_override_constants/margin_bottom = 65
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=635962329]
 layout_mode = 2
@@ -40,8 +41,8 @@ theme_override_constants/separation = 4
 
 [node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1738048547]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.36862746, 0.21960784, 0.12941177, 1)
-theme_override_colors/font_outline_color = Color(0.7302169, 0.5510227, 0.17240825, 1)
+theme_override_colors/font_color = Color(0.5686275, 0.36862746, 0.20784314, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
 theme_override_constants/outline_size = 6
 theme_override_fonts/font = SubResource("FontVariation_r3q3y")
 text = "title"
@@ -58,6 +59,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.36862746, 0.21960784, 0.12941177, 1)
 theme_override_fonts/font = ExtResource("3_qs7l2")
+theme_override_font_sizes/font_size = 14
 text = "takonan e"
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -66,12 +68,14 @@ autowrap_mode = 3
 custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_qbfot")
-placeholder_text = "4x + 4y =16"
+placeholder_text = "ax + by = c"
 
 [node name="ErrorLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1831916383]
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.79607844, 0.22745098, 0.3137255, 1)
+theme_override_fonts/font = ExtResource("3_qs7l2")
+theme_override_font_sizes/font_size = 13
 text = "erorrroro"
 horizontal_alignment = 1
 autowrap_mode = 3

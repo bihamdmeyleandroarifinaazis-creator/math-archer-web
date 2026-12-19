@@ -1,74 +1,178 @@
+@tool
 extends Node2D
 
 const DEFAULT_ARROW_SCENE_PATH: String = "res://scenes/gameplay/arrow.tscn"
 const FALLBACK_ARROW_SCENE_PATH: String = "res://scenes/gameplay/Arrow.tscn"
 
-@export var origin: Vector2 = Vector2(440, 360)
-@export var grid_size: float = 40.0
-@export var x_min: int = -9
-@export var x_max: int = 9
-@export var y_min: int = -7
-@export var y_max: int = 7
+@export_group("Ukuran & Skala Grid")
+@export var area_size: Vector2 = Vector2(880, 720):
+	set(v): area_size = v; queue_redraw()
+@export var origin: Vector2 = Vector2(440, 360):
+	set(v): origin = v; queue_redraw()
+@export var grid_size: float = 40.0:
+	set(v): grid_size = v; queue_redraw()
+@export var x_min: int = -9:
+	set(v): x_min = v; queue_redraw()
+@export var x_max: int = 9:
+	set(v): x_max = v; queue_redraw()
+@export var y_min: int = -7:
+	set(v): y_min = v; queue_redraw()
+@export var y_max: int = 7:
+	set(v): y_max = v; queue_redraw()
 
+@export_group("Background Area Bermain")
+## Matikan jika ingin menaruh Node background/animasi sendiri di belakang CartesianGrid
+@export var tampilkan_background: bool = true:
+	set(v): tampilkan_background = v; queue_redraw()
+## Masukkan gambar latar (misal bg_jungle.jpg), otomatis dipotong proporsional tanpa gepeng
+@export var background_texture: Texture2D:
+	set(v): background_texture = v; queue_redraw()
+## Warna latar jika background_texture kosong (default krem lembut agar nyatu dengan kayu)
+@export var background_color: Color = Color("#F5F0E1"):
+	set(v): background_color = v; queue_redraw()
+## Lapisan kabut/peredup di atas gambar latar agar garis dan angka koordinat tetap jelas dibaca
+@export var overlay_kabut_color: Color = Color(1.0, 0.98, 0.92, 0.45):
+	set(v): overlay_kabut_color = v; queue_redraw()
+
+@export_group("Desain Garis & Sumbu")
+@export var grid_color: Color = Color(0.25, 0.20, 0.12, 0.25):
+	set(v): grid_color = v; queue_redraw()
+@export_range(0.5, 4.0, 0.5) var grid_width: float = 1.0:
+	set(v): grid_width = v; queue_redraw()
+## Garis bantu agak tebal tiap kelipatan tertentu (isi 0 untuk mematikan)
+@export_range(0, 5, 1) var garis_utama_tiap: int = 0:
+	set(v): garis_utama_tiap = v; queue_redraw()
+@export var garis_utama_color: Color = Color(0.25, 0.20, 0.12, 0.45):
+	set(v): garis_utama_color = v; queue_redraw()
+@export var axis_color: Color = Color("#2B1D0E"):
+	set(v): axis_color = v; queue_redraw()
+@export_range(1.0, 6.0, 0.5) var axis_width: float = 2.5:
+	set(v): axis_width = v; queue_redraw()
+@export var tampilkan_strip_sumbu: bool = true:
+	set(v): tampilkan_strip_sumbu = v; queue_redraw()
+
+@export_group("Desain Angka & Font")
+@export var custom_font: Font:
+	set(v): custom_font = v; queue_redraw()
+@export_range(10, 24, 1) var label_font_size: int = 13:
+	set(v): label_font_size = v; queue_redraw()
+@export var label_color: Color = Color("#2B1D0E"):
+	set(v): label_color = v; queue_redraw()
+@export var label_outline_color: Color = Color(1.0, 0.98, 0.92, 0.9):
+	set(v): label_outline_color = v; queue_redraw()
+@export_range(0, 8, 1) var label_outline_size: int = 3:
+	set(v): label_outline_size = v; queue_redraw()
+
+@export_group("Sistem Panah & Lintasan")
 @export var arrow_scene: PackedScene
 @export var auto_listen_event_bus: bool = false
-
-## Jarak maksimal (dalam satuan grid) antara kurva persamaan dan ujung busur pemanah
 @export_range(0.2, 2.0, 0.05) var toleransi_busur: float = 0.75
-
-@export_group("Visual Lintasan")
-@export var preview_line_color: Color = Color(0.12, 0.45, 0.85, 0.85)
-@export var preview_line_width: float = 2.5
-@export var dash_length: float = 10.0
-@export var gap_length: float = 7.0
+@export var preview_line_color: Color = Color(0.12, 0.45, 0.85, 0.9):
+	set(v): preview_line_color = v; queue_redraw()
+@export var preview_line_width: float = 2.5:
+	set(v): preview_line_width = v; queue_redraw()
+@export var dash_length: float = 10.0:
+	set(v): dash_length = v; queue_redraw()
+@export var gap_length: float = 7.0:
+	set(v): gap_length = v; queue_redraw()
 
 var _preview_branches_screen: Array[PackedVector2Array] = []
 var _active_arrow: Area2D = null
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
 	if auto_listen_event_bus:
 		EventBus.equation_submitted.connect(_on_equation_submitted)
 
 
 func _draw() -> void:
-	var font: Font = ThemeDB.fallback_font
-	var grid_color := Color(0.84, 0.84, 0.84, 0.65)
-	var axis_color := Color(0.12, 0.12, 0.12, 1.0)
-	var label_color := Color(0.2, 0.2, 0.2, 1.0)
+	var font: Font = custom_font if custom_font != null else ThemeDB.fallback_font
+	var rect_area := Rect2(Vector2.ZERO, area_size)
 
-	# Latar putih area bidang Kartesius (880x720 sisi kiri)
-	draw_rect(Rect2(0, 0, 880, 720), Color.WHITE, true)
+	# 1. Gambar Background
+	if tampilkan_background:
+		if background_texture != null:
+			_draw_texture_cover(background_texture, rect_area, Color.WHITE)
+			if overlay_kabut_color.a > 0.001:
+				draw_rect(rect_area, overlay_kabut_color, true)
+		else:
+			draw_rect(rect_area, background_color, true)
 
+	# 2. Gambar Garis Grid Vertikal & Horizontal
 	for x in range(x_min, x_max + 1):
-		draw_line(math_to_screen(Vector2(x, y_max)), math_to_screen(Vector2(x, y_min)), grid_color, 1.0)
-		if x != 0:
-			var pos := math_to_screen(Vector2(x, 0))
-			draw_string(font, pos + Vector2(-7, 18), str(x), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, label_color)
+		var is_major: bool = garis_utama_tiap > 0 and x != 0 and (absi(x) % garis_utama_tiap == 0)
+		var col: Color = garis_utama_color if is_major else grid_color
+		var w: float = grid_width + 0.6 if is_major else grid_width
+		draw_line(math_to_screen(Vector2(x, y_max)), math_to_screen(Vector2(x, y_min)), col, w)
 
 	for y in range(y_min, y_max + 1):
-		draw_line(math_to_screen(Vector2(x_min, y)), math_to_screen(Vector2(x_max, y)), grid_color, 1.0)
-		if y != 0:
-			var pos := math_to_screen(Vector2(0, y))
-			draw_string(font, pos + Vector2(-24, 5), str(y), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, label_color)
+		var is_major: bool = garis_utama_tiap > 0 and y != 0 and (absi(y) % garis_utama_tiap == 0)
+		var col: Color = garis_utama_color if is_major else grid_color
+		var w: float = grid_width + 0.6 if is_major else grid_width
+		draw_line(math_to_screen(Vector2(x_min, y)), math_to_screen(Vector2(x_max, y)), col, w)
 
+	# 3. Gambar Sumbu X dan Y + Panah Ujung
 	var x_left := math_to_screen(Vector2(x_min, 0)) - Vector2(18, 0)
 	var x_right := math_to_screen(Vector2(x_max, 0)) + Vector2(18, 0)
 	var y_bot := math_to_screen(Vector2(0, y_min)) + Vector2(0, 18)
 	var y_top := math_to_screen(Vector2(0, y_max)) - Vector2(0, 18)
 
-	draw_line(x_left, x_right, axis_color, 2.5)
-	draw_line(y_bot, y_top, axis_color, 2.5)
+	draw_line(x_left, x_right, axis_color, axis_width)
+	draw_line(y_bot, y_top, axis_color, axis_width)
 	_draw_axis_arrow(x_left, Vector2.LEFT, axis_color)
 	_draw_axis_arrow(x_right, Vector2.RIGHT, axis_color)
 	_draw_axis_arrow(y_top, Vector2.UP, axis_color)
 	_draw_axis_arrow(y_bot, Vector2.DOWN, axis_color)
 
-	draw_string(font, x_right + Vector2(6, 5), "X", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, axis_color)
-	draw_string(font, y_top + Vector2(10, 4), "Y", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, axis_color)
+	# 4. Gambar Strip Kecil (Tick) & Angka Koordinat (dengan Outline agar tetap tajam)
+	for x in range(x_min, x_max + 1):
+		if x == 0:
+			continue
+		var pos := math_to_screen(Vector2(x, 0))
+		if tampilkan_strip_sumbu:
+			draw_line(pos + Vector2(0, -4), pos + Vector2(0, 4), axis_color, 1.5)
+		var txt := str(x)
+		var sz := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, label_font_size)
+		_draw_label_text(font, Vector2(pos.x - sz.x * 0.5, pos.y + label_font_size + 5.0), txt)
 
+	for y in range(y_min, y_max + 1):
+		if y == 0:
+			continue
+		var pos := math_to_screen(Vector2(0, y))
+		if tampilkan_strip_sumbu:
+			draw_line(pos + Vector2(-4, 0), pos + Vector2(4, 0), axis_color, 1.5)
+		var txt := str(y)
+		var sz := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, label_font_size)
+		_draw_label_text(font, Vector2(pos.x - sz.x - 8.0, pos.y + label_font_size * 0.35), txt)
+
+	_draw_label_text(font, x_right + Vector2(6, 5), "X", label_font_size + 1)
+	_draw_label_text(font, y_top + Vector2(10, 4), "Y", label_font_size + 1)
+
+	# 5. Gambar Garis Lintasan Putus-Putus
 	for branch in _preview_branches_screen:
 		_draw_dashed_polyline(branch, preview_line_color, preview_line_width, dash_length, gap_length)
+
+
+func _draw_texture_cover(tex: Texture2D, dest_rect: Rect2, tint: Color) -> void:
+	var tex_size: Vector2 = tex.get_size()
+	if tex_size.x <= 0.0 or tex_size.y <= 0.0:
+		return
+	var scale_factor: float = maxf(dest_rect.size.x / tex_size.x, dest_rect.size.y / tex_size.y)
+	var src_size: Vector2 = dest_rect.size / scale_factor
+	var src_pos: Vector2 = (tex_size - src_size) * 0.5
+	draw_texture_rect_region(tex, dest_rect, Rect2(src_pos, src_size), tint)
+
+
+func _draw_label_text(font: Font, pos: Vector2, text: String, fsize: int = -1) -> void:
+	var use_size: int = fsize if fsize > 0 else label_font_size
+	if label_outline_size > 0:
+		draw_string_outline(
+			font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+			use_size, label_outline_size, label_outline_color
+		)
+	draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, use_size, label_color)
 
 
 func _draw_axis_arrow(tip: Vector2, dir: Vector2, color: Color) -> void:
@@ -125,11 +229,10 @@ func clear_preview() -> void:
 	queue_redraw()
 
 
-# Cek apakah persamaan valid DAN melewati ujung busur pemanah.
-# Jika valid, langsung potong jalur mulai dari ujung busur ke arah hadap pemanah (facing_dir: 1 kanan, -1 kiri).
 func prepare_shot(equation_text: String, start_math_pos: Vector2, facing_dir: float = 1.0) -> Dictionary:
+	var clean_eq: String = equation_text.strip_edges().to_lower()
 	var result: Dictionary = MathParser.parse_equation(
-		equation_text,
+		clean_eq,
 		float(x_min),
 		float(x_max),
 		float(y_min),
@@ -142,7 +245,6 @@ func prepare_shot(equation_text: String, start_math_pos: Vector2, facing_dir: fl
 		EventBus.equation_error.emit(result["error"])
 		return {"valid": false, "error": result["error"], "screen_path": PackedVector2Array()}
 
-	# Cari titik terdekat di seluruh kurva terhadap posisi busur pemanah
 	var best_branch: PackedVector2Array = PackedVector2Array()
 	var best_idx: int = -1
 	var best_dist: float = INF
@@ -155,7 +257,6 @@ func prepare_shot(equation_text: String, start_math_pos: Vector2, facing_dir: fl
 				best_branch = branch
 				best_idx = i
 
-	# Tolak jika kurva tidak melewati posisi busur pemanah
 	if best_idx == -1 or best_dist > toleransi_busur:
 		clear_preview()
 		var msg := "Lintasan tidak melewati posisi busur (%.1f, %.1f)! Sesuaikan rumus atau geser pemanah." % [
@@ -165,7 +266,6 @@ func prepare_shot(equation_text: String, start_math_pos: Vector2, facing_dir: fl
 		EventBus.equation_error.emit(msg)
 		return {"valid": false, "error": msg, "screen_path": PackedVector2Array()}
 
-	# Potong kurva mulai dari posisi busur sesuai arah hadap pemanah
 	var trimmed_math := _trim_branch_from_bow(best_branch, best_idx, start_math_pos, facing_dir)
 	if trimmed_math.size() < 2:
 		clear_preview()
@@ -177,7 +277,6 @@ func prepare_shot(equation_text: String, start_math_pos: Vector2, facing_dir: fl
 	for pt in trimmed_math:
 		screen_path.append(math_to_screen(pt))
 
-	# Gambar HANYA jejak yang keluar dari busur
 	_preview_branches_screen = [screen_path]
 	queue_redraw()
 

@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://blrhoj272s58i"]
+
+[ext_resource type="Script" uid="uid://fjpqq5n6p002" path="res://scenes/ui/game_win_overlay.gd" id="1_wyfq0"]
+[ext_resource type="Texture2D" uid="uid://r8xcsntbupms" path="res://assets/sprites/ui/panel hud bg.png" id="2_sbilf"]
+[ext_resource type="Texture2D" uid="uid://6uchbrt7brhi" path="res://assets/sprites/ui/winn.png" id="3_4mayu"]
+[ext_resource type="FontFile" uid="uid://dxw434epq87ph" path="res://assets/fonts/Skranji-Bold.ttf" id="4_estrw"]
+[ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="5_hmgpa"]
+[ext_resource type="Texture2D" uid="uid://cri5ybwaqmjia" path="res://assets/sprites/ui/slide bar.png" id="6_5nx8c"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7jpic"]
+texture = ExtResource("2_sbilf")
+texture_margin_top = 68.0
+texture_margin_bottom = 106.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_868ty"]
+texture = ExtResource("6_5nx8c")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ros0y"]
+texture = ExtResource("6_5nx8c")
+modulate_color = Color(0.17785347, 0.17785347, 0.17785347, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_onfkl"]
+texture = ExtResource("6_5nx8c")
+modulate_color = Color(0.12298488, 0.12298488, 0.12298488, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_utpmg"]
+texture = ExtResource("6_5nx8c")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8tibp"]
+texture = ExtResource("6_5nx8c")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ip82p"]
+texture = ExtResource("6_5nx8c")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u00fj"]
+texture = ExtResource("6_5nx8c")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o7q21"]
+texture = ExtResource("6_5nx8c")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4whkm"]
+texture = ExtResource("6_5nx8c")
+
+[node name="GameWinOverlay" type="CanvasLayer" unique_id=875480428]
+process_mode = 3
+layer = 20
+script = ExtResource("1_wyfq0")
+
+[node name="DimBackground" type="ColorRect" parent="." unique_id=1652585552]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.65)
+
+[node name="CenterContainer" type="CenterContainer" parent="DimBackground" unique_id=686464051]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelCard" type="PanelContainer" parent="DimBackground/CenterContainer" unique_id=1977174601]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 420)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_7jpic")
+
+[node name="MarginContainer" type="MarginContainer" parent="DimBackground/CenterContainer/PanelCard" unique_id=1628036122]
+layout_mode = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 34
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 34
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DimBackground/CenterContainer/PanelCard/MarginContainer" unique_id=1859389459]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="WinIcon" type="TextureRect" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=1376507512]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+texture = ExtResource("3_4mayu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=683370751]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6627451, 0.45882353, 0.19607843, 1)
+theme_override_fonts/font = ExtResource("4_estrw")
+theme_override_font_sizes/font_size = 28
+text = "GAME WIN!"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=1653461567]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.40784314, 0.2509804, 0.14901961, 1)
+theme_override_fonts/font = ExtResource("5_hmgpa")
+text = "Tepat sasaran! Persamaanmu berhasil mengenai target."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnNextLevel" type="Button" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=2021469580]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.25882354, 0.16862746, 0.105882354, 1)
+theme_override_fonts/font = ExtResource("5_hmgpa")
+theme_override_styles/normal = SubResource("StyleBoxTexture_868ty")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ros0y")
+theme_override_styles/hover = SubResource("StyleBoxTexture_onfkl")
+text = "LEVEL BERIKUTNYA"
+
+[node name="BtnReplay" type="Button" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=321749700]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.2627451, 0.16078432, 0.09803922, 1)
+theme_override_fonts/font = ExtResource("5_hmgpa")
+theme_override_styles/normal = SubResource("StyleBoxTexture_utpmg")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8tibp")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ip82p")
+text = "ULANGI LEVEL"
+
+[node name="BtnMainMenu" type="Button" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=35351428]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.27058825, 0.15686275, 0.09411765, 1)
+theme_override_fonts/font = ExtResource("5_hmgpa")
+theme_override_styles/normal = SubResource("StyleBoxTexture_u00fj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_o7q21")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4whkm")
+text = "MAIN MENU"
