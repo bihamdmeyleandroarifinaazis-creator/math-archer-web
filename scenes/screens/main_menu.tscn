@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://b71qc2wcoracf"]
+
+[ext_resource type="Texture2D" uid="uid://bf3nu8osvnt4r" path="res://assets/sprites/ui/home.png" id="1_dxijm"]
+[ext_resource type="Script" uid="uid://cn58fxichubxl" path="res://scenes/screens/main_menu.gd" id="1_kacuo"]
+[ext_resource type="Texture2D" uid="uid://cqchv0tctwaae" path="res://assets/sprites/ui/newbuttonplay.png" id="2_5weqt"]
+[ext_resource type="Texture2D" uid="uid://bgotuv3b4ory" path="res://assets/sprites/ui/newbuttonlibrary.png" id="3_kacuo"]
+[ext_resource type="Texture2D" uid="uid://vh5tnrfpl60l" path="res://assets/sprites/ui/buttonsettings.png" id="4_kr80i"]
+[ext_resource type="AudioStream" uid="uid://bv1554nraje6x" path="res://assets/audio/sfx/uiclickbutton.wav" id="6_kr80i"]
+
+[node name="main_menu" type="Control" unique_id=2097467285]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kacuo")
+
+[node name="home_png" type="TextureRect" parent="." unique_id=1706917424]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_dxijm")
+expand_mode = 1
+stretch_mode = 6
+metadata/_edit_lock_ = true
+
+[node name="PlayButton" type="TextureButton" parent="." unique_id=1790815618]
+layout_mode = 0
+offset_left = 835.0
+offset_top = 559.0
+offset_right = 1335.0
+offset_bottom = 689.0
+texture_normal = ExtResource("2_5weqt")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="LibraryButton" type="TextureButton" parent="." unique_id=1602040617]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 412.0
+offset_right = 1276.0
+offset_bottom = 547.0
+texture_normal = ExtResource("3_kacuo")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="SettingsButton" type="TextureButton" parent="." unique_id=927690489]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 281.0
+offset_right = 1276.0
+offset_bottom = 416.0
+texture_normal = ExtResource("4_kr80i")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1340220092]
+stream = ExtResource("6_kr80i")
