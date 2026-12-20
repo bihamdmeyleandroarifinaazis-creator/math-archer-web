@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="math-archer-mediapembelajaran"
-run/main_scene="uid://dj0ac1cptv3ci"
+run/main_scene="uid://b71qc2wcoracf"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

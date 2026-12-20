@@ -1,0 +1,323 @@
+[gd_scene format=3 uid="uid://j06nvqktj172"]
+
+[ext_resource type="FontFile" uid="uid://deeeu3t8bdhlm" path="res://assets/fonts/NewAmsterdam-Regular.ttf" id="1_q4kbm"]
+[ext_resource type="Script" uid="uid://byvhvjq277xlh" path="res://scenes/screens/library_screen.gd" id="1_xyn7h"]
+[ext_resource type="Texture2D" uid="uid://bn4g0da1ovq4" path="res://assets/sprites/ui/bacground library.png" id="2_iwmcq"]
+[ext_resource type="Texture2D" uid="uid://calnxdphps78n" path="res://assets/sprites/ui/btn key normal.png" id="2_ltxs0"]
+[ext_resource type="FontFile" uid="uid://6pp1ylunir02" path="res://assets/fonts/Poppins-Bold.ttf" id="3_ltxs0"]
+[ext_resource type="FontFile" uid="uid://dqiuh6u5rk65t" path="res://assets/fonts/Poppins-Regular.ttf" id="4_144e1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2d3ku"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.11764706, 0.20784314, 0.1254902, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.30980393, 0.43137255, 0.24705882, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+corner_detail = 20
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jqkrk"]
+texture = ExtResource("2_ltxs0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_480qk"]
+texture = ExtResource("2_ltxs0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_887ct"]
+texture = ExtResource("2_ltxs0")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hjfga"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bd5i7"]
+content_margin_left = 26.0
+content_margin_top = 26.0
+content_margin_right = 26.0
+content_margin_bottom = 26.0
+bg_color = Color(0.2901961, 0.18431373, 0.101960786, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.4509804, 0.28235295, 0.14117648, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 14
+shadow_color = Color(0.050980393, 0.078431375, 0.039215688, 1)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqkrk"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+bg_color = Color(0.18039216, 0.105882354, 0.05490196, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5411765, 0.38431373, 0.20392157, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q4kbm"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.2901961, 0.18431373, 0.101960786, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.4509804, 0.28235295, 0.14117648, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 14
+shadow_color = Color(0.050980393, 0.078431375, 0.039215688, 1)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c1j65"]
+content_margin_left = 28.0
+content_margin_top = 14.0
+content_margin_right = 28.0
+content_margin_bottom = 14.0
+bg_color = Color(0.9607843, 0.93333334, 0.8392157, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84705883, 0.77254903, 0.6039216, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_480qk"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8627451, 0.79607844, 0.64705884, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="LibraryScreen" type="Control" unique_id=1230993942]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xyn7h")
+
+[node name="Background" type="ColorRect" parent="." unique_id=571636348]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08235294, 0.16470589, 0.09019608, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1911446028]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_iwmcq")
+
+[node name="MainMargin" type="MarginContainer" parent="." unique_id=1144275645]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 48
+
+[node name="RootVBox" type="VBoxContainer" parent="MainMargin" unique_id=1450061001]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="MainMargin/RootVBox" unique_id=824629047]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+
+[node name="TitleGroup" type="HBoxContainer" parent="MainMargin/RootVBox/Header" unique_id=2010458902]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 22
+
+[node name="TitleLabel" type="Label" parent="MainMargin/RootVBox/Header/TitleGroup" unique_id=897551517]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65602267, 0.7057853, 0.5049803, 1)
+theme_override_colors/font_shadow_color = Color(0.047058824, 0.09411765, 0.05490196, 0.7058824)
+theme_override_fonts/font = ExtResource("1_q4kbm")
+theme_override_font_sizes/font_size = 66
+text = "PERPUSTAKAAN"
+
+[node name="HeaderBadge" type="PanelContainer" parent="MainMargin/RootVBox/Header/TitleGroup" unique_id=927377736]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_2d3ku")
+
+[node name="BadgeLabel" type="Label" parent="MainMargin/RootVBox/Header/TitleGroup/HeaderBadge" unique_id=1352544423]
+visible = false
+layout_mode = 2
+text = "ARCHERMATH"
+
+[node name="Spacer" type="Control" parent="MainMargin/RootVBox/Header" unique_id=563293671]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BackButton" type="Button" parent="MainMargin/RootVBox/Header" unique_id=829738204]
+custom_minimum_size = Vector2(172, 92)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.9991513, 0.99285084, 0.9890744, 1)
+theme_override_colors/font_outline_color = Color(0.16470589, 0.09411765, 0.03137255, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("1_q4kbm")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_jqkrk")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_480qk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_887ct")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hjfga")
+text = "BACK
+"
+
+[node name="BodyHBox" type="HBoxContainer" parent="MainMargin/RootVBox" unique_id=388907168]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 22
+
+[node name="LeftPanel" type="PanelContainer" parent="MainMargin/RootVBox/BodyHBox" unique_id=2048141054]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_bd5i7")
+
+[node name="LeftVBox" type="VBoxContainer" parent="MainMargin/RootVBox/BodyHBox/LeftPanel" unique_id=818607840]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LeftHeader" type="HBoxContainer" parent="MainMargin/RootVBox/BodyHBox/LeftPanel/LeftVBox" unique_id=1515334388]
+layout_mode = 2
+
+[node name="ListTitleLabel" type="Label" parent="MainMargin/RootVBox/BodyHBox/LeftPanel/LeftVBox/LeftHeader" unique_id=665927448]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96862745, 0.95686275, 0.9098039, 1)
+theme_override_fonts/font = ExtResource("1_q4kbm")
+theme_override_font_sizes/font_size = 30
+text = "DAFTAR BAB"
+
+[node name="ListSpacer" type="Control" parent="MainMargin/RootVBox/BodyHBox/LeftPanel/LeftVBox/LeftHeader" unique_id=250879365]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CountBadge" type="PanelContainer" parent="MainMargin/RootVBox/BodyHBox/LeftPanel/LeftVBox/LeftHeader" unique_id=102166282]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_jqkrk")
+
+[node name="CountLabel" type="Label" parent="MainMargin/RootVBox/BodyHBox/LeftPanel/LeftVBox/LeftHeader/CountBadge" unique_id=234902916]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95686275, 0.8156863, 0.43529412, 1)
+theme_override_fonts/font = ExtResource("3_ltxs0")
+theme_override_font_sizes/font_size = 20
+text = "3 Bab"
+
+[node name="LeftDivider" type="ColorRect" parent="MainMargin/RootVBox/BodyHBox/LeftPanel/LeftVBox" unique_id=788334603]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18039216, 0.105882354, 0.05490196, 1)
+
+[node name="ChapterScroll" type="ScrollContainer" parent="MainMargin/RootVBox/BodyHBox/LeftPanel/LeftVBox" unique_id=559273253]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ChapterList" type="VBoxContainer" parent="MainMargin/RootVBox/BodyHBox/LeftPanel/LeftVBox/ChapterScroll" unique_id=1333075442]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="RightPanel" type="PanelContainer" parent="MainMargin/RootVBox/BodyHBox" unique_id=705509442]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.1
+theme_override_styles/panel = SubResource("StyleBoxFlat_q4kbm")
+
+[node name="PaperPanel" type="PanelContainer" parent="MainMargin/RootVBox/BodyHBox/RightPanel" unique_id=2032311792]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c1j65")
+
+[node name="RightVBox" type="VBoxContainer" parent="MainMargin/RootVBox/BodyHBox/RightPanel/PaperPanel" unique_id=905992677]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="GraphBox" type="PanelContainer" parent="MainMargin/RootVBox/BodyHBox/RightPanel/PaperPanel/RightVBox" unique_id=1281416618]
+custom_minimum_size = Vector2(0, 270)
+clip_contents = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_480qk")
+
+[node name="GraphCanvas" type="Control" parent="MainMargin/RootVBox/BodyHBox/RightPanel/PaperPanel/RightVBox/GraphBox" unique_id=886547898]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="GraphCaption" type="Label" parent="MainMargin/RootVBox/BodyHBox/RightPanel/PaperPanel/RightVBox" unique_id=1066434880]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.41960785, 0.38431373, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("4_144e1")
+theme_override_font_sizes/font_size = 13
+text = "Pratinjau otomatis dari equation_preview"
+horizontal_alignment = 1
+
+[node name="RightDivider" type="ColorRect" parent="MainMargin/RootVBox/BodyHBox/RightPanel/PaperPanel/RightVBox" unique_id=579169422]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.8627451, 0.79607844, 0.64705884, 1)
+
+[node name="ContentText" type="RichTextLabel" parent="MainMargin/RootVBox/BodyHBox/RightPanel/PaperPanel/RightVBox" unique_id=1660057598]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.1764706, 0.16470589, 0.13333334, 1)
+theme_override_constants/line_separation = 4
+theme_override_fonts/normal_font = ExtResource("4_144e1")
+theme_override_fonts/bold_italics_font = ExtResource("3_ltxs0")
+theme_override_font_sizes/normal_font_size = 15
+theme_override_font_sizes/bold_font_size = 15
+bbcode_enabled = true
