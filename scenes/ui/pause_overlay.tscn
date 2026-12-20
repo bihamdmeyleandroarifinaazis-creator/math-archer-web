@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://cpm02j07i3nb8" path="res://assets/sprites/ui/btn key press.png" id="6_sy4y3"]
 [ext_resource type="Texture2D" uid="uid://co4o205rph212" path="res://assets/sprites/ui/lanjut.png" id="7_4dvs4"]
 [ext_resource type="Texture2D" uid="uid://cri5ybwaqmjia" path="res://assets/sprites/ui/slide bar.png" id="8_ftbp8"]
+[ext_resource type="Script" uid="uid://bjck07q0ud8fv" path="res://scenes/ui/button_auto_feedback.gd" id="9_7togo"]
+[ext_resource type="AudioStream" uid="uid://bv1554nraje6x" path="res://assets/audio/sfx/uiclickbutton.wav" id="10_d6joe"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_88f2f"]
 texture = ExtResource("2_e5751")
@@ -30,21 +32,31 @@ texture = ExtResource("7_4dvs4")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5nx8c"]
 texture = ExtResource("7_4dvs4")
-modulate_color = Color(0.15199637, 0.15199634, 0.15199634, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g385o"]
 texture = ExtResource("7_4dvs4")
-modulate_color = Color(0.32201052, 0.30450317, 0.28939527, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pm0n0"]
 texture = ExtResource("8_ftbp8")
 texture_margin_left = 29.0
 texture_margin_right = 29.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6ns2j"]
+texture = ExtResource("8_ftbp8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j2336"]
+texture = ExtResource("8_ftbp8")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dwf47"]
 texture = ExtResource("8_ftbp8")
 texture_margin_left = 29.0
 texture_margin_right = 29.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kgd86"]
+texture = ExtResource("8_ftbp8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_81w0g"]
+texture = ExtResource("8_ftbp8")
 
 [node name="PauseOverlay" type="CanvasLayer" unique_id=1717845510]
 process_mode = 3
@@ -146,6 +158,8 @@ focus_mode = 0
 theme_override_colors/font_color = Color(0.30980393, 0.18431373, 0.101960786, 1)
 theme_override_fonts/font = ExtResource("3_f8idx")
 theme_override_styles/normal = SubResource("StyleBoxTexture_pm0n0")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6ns2j")
+theme_override_styles/hover = SubResource("StyleBoxTexture_j2336")
 text = "ULANGI LEVEL"
 
 [node name="BtnMainMenu" type="Button" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=1145145120]
@@ -156,4 +170,10 @@ focus_mode = 0
 theme_override_colors/font_color = Color(0.30588236, 0.18039216, 0.101960786, 1)
 theme_override_fonts/font = ExtResource("3_f8idx")
 theme_override_styles/normal = SubResource("StyleBoxTexture_dwf47")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_kgd86")
+theme_override_styles/hover = SubResource("StyleBoxTexture_81w0g")
 text = "MAIN MENU"
+
+[node name="ButtonAutoFeedback" type="Node" parent="." unique_id=343794998]
+script = ExtResource("9_7togo")
+click_sfx = ExtResource("10_d6joe")

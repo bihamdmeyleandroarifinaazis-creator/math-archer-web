@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://nsws8lctyn2m"]
+
+[ext_resource type="Script" uid="uid://bqub54xnh8xc3" path="res://scenes/ui/quest_panel_overlay.gd" id="1_lefp5"]
+[ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="2_u5l7s"]
+[ext_resource type="Texture2D" uid="uid://r8xcsntbupms" path="res://assets/sprites/ui/panel hud bg.png" id="3_s52id"]
+[ext_resource type="Texture2D" uid="uid://cfw233w0fnt3g" path="res://assets/sprites/ui/Gemini_Generated_Image_7a1dd6a256025440 (5).png" id="4_rxotd"]
+[ext_resource type="Texture2D" uid="uid://cri5ybwaqmjia" path="res://assets/sprites/ui/slide bar.png" id="5_oxfrm"]
+[ext_resource type="Script" uid="uid://bjck07q0ud8fv" path="res://scenes/ui/button_auto_feedback.gd" id="6_rxotd"]
+[ext_resource type="AudioStream" uid="uid://bv1554nraje6x" path="res://assets/audio/sfx/uiclickbutton.wav" id="7_oxfrm"]
+
+[sub_resource type="Theme" id="Theme_rd8fg"]
+default_font = ExtResource("2_u5l7s")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oxnw1"]
+texture = ExtResource("3_s52id")
+expand_margin_left = 99.0
+expand_margin_top = 89.0
+expand_margin_right = 99.0
+expand_margin_bottom = 99.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2h421"]
+texture = ExtResource("4_rxotd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3gon0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_olcv1"]
+texture = ExtResource("4_rxotd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wnjvh"]
+texture = ExtResource("5_oxfrm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s83i3"]
+texture = ExtResource("5_oxfrm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f5crs"]
+texture = ExtResource("5_oxfrm")
+
+[node name="QuestPanelOverlay" type="CanvasLayer" unique_id=111671707]
+process_mode = 3
+layer = 25
+script = ExtResource("1_lefp5")
+
+[node name="DimBackground" type="ColorRect" parent="." unique_id=1850111630]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.62)
+
+[node name="CenterContainer" type="CenterContainer" parent="DimBackground" unique_id=488802272]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelCard" type="PanelContainer" parent="DimBackground/CenterContainer" unique_id=1239985726]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(480, 460)
+layout_mode = 2
+theme = SubResource("Theme_rd8fg")
+theme_override_styles/panel = SubResource("StyleBoxTexture_oxnw1")
+
+[node name="MarginContainer" type="MarginContainer" parent="DimBackground/CenterContainer/PanelCard" unique_id=695379555]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DimBackground/CenterContainer/PanelCard/MarginContainer" unique_id=151059995]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TopRow" type="HBoxContainer" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=1181685659]
+layout_mode = 2
+
+[node name="LevelBadgeLabel" type="Label" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer/TopRow" unique_id=887888712]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.2509804, 0.15686275, 0.09803922, 1)
+text = "MISI LEVEL 1"
+vertical_alignment = 1
+
+[node name="BtnClose" type="Button" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer/TopRow" unique_id=202370972]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_2h421")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3gon0")
+theme_override_styles/hover = SubResource("StyleBoxTexture_olcv1")
+
+[node name="TitleLabel" type="Label" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=2146089510]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2509804, 0.15294118, 0.09803922, 1)
+theme_override_font_sizes/font_size = 24
+text = "Level 1: Gerbang Hutan"
+horizontal_alignment = 1
+
+[node name="TargetIcon" type="TextureRect" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=2089693398]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TargetNameLabel" type="Label" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=1917913656]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.81960785, 0.1764706, 0.11372549, 1)
+text = "Target: Lonceng Gerbang Kayu"
+horizontal_alignment = 1
+
+[node name="MateriLabel" type="Label" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=800388572]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7019608, 0.47058824, 0.2627451, 1)
+text = "Materi: Garis Horizontal"
+horizontal_alignment = 1
+
+[node name="StoryLabel" type="Label" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=334251226]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(10, 64)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.57333297, 0.39500463, 0.28868368, 1)
+text = "Deskripsi cerita singkat misi sebelum mulai."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnStart" type="Button" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=468032120]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_wnjvh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_s83i3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_f5crs")
+text = "MULAI MISI"
+
+[node name="ButtonAutoFeedback" type="Node" parent="." unique_id=375511126]
+script = ExtResource("6_rxotd")
+click_sfx = ExtResource("7_oxfrm")

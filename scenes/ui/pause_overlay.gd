@@ -39,7 +39,17 @@ func _ready() -> void:
 	btn_restart.pressed.connect(_on_restart_pressed)
 	btn_main_menu.pressed.connect(_on_main_menu_pressed)
 
+func _on_restart_pressed() -> void:
+	_play_click()
+	close_pause()
+	restart_requested.emit()
 
+
+func _on_main_menu_pressed() -> void:
+	_play_click()
+	close_pause()
+	main_menu_requested.emit()
+	
 func open_pause() -> void:
 	_sync_audio_ui()
 	visible = true
@@ -114,19 +124,3 @@ func _on_resume_pressed() -> void:
 	_play_click()
 	close_pause()
 	resumed.emit()
-
-
-func _on_restart_pressed() -> void:
-	_play_click()
-	close_pause()
-	restart_requested.emit()
-	if EventBus.has_signal("retry_level_requested"):
-		EventBus.retry_level_requested.emit()
-
-
-func _on_main_menu_pressed() -> void:
-	_play_click()
-	close_pause()
-	main_menu_requested.emit()
-	if GameManager.has_method("go_to_main_menu"):
-		GameManager.go_to_main_menu()

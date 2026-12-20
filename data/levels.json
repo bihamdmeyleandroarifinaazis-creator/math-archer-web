@@ -1,0 +1,128 @@
+{
+  "levels_per_page": 5,
+  "chapters": [
+	{
+	  "page": 1,
+	  "title": "Bab 1: Pinggiran Hutan Kartesius",
+	  "map_bg": "res://assets/sprites/map/map_bg_ch1.jpg",
+	  "intro_dialogue": [
+		{
+		  "speaker": "Penjaga Hutan",
+		  "side": "right",
+		  "portrait": "res://assets/sprites/characters/guardian_normal.png",
+		  "text": "Hutan Kartesius tiba-tiba diselimuti kabut gelap. Lima segel cahaya penjaga keseimbangan telah padam."
+		},
+		{
+		  "speaker": "Pemanah",
+		  "side": "left",
+		  "portrait": "res://assets/sprites/characters/archer_normal.png",
+		  "text": "Tenang saja! Dengan busur dan persamaan matematika, aku akan menyalakan kelima segel itu satu per satu."
+		},
+		{
+		  "speaker": "Penjaga Hutan",
+		  "side": "right",
+		  "portrait": "res://assets/sprites/characters/guardian_normal.png",
+		  "text": "Mulailah dari Gerbang Hutan di pos pertama. Pilih titik di peta untuk melihat misimu!"
+		}
+	  ]
+	},
+	{
+	  "page": 2,
+	  "title": "Bab 2: Lembah Parabola (Ekspansi Level 6-10)",
+	  "map_bg": "res://assets/sprites/map/map_bg_ch2.jpg",
+	  "intro_dialogue": [
+		{
+		  "speaker": "Pemanah",
+		  "side": "left",
+		  "portrait": "res://assets/sprites/characters/archer_normal.png",
+		  "text": "Kabut di balik bukit ternyata masih menyisakan jalur rahasia baru!"
+		},
+		{
+		  "speaker": "Penjaga Hutan",
+		  "side": "right",
+		  "portrait": "res://assets/sprites/characters/guardian_normal.png",
+		  "text": "Hati-hati, rintangan di Lembah Parabola jauh lebih terjal. Gunakan kurva dan strategi terbaikmu."
+		}
+	  ]
+	}
+  ],
+  "levels": [
+	{
+	  "id": 1,
+	  "scene_path": "res://scenes/levels/level_01.tscn",
+	  "short_name": "Gerbang",
+	  "title": "Level 1: Gerbang Hutan",
+	  "materi": "Garis Horizontal (y = c)",
+	  "target_name": "Lonceng Gerbang Kayu",
+	  "target_icon": "res://assets/sprites/environment/target_01_bell.png",
+	  "placeholder": "y = ...",
+	  "question": "Bunyikan Lonceng Gerbang di titik (5, 2) dengan persamaan garis mendatar!",
+	  "story_before": "Gerbang utama hutan terkunci rapat. Bidik Lonceng Kayu di seberang untuk membuka jalan masuk.",
+	  "story_after": "Dentang lonceng bergema! Gerbang kayu perlahan terbuka menuju Lembah Kabut.",
+	  "dialogue_before": [
+		{
+		  "speaker": "Pemanah",
+		  "side": "left",
+		  "portrait": "res://assets/sprites/characters/archer_normal.png",
+		  "text": "Loncengnya sejajar lurus dengan busurku. Persamaan garis datar pasti cukup untuk membunyikannya."
+		}
+	  ]
+	},
+	{
+	  "id": 2,
+	  "scene_path": "res://scenes/levels/level_02.tscn",
+	  "short_name": "Lembah",
+	  "title": "Level 2: Lembah Kabut",
+	  "materi": "Garis Miring (ax + by = c)",
+	  "target_name": "Lentera Pemandu",
+	  "target_icon": "res://assets/sprites/environment/target_02_lantern.png",
+	  "placeholder": "ax + by = c",
+	  "question": "Nyalakan Lentera di titik (4, 4) menggunakan persamaan garis miring!",
+	  "story_before": "Kabut tebal menutup jalan menanjak. Lentera kuno tergantung tinggi di kanan atas tebing.",
+	  "story_after": "Cahaya lentera memecah kabut! Jalur menuju jembatan sungai kini terlihat jelas.",
+	  "dialogue_before": []
+	},
+	{
+	  "id": 3,
+	  "scene_path": "res://scenes/levels/level_03.tscn",
+	  "short_name": "Pohon Kuno",
+	  "title": "Level 3: Dinding Pohon Kuno",
+	  "materi": "Pijakan Bertingkat & Garis Lurus",
+	  "target_name": "Kristal Kunci Jembatan",
+	  "target_icon": "res://assets/sprites/environment/target_03_crystal.png",
+	  "placeholder": "ax + by = c",
+	  "question": "Naiki pijakan bertingkat melewati dinding pohon, lalu bidik Kristal Kunci di (4, 2)!",
+	  "story_before": "Sebatang pohon raksasa menghalangi bidikan langsung. Panjat pijakan untuk menjangkau Kristal Kunci.",
+	  "story_after": "Kristal berkilau dan jembatan kayu pun turun! Jalan menuju Hutan Dalam terbuka.",
+	  "dialogue_before": []
+	},
+	{
+	  "id": 4,
+	  "scene_path": "res://scenes/levels/level_04.tscn",
+	  "short_name": "Tembok Akar",
+	  "title": "Level 4: Tembok Akar Tinggi",
+	  "materi": "Fungsi Kuadrat Dasar",
+	  "target_name": "Benih Cahaya",
+	  "target_icon": "res://assets/sprites/environment/target_04_seed.png",
+	  "placeholder": "y = ax² + c",
+	  "question": "Gunakan lintasan melengkung (fungsi kuadrat) untuk mengenai Benih Cahaya di (4, 0)!",
+	  "story_before": "Benih Cahaya terjaga di balik tembok akar yang terlalu tinggi untuk ditembak lurus.",
+	  "story_after": "Benih Cahaya aktif! Energi hutan mengalir menuju Pohon Kehidupan.",
+	  "dialogue_before": []
+	},
+	{
+	  "id": 5,
+	  "scene_path": "res://scenes/levels/level_05.tscn",
+	  "short_name": "Jantung Hutan",
+	  "title": "Level 5: Jantung Hutan",
+	  "materi": "Kombinasi Parkour & Kurva Kuadrat",
+	  "target_name": "Inti Pohon Kehidupan",
+	  "target_icon": "res://assets/sprites/environment/target_05_core.png",
+	  "placeholder": "y = ax² + bx + c",
+	  "question": "Arahkan kurva kuadrat menembus celah dinding menuju Inti Hutan di (6, 0)!",
+	  "story_before": "Inilah segel terakhir. Inti Pohon Kehidupan terjaga di balik dua dinding bercelah sempit.",
+	  "story_after": "Cahaya emas memancar ke seluruh penjuru! Hutan Kartesius kembali hidup.",
+	  "dialogue_before": []
+	}
+  ]
+}

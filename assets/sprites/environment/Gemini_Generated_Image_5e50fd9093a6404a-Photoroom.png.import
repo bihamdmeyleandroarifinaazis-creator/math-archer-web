@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpgronowwhpvs"
-path="res://.godot/imported/Gemini_Generated_Image_5e50fd9093a6404a-Photoroom.png-cc5c76f0696ea996ce70e987e2e41ccb.ctex"
+path="res://.godot/imported/Gemini_Generated_Image_5e50fd9093a6404a-Photoroom.png-63a45f60818e7ac3fcdb41fc8893813f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/Gemini_Generated_Image_5e50fd9093a6404a-Photoroom.png"
-dest_files=["res://.godot/imported/Gemini_Generated_Image_5e50fd9093a6404a-Photoroom.png-cc5c76f0696ea996ce70e987e2e41ccb.ctex"]
+source_file="res://assets/sprites/environment/Gemini_Generated_Image_5e50fd9093a6404a-Photoroom.png"
+dest_files=["res://.godot/imported/Gemini_Generated_Image_5e50fd9093a6404a-Photoroom.png-63a45f60818e7ac3fcdb41fc8893813f.ctex"]
 
 [params]
 

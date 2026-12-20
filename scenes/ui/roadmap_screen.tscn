@@ -1,0 +1,341 @@
+[gd_scene format=3 uid="uid://bnxq1vsxe6vk"]
+
+[ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="1_gmukd"]
+[ext_resource type="PackedScene" uid="uid://nsws8lctyn2m" path="res://scenes/ui/quest_panel_overlay.tscn" id="1_j33bm"]
+[ext_resource type="Script" uid="uid://cve10utq6t3pg" path="res://scenes/ui/roadmap_screen.gd" id="2_87o4h"]
+[ext_resource type="Texture2D" uid="uid://bvvqodfvmdbsu" path="res://assets/sprites/ui/Gemini_Generated_Image_3b01d01d965a15ad.jpeg" id="2_n7g88"]
+[ext_resource type="Texture2D" uid="uid://cfw233w0fnt3g" path="res://assets/sprites/ui/Gemini_Generated_Image_7a1dd6a256025440 (5).png" id="3_87o4h"]
+[ext_resource type="PackedScene" uid="uid://bjrtm3mcomtyj" path="res://scenes/ui/story_dialogue_overlay.tscn" id="3_af22q"]
+[ext_resource type="Texture2D" uid="uid://c34cu8dcp07kj" path="res://assets/sprites/ui/Gemini_Generated_Image_7a1dd6a256025440.png" id="3_tsqid"]
+[ext_resource type="Texture2D" uid="uid://calnxdphps78n" path="res://assets/sprites/ui/btn key normal.png" id="4_cpei6"]
+[ext_resource type="Texture2D" uid="uid://bjxmbx3wtmqnf" path="res://assets/sprites/ui/Gemini_Generated_Image_7a1dd6a256025440 (1).png" id="4_j6vl5"]
+[ext_resource type="Texture2D" uid="uid://esjv16kb11or" path="res://assets/sprites/ui/input box.png" id="5_br2oe"]
+[ext_resource type="Texture2D" uid="uid://5lhyfgh5msja" path="res://assets/sprites/ui/Gemini_Generated_Image_7a1dd6a256025440 (2).png" id="5_oxnw1"]
+[ext_resource type="AudioStream" uid="uid://bv1554nraje6x" path="res://assets/audio/sfx/uiclickbutton.wav" id="6_rd8fg"]
+[ext_resource type="Texture2D" uid="uid://cpm02j07i3nb8" path="res://assets/sprites/ui/btn key press.png" id="10_oxnw1"]
+[ext_resource type="Texture2D" uid="uid://bpflkuqkxu1f2" path="res://assets/sprites/ui/btn presss.png" id="11_rd8fg"]
+[ext_resource type="Script" uid="uid://bjck07q0ud8fv" path="res://scenes/ui/button_auto_feedback.gd" id="15_rd8fg"]
+
+[sub_resource type="Theme" id="Theme_af22q"]
+default_font = ExtResource("1_gmukd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f5crs"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2h421"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3gon0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_owfhv"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8d8t5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ci7ku"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a0dyt"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mkat8"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pi4jm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4058v"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fsefn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vf864"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eqcuc"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5byrq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_85xvg"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j33bm"]
+texture = ExtResource("3_87o4h")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e21yp"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vp5vp"]
+texture = ExtResource("3_87o4h")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lccky"]
+texture = ExtResource("4_cpei6")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tsqid"]
+texture = ExtResource("10_oxnw1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j6vl5"]
+texture = ExtResource("11_rd8fg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_adcyl"]
+texture = ExtResource("5_br2oe")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oxnw1"]
+texture = ExtResource("5_br2oe")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rd8fg"]
+texture = ExtResource("5_br2oe")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ce5mm"]
+texture = ExtResource("5_br2oe")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wnjvh"]
+texture = ExtResource("5_br2oe")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s83i3"]
+texture = ExtResource("5_br2oe")
+
+[node name="RoadmapScreen" type="Control" unique_id=920073212]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_af22q")
+script = ExtResource("2_87o4h")
+pin_unlocked_tex = ExtResource("3_tsqid")
+pin_completed_tex = ExtResource("4_j6vl5")
+pin_locked_tex = ExtResource("5_oxnw1")
+click_sfx = ExtResource("6_rd8fg")
+
+[node name="MapBackground" type="TextureRect" parent="." unique_id=303144012]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2_n7g88")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MapCanvas" type="Control" parent="." unique_id=1524711667]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 1
+
+[node name="PathLine" type="Line2D" parent="MapCanvas" unique_id=1857903626]
+unique_name_in_owner = true
+width = 6.0
+default_color = Color(0.9098039, 0.827451, 0.61960787, 0)
+
+[node name="PinsLayer" type="Control" parent="MapCanvas" unique_id=901009152]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 1
+
+[node name="Pin1" type="Button" parent="MapCanvas/PinsLayer" unique_id=1731955949]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 182.0
+offset_top = 485.0
+offset_right = 258.0
+offset_bottom = 561.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.23529412, 0.14509805, 0.09411765, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_f5crs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2h421")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3gon0")
+text = "1"
+
+[node name="PinLabel" type="Label" parent="MapCanvas/PinsLayer/Pin1" unique_id=96795065]
+layout_mode = 0
+offset_left = -32.0
+offset_top = 80.0
+offset_right = 108.0
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0.23921569, 0.15686275, 0.05882353, 1)
+text = "Level 1"
+horizontal_alignment = 1
+
+[node name="Pin2" type="Button" parent="MapCanvas/PinsLayer" unique_id=321358831]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 346.0
+offset_top = 303.0
+offset_right = 422.0
+offset_bottom = 379.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.1764706, 0.11764706, 0.07450981, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_owfhv")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_8d8t5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ci7ku")
+text = "2"
+
+[node name="PinLabel" type="Label" parent="MapCanvas/PinsLayer/Pin2" unique_id=1855251455]
+layout_mode = 0
+offset_left = -32.0
+offset_top = 80.0
+offset_right = 108.0
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0.26666668, 0.18431373, 0.11764706, 1)
+text = "Level 2"
+horizontal_alignment = 1
+
+[node name="Pin3" type="Button" parent="MapCanvas/PinsLayer" unique_id=1587236838]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 559.0
+offset_top = 391.0
+offset_right = 635.0
+offset_bottom = 467.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.18039216, 0.11372549, 0.05882353, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_a0dyt")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_mkat8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pi4jm")
+text = "3"
+
+[node name="PinLabel" type="Label" parent="MapCanvas/PinsLayer/Pin3" unique_id=758102152]
+layout_mode = 0
+offset_left = -32.0
+offset_top = 80.0
+offset_right = 108.0
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0.23137255, 0.14509805, 0.08627451, 1)
+text = "Level 3"
+horizontal_alignment = 1
+
+[node name="Pin4" type="Button" parent="MapCanvas/PinsLayer" unique_id=484541847]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 749.0
+offset_top = 292.0
+offset_right = 825.0
+offset_bottom = 368.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.19607843, 0.12156863, 0.06666667, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_4058v")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_fsefn")
+theme_override_styles/hover = SubResource("StyleBoxTexture_vf864")
+text = "4"
+
+[node name="PinLabel" type="Label" parent="MapCanvas/PinsLayer/Pin4" unique_id=1470676928]
+layout_mode = 0
+offset_left = -32.0
+offset_top = 80.0
+offset_right = 108.0
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0.2784314, 0.1764706, 0.078431375, 1)
+text = "Level 4"
+horizontal_alignment = 1
+
+[node name="Pin5" type="Button" parent="MapCanvas/PinsLayer" unique_id=447811419]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 929.0
+offset_top = 407.0
+offset_right = 1005.0
+offset_bottom = 483.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.1764706, 0.11764706, 0.07450981, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_eqcuc")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5byrq")
+theme_override_styles/hover = SubResource("StyleBoxTexture_85xvg")
+text = "5"
+
+[node name="PinLabel" type="Label" parent="MapCanvas/PinsLayer/Pin5" unique_id=1637901318]
+layout_mode = 0
+offset_left = -32.0
+offset_top = 80.0
+offset_right = 108.0
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0.1764706, 0.12156863, 0.05882353, 1)
+text = "Level 5"
+horizontal_alignment = 1
+
+[node name="TopBar" type="HBoxContainer" parent="." unique_id=1436125306]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 40.0
+offset_right = -24.0
+offset_bottom = 107.0
+theme_override_constants/separation = 14
+
+[node name="BtnBack" type="Button" parent="TopBar" unique_id=564260816]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(67, 67)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_j33bm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_e21yp")
+theme_override_styles/hover = SubResource("StyleBoxTexture_vp5vp")
+
+[node name="ChapterTitleLabel" type="Label" parent="TopBar" unique_id=104389695]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
+text = "Bab 1: Pinggiran Hutan Kartesius"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnReplayStory" type="Button" parent="TopBar" unique_id=1728648517]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.14117648, 0.09411765, 0.023529412, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_lccky")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tsqid")
+theme_override_styles/hover = SubResource("StyleBoxTexture_j6vl5")
+text = "CERITA"
+
+[node name="PageNavBar" type="HBoxContainer" parent="." unique_id=949071214]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -76.0
+offset_right = -24.0
+offset_bottom = -20.0
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="BtnPrevPage" type="Button" parent="PageNavBar" unique_id=1215126845]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_adcyl")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_oxnw1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rd8fg")
+text = "< BAB SEBELUMNYA"
+
+[node name="PageInfoLabel" type="Label" parent="PageNavBar" unique_id=691541857]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Halaman 1 / 1"
+vertical_alignment = 1
+
+[node name="BtnNextPage" type="Button" parent="PageNavBar" unique_id=1505370930]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(170, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ce5mm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wnjvh")
+theme_override_styles/hover = SubResource("StyleBoxTexture_s83i3")
+text = "BAB BERIKUTNYA >"
+
+[node name="QuestPanelOverlay" parent="." unique_id=111671707 instance=ExtResource("1_j33bm")]
+unique_name_in_owner = true
+visible = false
+
+[node name="StoryDialogueOverlay" parent="." unique_id=1306861288 instance=ExtResource("3_af22q")]
+unique_name_in_owner = true
+visible = false
+
+[node name="ButtonAutoFeedback" type="Node" parent="." unique_id=1845023513]
+script = ExtResource("15_rd8fg")
+click_sfx = ExtResource("6_rd8fg")

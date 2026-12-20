@@ -8,13 +8,15 @@
 [ext_resource type="Texture2D" uid="uid://bwfg4htlntumf" path="res://assets/sprites/ui/btn left.png" id="4_j6s3p"]
 [ext_resource type="PackedScene" uid="uid://cv4lmx5d5f1xb" path="res://scenes/ui/math_keypad.tscn" id="4_x6mpk"]
 [ext_resource type="Texture2D" uid="uid://d36ausjwvm77v" path="res://assets/sprites/ui/btn right.png" id="5_6ns2j"]
-[ext_resource type="Texture2D" uid="uid://cpgronowwhpvs" path="res://assets/sprites/ui/Gemini_Generated_Image_5e50fd9093a6404a-Photoroom.png" id="6_6ns2j"]
+[ext_resource type="Texture2D" uid="uid://cpgronowwhpvs" path="res://assets/sprites/environment/Gemini_Generated_Image_5e50fd9093a6404a-Photoroom.png" id="6_6ns2j"]
 [ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="6_j2336"]
 [ext_resource type="Texture2D" uid="uid://cgoswtt04ty2l" path="res://assets/sprites/ui/btn pouse.png" id="7_1ryph"]
 [ext_resource type="Texture2D" uid="uid://cgs71xxbpuoyf" path="res://assets/sprites/ui/btn home.png" id="8_j6s3p"]
 [ext_resource type="PackedScene" uid="uid://cknxpsw47vxnq" path="res://scenes/ui/pause_overlay.tscn" id="13_j2336"]
 [ext_resource type="PackedScene" uid="uid://bdilon5x4h0wx" path="res://scenes/ui/game_over_overlay.tscn" id="14_kgd86"]
 [ext_resource type="PackedScene" uid="uid://blrhoj272s58i" path="res://scenes/ui/game_win_overlay.tscn" id="15_81w0g"]
+[ext_resource type="Script" uid="uid://bjck07q0ud8fv" path="res://scenes/ui/button_auto_feedback.gd" id="16_kgd86"]
+[ext_resource type="AudioStream" uid="uid://bv1554nraje6x" path="res://assets/audio/sfx/uiclickbutton.wav" id="17_81w0g"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r3q3y"]
 texture = ExtResource("6_6ns2j")
@@ -122,6 +124,7 @@ theme_override_constants/separation = 8
 [node name="HudTitle" type="Label" parent="RootControl/RightPanel/MarginContainer/VBoxContainer/TopBar" unique_id=1388750563]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.85350984, 0.5999536, 0.37235102, 1)
 theme_override_fonts/font = SubResource("FontVariation_tldsg")
 theme_override_font_sizes/font_size = 26
 text = "MATH ARCHER"
@@ -149,7 +152,14 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_8ffk3")
 layout_mode = 2
 
 [node name="PauseOverlay" parent="." unique_id=1717845510 instance=ExtResource("13_j2336")]
+visible = false
 
 [node name="GameOverOverlay" parent="." unique_id=1664659005 instance=ExtResource("14_kgd86")]
+visible = false
 
 [node name="GameWinOverlay" parent="." unique_id=875480428 instance=ExtResource("15_81w0g")]
+visible = false
+
+[node name="ButtonAutoFeedback" type="Node" parent="." unique_id=696864408]
+script = ExtResource("16_kgd86")
+click_sfx = ExtResource("17_81w0g")

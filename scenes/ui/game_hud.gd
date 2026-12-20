@@ -3,6 +3,10 @@ extends CanvasLayer
 signal pause_requested()
 signal home_requested()
 
+@onready var pause_overlay: CanvasLayer = find_child("PauseOverlay", true, false)
+@onready var game_over_overlay: CanvasLayer = find_child("GameOverOverlay", true, false)
+@onready var game_win_overlay: CanvasLayer = find_child("GameWinOverlay", true, false)
+
 @onready var question_panel: PanelContainer = $RootControl/RightPanel/MarginContainer/VBoxContainer/QuestionPanel
 @onready var math_keypad: VBoxContainer = $RootControl/RightPanel/MarginContainer/VBoxContainer/MathKeypad
 
@@ -39,6 +43,10 @@ func _ready() -> void:
 	btn_home.focus_mode = Control.FOCUS_NONE
 	btn_pause.pressed.connect(_on_pause_pressed)
 	btn_home.pressed.connect(_on_home_pressed)
+
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_bind_top_buttons()
+	
 
 
 func _input(event: InputEvent) -> void:
@@ -87,15 +95,49 @@ func _on_submit_equation(_ignored_text: String = "") -> void:
 	question_panel.clear_error()
 	question_panel.release_input_focus()
 	EventBus.equation_submitted.emit(teks_rumus)
+	
+	
+func set_level_question(title_text: String, question_text: String, placeholder_text: String = "") -> void:
+	var q_panel := find_child("QuestionPanel", true, false)
+	if q_panel != null and q_panel.has_method("set_question_content"):
+		q_panel.set_question_content(title_text, question_text, placeholder_text)
+
+	
+func _bind_top_buttons() -> void:
+	for pause_name in ["BtnPause", "PauseButton", "PauseBtn", "ButtonPause"]:
+		var btn := find_child(pause_name, true, false) as BaseButton
+		if btn != null:
+			if not btn.pressed.is_connected(_on_pause_pressed):
+				btn.pressed.connect(_on_pause_pressed)
+			break
+
+	for home_name in ["BtnHome", "HomeButton", "BtnMenu", "MenuButton", "BtnMainMenu"]:
+		var btn := find_child(home_name, true, false) as BaseButton
+		if btn != null:
+			if not btn.pressed.is_connected(_on_home_pressed):
+				btn.pressed.connect(_on_home_pressed)
+			break
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		_on_pause_pressed()
 
 
 func _on_pause_pressed() -> void:
+	if (game_over_overlay != null and game_over_overlay.visible) or (game_win_overlay != null and game_win_overlay.visible):
+		return
 	pause_requested.emit()
-	GameManager.set_paused(not get_tree().paused)
+	if pause_overlay == null:
+		push_warning("GameHUD: Node PauseOverlay belum dimasukkan ke dalam game_hud.tscn!")
+		return
+	if pause_overlay.visible:
+		pause_overlay.close_pause()
+	else:
+		pause_overlay.open_pause()
 
 
 func _on_home_pressed() -> void:
+	if pause_overlay != null and pause_overlay.visible:
+		pause_overlay.close_pause()
 	home_requested.emit()
-	GameManager.go_to_main_menu()
-	
-	

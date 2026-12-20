@@ -34,6 +34,36 @@ func _ready() -> void:
 	if EventBus.has_signal("level_won"):
 		EventBus.level_won.connect(show_game_win)
 
+func _exit_tree() -> void:
+	if EventBus.has_signal("level_won") and EventBus.level_won.is_connected(show_game_win):
+		EventBus.level_won.disconnect(show_game_win)
+
+
+func _on_next_pressed() -> void:
+	_play_click()
+	visible = false
+	var tree := get_tree()
+	if tree != null:
+		tree.paused = false
+	next_level_clicked.emit()
+
+
+func _on_replay_pressed() -> void:
+	_play_click()
+	visible = false
+	var tree := get_tree()
+	if tree != null:
+		tree.paused = false
+	replay_clicked.emit()
+
+
+func _on_main_menu_pressed() -> void:
+	_play_click()
+	visible = false
+	var tree := get_tree()
+	if tree != null:
+		tree.paused = false
+	main_menu_clicked.emit()
 
 func show_game_win() -> void:
 	var has_next: bool = GameManager.current_level < GameManager.total_levels
@@ -64,30 +94,3 @@ func _animate_popup() -> void:
 	panel_card.scale = Vector2(0.86, 0.86)
 	var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_property(panel_card, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
-
-func _on_next_pressed() -> void:
-	_play_click()
-	visible = false
-	get_tree().paused = false
-	next_level_clicked.emit()
-	if EventBus.has_signal("next_level_requested"):
-		EventBus.next_level_requested.emit()
-
-
-func _on_replay_pressed() -> void:
-	_play_click()
-	visible = false
-	get_tree().paused = false
-	replay_clicked.emit()
-	if EventBus.has_signal("retry_level_requested"):
-		EventBus.retry_level_requested.emit()
-
-
-func _on_main_menu_pressed() -> void:
-	_play_click()
-	visible = false
-	get_tree().paused = false
-	main_menu_clicked.emit()
-	if GameManager.has_method("go_to_main_menu"):
-		GameManager.go_to_main_menu()

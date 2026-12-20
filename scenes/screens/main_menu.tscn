@@ -2,9 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://bf3nu8osvnt4r" path="res://assets/sprites/ui/home.png" id="1_dxijm"]
 [ext_resource type="Script" uid="uid://cn58fxichubxl" path="res://scenes/screens/main_menu.gd" id="1_kacuo"]
-[ext_resource type="Texture2D" uid="uid://cqchv0tctwaae" path="res://assets/sprites/ui/newbuttonplay.png" id="2_5weqt"]
-[ext_resource type="Texture2D" uid="uid://bgotuv3b4ory" path="res://assets/sprites/ui/newbuttonlibrary.png" id="3_kacuo"]
-[ext_resource type="Texture2D" uid="uid://vh5tnrfpl60l" path="res://assets/sprites/ui/buttonsettings.png" id="4_kr80i"]
+[ext_resource type="Texture2D" uid="uid://6s5ufcpxmkuh" path="res://assets/sprites/environment/halangan.png" id="3_e21yp"]
+[ext_resource type="Texture2D" uid="uid://dhgyj8jgbfpk2" path="res://assets/sprites/ui/Gemini_Generated_Image_8b44e66ccd2c4efc.png" id="4_vp5vp"]
+[ext_resource type="Texture2D" uid="uid://buaf4famlwt7j" path="res://assets/sprites/ui/Gemini_Generated_Image_8b44e66ccd2c4efc (1).png" id="5_gqnmn"]
+[ext_resource type="Texture2D" uid="uid://pk2l6kw13l3i" path="res://assets/sprites/ui/Gemini_Generated_Image_8b44e66ccd2c4efc (2).png" id="6_31k40"]
 [ext_resource type="AudioStream" uid="uid://bv1554nraje6x" path="res://assets/audio/sfx/uiclickbutton.wav" id="6_kr80i"]
 
 [node name="main_menu" type="Control" unique_id=2097467285]
@@ -28,33 +29,45 @@ expand_mode = 1
 stretch_mode = 6
 metadata/_edit_lock_ = true
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=830870442]
+layout_mode = 0
+offset_left = 1061.0
+offset_top = 238.0
+offset_right = 1154.0
+offset_bottom = 829.0
+texture = ExtResource("3_e21yp")
+expand_mode = 1
+
 [node name="PlayButton" type="TextureButton" parent="." unique_id=1790815618]
 layout_mode = 0
-offset_left = 835.0
-offset_top = 559.0
-offset_right = 1335.0
-offset_bottom = 689.0
-texture_normal = ExtResource("2_5weqt")
+offset_left = 841.9999
+offset_top = 548.0
+offset_right = 1342.0
+offset_bottom = 678.0
+rotation = -0.05235988
+texture_normal = ExtResource("4_vp5vp")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="LibraryButton" type="TextureButton" parent="." unique_id=1602040617]
 layout_mode = 0
-offset_left = 976.0
-offset_top = 412.0
-offset_right = 1276.0
-offset_bottom = 547.0
-texture_normal = ExtResource("3_kacuo")
+offset_left = 863.99994
+offset_top = 380.99997
+offset_right = 1298.0
+offset_bottom = 573.0
+rotation = 0.050614547
+texture_normal = ExtResource("5_gqnmn")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="SettingsButton" type="TextureButton" parent="." unique_id=927690489]
 layout_mode = 0
-offset_left = 976.0
-offset_top = 281.0
-offset_right = 1276.0
-offset_bottom = 416.0
-texture_normal = ExtResource("4_kr80i")
+offset_left = 877.0
+offset_top = 289.0
+offset_right = 1293.0
+offset_bottom = 470.0
+rotation = -0.050614547
+texture_normal = ExtResource("6_31k40")
 ignore_texture_size = true
 stretch_mode = 5
 

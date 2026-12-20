@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cfv0gr26abqro"]
+
+[ext_resource type="Script" uid="uid://s45njuj4hqkx" path="res://scenes/levels/level_base.gd" id="1_p7rbk"]
+[ext_resource type="PackedScene" uid="uid://dj0ac1cptv3ci" path="res://scenes/gameplay/cartesian_grid.tscn" id="2_l4xu8"]
+[ext_resource type="Script" uid="uid://bgsiqx2f8iboa" path="res://scenes/gameplay/cartesian_grid.gd" id="3_3iy5o"]
+[ext_resource type="Texture2D" uid="uid://c3rpnrg1kaoyf" path="res://assets/sprites/ui/latar.jpeg" id="4_p3ew5"]
+[ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="5_x2afm"]
+[ext_resource type="PackedScene" uid="uid://ukdu3yhlj6hi" path="res://scenes/gameplay/arrow.tscn" id="6_1vve2"]
+[ext_resource type="PackedScene" uid="uid://n8h5p5emrw1o" path="res://scenes/gameplay/fall_zone.tscn" id="7_bbft6"]
+[ext_resource type="Script" uid="uid://dojgn5w0m6mru" path="res://scenes/gameplay/fall_zone.gd" id="8_ioey5"]
+[ext_resource type="PackedScene" uid="uid://c8fcyox8r8gry" path="res://scenes/gameplay/target.tscn" id="9_4vntt"]
+[ext_resource type="Script" uid="uid://c21gxmw3p7dyw" path="res://scenes/gameplay/target.gd" id="10_48lp4"]
+[ext_resource type="PackedScene" uid="uid://cngsi8ifatohy" path="res://scenes/gameplay/player.tscn" id="11_rb8uy"]
+[ext_resource type="Script" uid="uid://cwsaajms3ed3f" path="res://scenes/gameplay/player.gd" id="12_7wjjj"]
+[ext_resource type="PackedScene" uid="uid://b33myuj8ig2ve" path="res://scenes/ui/game_hud.tscn" id="13_jqu2d"]
+[ext_resource type="Script" uid="uid://gfev0qst41i2" path="res://scenes/ui/game_hud.gd" id="14_ug1pp"]
+
+[node name="LevelBase" type="Node2D" unique_id=876898989]
+script = ExtResource("1_p7rbk")
+
+[node name="CartesianGrid" type="Node2D" parent="." unique_id=324718563 instance=ExtResource("2_l4xu8")]
+script = ExtResource("3_3iy5o")
+background_texture = ExtResource("4_p3ew5")
+overlay_kabut_color = Color(0, 0, 0, 0.5529412)
+grid_color = Color(1, 1, 1, 0.23137255)
+axis_color = Color(1, 1, 1, 1)
+custom_font = ExtResource("5_x2afm")
+label_color = Color(1, 1, 1, 1)
+label_outline_color = Color(0, 0, 0, 0.9019608)
+arrow_scene = ExtResource("6_1vve2")
+preview_line_color = Color(0.6660128, 0.37353554, 0.1998466, 0.9019608)
+
+[node name="Platforms" type="Node2D" parent="." unique_id=474007437]
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=1837152141]
+
+[node name="FallZone" type="Area2D" parent="." unique_id=999397272 instance=ExtResource("7_bbft6")]
+position = Vector2(440, 740)
+script = ExtResource("8_ioey5")
+
+[node name="Target" type="Area2D" parent="." unique_id=912504298 instance=ExtResource("9_4vntt")]
+script = ExtResource("10_48lp4")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=423217573 instance=ExtResource("11_rb8uy")]
+script = ExtResource("12_7wjjj")
+
+[node name="GameHUD" type="CanvasLayer" parent="." unique_id=1001618576 instance=ExtResource("13_jqu2d")]
+script = ExtResource("14_ug1pp")
