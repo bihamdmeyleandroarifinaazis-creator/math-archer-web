@@ -6,6 +6,8 @@
 [ext_resource type="FontFile" uid="uid://dxw434epq87ph" path="res://assets/fonts/Skranji-Bold.ttf" id="4_1oavw"]
 [ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="5_cc1ga"]
 [ext_resource type="Texture2D" uid="uid://cri5ybwaqmjia" path="res://assets/sprites/ui/slide bar.png" id="6_i3ucb"]
+[ext_resource type="Script" uid="uid://bjck07q0ud8fv" path="res://scenes/ui/button_auto_feedback.gd" id="7_1oavw"]
+[ext_resource type="AudioStream" uid="uid://bv1554nraje6x" path="res://assets/audio/sfx/uiclickbutton.wav" id="8_cc1ga"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eulkf"]
 texture = ExtResource("2_wsn6u")
@@ -15,7 +17,19 @@ expand_margin_bottom = 77.0
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c63xx"]
 texture = ExtResource("6_i3ucb")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sbilf"]
+texture = ExtResource("6_i3ucb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4mayu"]
+texture = ExtResource("6_i3ucb")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vl64w"]
+texture = ExtResource("6_i3ucb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_estrw"]
+texture = ExtResource("6_i3ucb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hmgpa"]
 texture = ExtResource("6_i3ucb")
 
 [node name="GameOverOverlay" type="CanvasLayer" unique_id=1664659005]
@@ -86,6 +100,8 @@ focus_mode = 0
 theme_override_colors/font_color = Color(0.24313726, 0.14901961, 0.08627451, 1)
 theme_override_fonts/font = ExtResource("5_cc1ga")
 theme_override_styles/normal = SubResource("StyleBoxTexture_c63xx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sbilf")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4mayu")
 text = "COBA LAGI"
 
 [node name="BtnMainMenu" type="Button" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=1345587347]
@@ -96,4 +112,10 @@ focus_mode = 0
 theme_override_colors/font_color = Color(0.24313726, 0.14901961, 0.08627451, 1)
 theme_override_fonts/font = ExtResource("5_cc1ga")
 theme_override_styles/normal = SubResource("StyleBoxTexture_vl64w")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_estrw")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hmgpa")
 text = "MAIN MENU"
+
+[node name="ButtonAutoFeedback" type="Node" parent="." unique_id=1472152070]
+script = ExtResource("7_1oavw")
+click_sfx = ExtResource("8_cc1ga")

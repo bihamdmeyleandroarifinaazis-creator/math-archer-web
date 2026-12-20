@@ -6,6 +6,8 @@
 [ext_resource type="FontFile" uid="uid://dxw434epq87ph" path="res://assets/fonts/Skranji-Bold.ttf" id="4_estrw"]
 [ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="5_hmgpa"]
 [ext_resource type="Texture2D" uid="uid://cri5ybwaqmjia" path="res://assets/sprites/ui/slide bar.png" id="6_5nx8c"]
+[ext_resource type="Script" uid="uid://bjck07q0ud8fv" path="res://scenes/ui/button_auto_feedback.gd" id="7_estrw"]
+[ext_resource type="AudioStream" uid="uid://bv1554nraje6x" path="res://assets/audio/sfx/uiclickbutton.wav" id="8_hmgpa"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7jpic"]
 texture = ExtResource("2_sbilf")
@@ -17,11 +19,9 @@ texture = ExtResource("6_5nx8c")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ros0y"]
 texture = ExtResource("6_5nx8c")
-modulate_color = Color(0.17785347, 0.17785347, 0.17785347, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_onfkl"]
 texture = ExtResource("6_5nx8c")
-modulate_color = Color(0.12298488, 0.12298488, 0.12298488, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_utpmg"]
 texture = ExtResource("6_5nx8c")
@@ -136,3 +136,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_u00fj")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_o7q21")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4whkm")
 text = "MAIN MENU"
+
+[node name="ButtonAutoFeedback" type="Node" parent="." unique_id=1797057579]
+script = ExtResource("7_estrw")
+click_sfx = ExtResource("8_hmgpa")

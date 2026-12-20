@@ -36,6 +36,29 @@ func _ready() -> void:
 
 	if EventBus.has_signal("game_over_triggered"):
 		EventBus.game_over_triggered.connect(show_game_over)
+		
+
+func _exit_tree() -> void:
+	if EventBus.has_signal("game_over_triggered") and EventBus.game_over_triggered.is_connected(show_game_over):
+		EventBus.game_over_triggered.disconnect(show_game_over)
+
+
+func _on_retry_pressed() -> void:
+	_play_click()
+	visible = false
+	var tree := get_tree()
+	if tree != null:
+		tree.paused = false
+	retry_clicked.emit()
+
+
+func _on_main_menu_pressed() -> void:
+	_play_click()
+	visible = false
+	var tree := get_tree()
+	if tree != null:
+		tree.paused = false
+	main_menu_clicked.emit()
 
 
 func show_game_over(reason: String = "") -> void:
@@ -64,21 +87,3 @@ func _animate_popup() -> void:
 	panel_card.scale = Vector2(0.86, 0.86)
 	var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_property(panel_card, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
-
-func _on_retry_pressed() -> void:
-	_play_click()
-	visible = false
-	get_tree().paused = false
-	retry_clicked.emit()
-	if EventBus.has_signal("retry_level_requested"):
-		EventBus.retry_level_requested.emit()
-
-
-func _on_main_menu_pressed() -> void:
-	_play_click()
-	visible = false
-	get_tree().paused = false
-	main_menu_clicked.emit()
-	if GameManager.has_method("go_to_main_menu"):
-		GameManager.go_to_main_menu()

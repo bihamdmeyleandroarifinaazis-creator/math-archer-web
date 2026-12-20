@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://h4qddluivkog"]
+
+[ext_resource type="PackedScene" uid="uid://cfv0gr26abqro" path="res://scenes/levels/level_base.tscn" id="1_jejc5"]
+[ext_resource type="PackedScene" uid="uid://4whyjh4b8ff6" path="res://scenes/gameplay/platform.tscn" id="2_pe0ra"]
+[ext_resource type="PackedScene" uid="uid://brxhwa550vvtm" path="res://scenes/gameplay/obstacle.tscn" id="3_hqfam"]
+[ext_resource type="Texture2D" uid="uid://c0qqpqy6heajq" path="res://assets/sprites/environment/Gemini_Generated_Image_eec361d639e7e8c1.png" id="4_836dv"]
+
+[node name="level05" unique_id=876898989 instance=ExtResource("1_jejc5")]
+level_number = 5
+
+[node name="Platform" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="0" unique_id=1330465579 instance=ExtResource("2_pe0ra")]
+position = Vector2(240, 280)
+padding_samping = 2.0
+padding_atas = 4.0
+padding_bawah = 2.0
+
+[node name="Platform2" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="1" unique_id=1616821261 instance=ExtResource("2_pe0ra")]
+position = Vector2(80, 360)
+lebar_grid = 8.0
+padding_samping = 2.0
+padding_atas = 4.0
+padding_bawah = 2.0
+
+[node name="Platform3" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="2" unique_id=171990516 instance=ExtResource("2_pe0ra")]
+position = Vector2(320, 560)
+lebar_grid = 2.0
+padding_samping = 2.0
+padding_atas = 4.0
+padding_bawah = 2.0
+
+[node name="Obstacle" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="0" unique_id=1081163029 instance=ExtResource("3_hqfam")]
+position = Vector2(520, 560)
+tinggi_grid = 14.0
+
+[node name="Obstacle2" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="1" unique_id=101387685 instance=ExtResource("3_hqfam")]
+position = Vector2(560, 480)
+tinggi_grid = 14.0
+
+[node name="Obstacle6" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="2" unique_id=387821605 instance=ExtResource("3_hqfam")]
+position = Vector2(600, 640)
+tinggi_grid = 14.0
+
+[node name="FallZone" parent="." index="3" unique_id=999397272]
+position = Vector2(480, 680)
+
+[node name="Target" parent="." index="4" unique_id=912504298]
+position = Vector2(800, 520)
+target_texture = ExtResource("4_836dv")
+target_scale = Vector2(0.04, 0.04)
+
+[node name="Player" parent="." index="5" unique_id=423217573]
+position = Vector2(240, 200)

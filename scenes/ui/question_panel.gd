@@ -72,3 +72,16 @@ func _on_level_loaded(level_data: Dictionary) -> void:
 	var teks_soal: String = str(level_data.get("question", "Masukkan persamaan yang tepat!"))
 	set_question(judul, teks_soal)
 	
+func set_question_content(title_text: String, question_text: String, placeholder_text: String = "") -> void:
+	if title_label != null and not title_text.is_empty():
+		title_label.text = title_text
+
+	if question_label != null and not question_text.is_empty():
+		question_label.text = question_text
+
+	if equation_input != null and not placeholder_text.is_empty():
+		equation_input.placeholder_text = placeholder_text
+
+	# Pastikan teks error placeholder ("erorrroro") bersih saat level baru mulai
+	if error_label != null:
+		error_label.text = ""

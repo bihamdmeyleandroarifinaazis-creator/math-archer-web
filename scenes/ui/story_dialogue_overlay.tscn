@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://bjrtm3mcomtyj"]
+
+[ext_resource type="Script" uid="uid://ccaxt1whpbgkj" path="res://scenes/ui/story_dialogue_overlay.gd" id="1_6j52r"]
+[ext_resource type="Texture2D" uid="uid://c78pb64aw2rnj" path="res://assets/sprites/ui/Gemini_Generated_Image_7a1dd6a256025440 (6).png" id="2_nbdm5"]
+[ext_resource type="Texture2D" uid="uid://c7yljskkoejvq" path="res://assets/sprites/ui/Gemini_Generated_Image_7a1dd6a256025440 (7).png" id="3_olcv1"]
+[ext_resource type="AudioStream" uid="uid://bv1554nraje6x" path="res://assets/audio/sfx/uiclickbutton.wav" id="4_dss8e"]
+[ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="5_a7ujx"]
+[ext_resource type="Texture2D" uid="uid://6566mmbu15vf" path="res://assets/sprites/ui/Gemini_Generated_Image_5825a94df00e6d9c.png" id="6_83tlj"]
+[ext_resource type="Texture2D" uid="uid://bpflkuqkxu1f2" path="res://assets/sprites/ui/btn presss.png" id="7_8xedr"]
+[ext_resource type="Script" uid="uid://bjck07q0ud8fv" path="res://scenes/ui/button_auto_feedback.gd" id="8_olcv1"]
+
+[sub_resource type="Theme" id="Theme_s52id"]
+default_font = ExtResource("5_a7ujx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u5l7s"]
+texture = ExtResource("6_83tlj")
+expand_margin_left = 81.0
+expand_margin_top = 54.0
+expand_margin_right = 63.0
+expand_margin_bottom = 30.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rxotd"]
+texture = ExtResource("7_8xedr")
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qr52c"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8xedr"]
+texture = ExtResource("7_8xedr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oxfrm"]
+texture = ExtResource("7_8xedr")
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rjjb8"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yhrru"]
+texture = ExtResource("7_8xedr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lgb1c"]
+texture = ExtResource("7_8xedr")
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dss8e"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_olcv1"]
+texture = ExtResource("7_8xedr")
+
+[node name="StoryDialogueOverlay" type="CanvasLayer" unique_id=1306861288]
+process_mode = 3
+layer = 30
+script = ExtResource("1_6j52r")
+default_left_portrait = ExtResource("2_nbdm5")
+default_right_portrait = ExtResource("3_olcv1")
+click_sfx = ExtResource("4_dss8e")
+
+[node name="DimBackground" type="ColorRect" parent="." unique_id=1568666520]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = SubResource("Theme_s52id")
+color = Color(0, 0, 0, 0.52)
+
+[node name="LeftPortrait" type="TextureRect" parent="DimBackground" unique_id=1880403789]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = -510.0
+offset_right = 340.0
+offset_bottom = -170.0
+mouse_filter = 2
+texture = ExtResource("2_nbdm5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RightPortrait" type="TextureRect" parent="DimBackground" unique_id=1206204147]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -510.0
+offset_right = -60.0
+offset_bottom = -170.0
+mouse_filter = 2
+texture = ExtResource("3_olcv1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DialoguePanel" type="PanelContainer" parent="DimBackground" unique_id=308165734]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_top = -220.0
+offset_right = -80.0
+offset_bottom = -28.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_u5l7s")
+
+[node name="MarginContainer" type="MarginContainer" parent="DimBackground/DialoguePanel" unique_id=210646955]
+layout_mode = 2
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 35
+theme_override_constants/margin_bottom = 22
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DimBackground/DialoguePanel/MarginContainer" unique_id=1221865392]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="DimBackground/DialoguePanel/MarginContainer/VBoxContainer" unique_id=1224519666]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="BtnAuto" type="Button" parent="DimBackground/DialoguePanel/MarginContainer/VBoxContainer/HeaderRow" unique_id=585991232]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 34)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_rxotd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qr52c")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8xedr")
+text = "AUTO: ON"
+
+[node name="BtnSkip" type="Button" parent="DimBackground/DialoguePanel/MarginContainer/VBoxContainer/HeaderRow" unique_id=2060894905]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 34)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_oxfrm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rjjb8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yhrru")
+text = "LEWATI"
+
+[node name="DialogueText" type="RichTextLabel" parent="DimBackground/DialoguePanel/MarginContainer/VBoxContainer" unique_id=1453487889]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "Isi percakapan karakter akan muncul di sini secara otomatis..."
+
+[node name="FooterRow" type="HBoxContainer" parent="DimBackground/DialoguePanel/MarginContainer/VBoxContainer" unique_id=858218946]
+layout_mode = 2
+alignment = 2
+
+[node name="BtnNext" type="Button" parent="DimBackground/DialoguePanel/MarginContainer/VBoxContainer/FooterRow" unique_id=1349264306]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 40)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_lgb1c")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dss8e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_olcv1")
+text = "LANJUT >"
+
+[node name="SpeakerLabel" type="Label" parent="DimBackground" unique_id=1015353608]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 177.0
+offset_top = 491.0
+offset_right = 358.0
+offset_bottom = 522.0
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Nama Karakter"
+
+[node name="ButtonAutoFeedback" type="Node" parent="." unique_id=1069398486]
+script = ExtResource("8_olcv1")
+click_sfx = ExtResource("4_dss8e")
