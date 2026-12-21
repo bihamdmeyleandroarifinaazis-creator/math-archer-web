@@ -18,6 +18,16 @@ signal home_requested()
 @onready var btn_left: BaseButton = $RootControl/DPadContainer/BtnLeft
 @onready var btn_right: BaseButton = $RootControl/DPadContainer/BtnRight
 
+@export_group("Ikon Penghitung Panah")
+@export var arrow_icon_texture: Texture2D
+## Opsional: isi jika mau pakai file PNG abu-abu sendiri. Jika kosong, otomatis jadi abu-abu lewat shader.
+@export var arrow_used_texture: Texture2D
+@export var arrow_icon_size: Vector2 = Vector2(36, 36)
+@export_range(0.2, 1.0, 0.05) var used_opacity: float = 0.55
+
+var _gray_material: ShaderMaterial
+var _last_shots_left: int = -1
+
 var _hold_left: bool = false
 var _hold_right: bool = false
 var _hold_up: bool = false
@@ -141,3 +151,79 @@ func _on_home_pressed() -> void:
 	if pause_overlay != null and pause_overlay.visible:
 		pause_overlay.close_pause()
 	home_requested.emit()
+	
+func set_shots_left(current: int, max_val: int) -> void:
+	var container := find_child("ShotsContainer", true, false) as BoxContainer
+	if container != null and arrow_icon_texture != null:
+		# Buat ulang ikon kalau jumlah maksimal panah berubah (misal level 3 vs 5 panah)
+		if container.get_child_count() != max_val:
+			for child in container.get_children():
+				container.remove_child(child)
+				child.queue_free()
+
+			for i in range(max_val):
+				var icon := TextureRect.new()
+				icon.texture = arrow_icon_texture
+				icon.custom_minimum_size = arrow_icon_size
+				icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				icon.pivot_offset = arrow_icon_size * 0.5
+				container.add_child(icon)
+
+		var icons := container.get_children()
+		for i in range(icons.size()):
+			var icon := icons[i] as TextureRect
+			if icon == null:
+				continue
+
+			var is_available: bool = i < current
+			if is_available:
+				icon.texture = arrow_icon_texture
+				icon.material = null
+				icon.modulate = Color.WHITE
+			else:
+				if arrow_used_texture != null:
+					icon.texture = arrow_used_texture
+					icon.material = null
+					icon.modulate = Color(1.0, 1.0, 1.0, used_opacity)
+				else:
+					icon.texture = arrow_icon_texture
+					icon.material = _get_grayscale_material()
+					icon.modulate = Color.WHITE
+
+				# Efek memantul kecil khusus panah yang baru saja terpakai
+				if _last_shots_left > current and i >= current and i < _last_shots_left:
+					_animate_icon_used(icon)
+
+		_last_shots_left = current
+
+	# Tetap jalan kalau ShotsLabel masih ada di scene
+	var lbl := find_child("ShotsLabel", true, false) as Label
+	if lbl != null:
+		lbl.text = "%d / %d" % [current, max_val]
+
+
+func _get_grayscale_material() -> ShaderMaterial:
+	if _gray_material == null:
+		var sh := Shader.new()
+		sh.code = """
+shader_type canvas_item;
+uniform float opacity : hint_range(0.0, 1.0) = 0.55;
+void fragment() {
+	vec4 tex = texture(TEXTURE, UV);
+	float gray = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
+	COLOR = vec4(vec3(gray * 0.8), tex.a * opacity);
+}
+"""
+		_gray_material = ShaderMaterial.new()
+		_gray_material.shader = sh
+	_gray_material.set_shader_parameter("opacity", used_opacity)
+	return _gray_material
+
+
+func _animate_icon_used(icon: TextureRect) -> void:
+	icon.pivot_offset = icon.size * 0.5 if icon.size != Vector2.ZERO else arrow_icon_size * 0.5
+	var tw := create_tween()
+	tw.tween_property(icon, "scale", Vector2(0.72, 0.72), 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(icon, "scale", Vector2.ONE, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)

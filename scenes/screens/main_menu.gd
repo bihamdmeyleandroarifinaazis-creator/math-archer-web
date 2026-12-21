@@ -1,6 +1,6 @@
 extends Control
 
-@export_file("*.tscn") var roadmap_scene_path: String = "res://scenes/ui/roadmap_screen.tscn"
+@export_file("*.tscn") var roadmap_scene_path: String = "res://scenes/screens/roadmap_screen.tscn"
 
 @onready var play_button: TextureButton = $PlayButton
 @onready var library_button: TextureButton = $LibraryButton
@@ -28,13 +28,9 @@ func _ready() -> void:
 	library_button.pressed.connect(_on_library_button_pressed)
 	settings_button.pressed.connect(_on_settings_button_pressed)
 
-
-func _set_center_pivot(btn: Control) -> void:
-	var old_pivot := btn.pivot_offset
-	var new_pivot := btn.size / 2.0
-	var delta := new_pivot - old_pivot
-	btn.position += btn.get_transform().basis_xform(delta) - delta
-	btn.pivot_offset = new_pivot
+	# Mulai muat World Map diam-diam di background sejak Main Menu tampil
+	if ResourceLoader.exists(roadmap_scene_path):
+		ResourceLoader.load_threaded_request(roadmap_scene_path)
 
 
 func _on_btn_play_pressed() -> void:
@@ -48,13 +44,30 @@ func _on_btn_play_pressed() -> void:
 		return
 
 	_is_changing_scene = true
-	if click_sound.playing:
-		await click_sound.finished
 
 	var tree := get_tree()
-	if tree != null:
+	if tree == null:
+		return
+	await tree.create_timer(0.1).timeout
+
+	var status := ResourceLoader.load_threaded_get_status(roadmap_scene_path)
+	if status == ResourceLoader.THREAD_LOAD_LOADED:
+		var packed := ResourceLoader.load_threaded_get(roadmap_scene_path) as PackedScene
+		tree.paused = false
+		tree.call_deferred("change_scene_to_packed", packed)
+	else:
 		tree.paused = false
 		tree.call_deferred("change_scene_to_file", roadmap_scene_path)
+
+
+func _set_center_pivot(btn: Control) -> void:
+	var old_pivot := btn.pivot_offset
+	var new_pivot := btn.size / 2.0
+	var delta := new_pivot - old_pivot
+	btn.position += btn.get_transform().basis_xform(delta) - delta
+	btn.pivot_offset = new_pivot
+
+
 
 
 func _on_library_button_pressed() -> void:

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://1758tv0wdfn7" path="res://scenes/ui/question_panel.tscn" id="1_acb04"]
 [ext_resource type="Script" uid="uid://gfev0qst41i2" path="res://scenes/ui/game_hud.gd" id="1_tldsg"]
 [ext_resource type="Texture2D" uid="uid://b0kjyp62cyyp1" path="res://assets/sprites/ui/panel soal bg.png" id="2_20ki6"]
+[ext_resource type="Texture2D" uid="uid://dci6qi3l8li11" path="res://assets/sprites/ui/Gemini_Generated_Image_aa5bc052f5939067.png" id="2_81w0g"]
 [ext_resource type="Texture2D" uid="uid://cv4iuib8h0sbt" path="res://assets/sprites/ui/btn up.png" id="2_sd8kv"]
 [ext_resource type="Texture2D" uid="uid://d0g0sytw4fx6t" path="res://assets/sprites/ui/btn down.png" id="3_1ryph"]
 [ext_resource type="Texture2D" uid="uid://bwfg4htlntumf" path="res://assets/sprites/ui/btn left.png" id="4_j6s3p"]
@@ -38,6 +39,7 @@ texture = ExtResource("2_20ki6")
 
 [node name="GameHUD" type="CanvasLayer" unique_id=1001618576]
 script = ExtResource("1_tldsg")
+arrow_icon_texture = ExtResource("2_81w0g")
 
 [node name="RootControl" type="Control" parent="." unique_id=483252796]
 layout_mode = 3
@@ -125,6 +127,8 @@ theme_override_constants/separation = 8
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.85350984, 0.5999536, 0.37235102, 1)
+theme_override_colors/font_outline_color = Color(0.24323347, 0.14187238, 0.067440346, 1)
+theme_override_constants/outline_size = 11
 theme_override_fonts/font = SubResource("FontVariation_tldsg")
 theme_override_font_sizes/font_size = 26
 text = "MATH ARCHER"
@@ -150,6 +154,22 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_8ffk3")
 
 [node name="MathKeypad" parent="RootControl/RightPanel/MarginContainer/VBoxContainer" unique_id=1900244532 instance=ExtResource("4_x6mpk")]
 layout_mode = 2
+
+[node name="ShotsContainer" type="HBoxContainer" parent="." unique_id=1397893077]
+offset_left = 961.0
+offset_top = 53.0
+offset_right = 1151.0
+offset_bottom = 79.0
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="." unique_id=964394361]
+offset_left = 903.0
+offset_top = 55.0
+offset_right = 948.0
+offset_bottom = 77.0
+theme_override_colors/font_color = Color(0.9634519, 0.8427674, 0.7433589, 1)
+theme_override_fonts/font = ExtResource("6_j2336")
+text = "Panah :"
 
 [node name="PauseOverlay" parent="." unique_id=1717845510 instance=ExtResource("13_j2336")]
 visible = false

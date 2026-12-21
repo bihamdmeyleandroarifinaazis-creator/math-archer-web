@@ -3,6 +3,7 @@ extends CanvasLayer
 signal resumed()
 signal restart_requested()
 signal main_menu_requested()
+signal world_map_requested()
 
 @export var click_sfx: AudioStream
 
@@ -12,6 +13,7 @@ signal main_menu_requested()
 @onready var btn_resume: Button = %BtnResume
 @onready var btn_restart: Button = %BtnRestart
 @onready var btn_main_menu: Button = %BtnMainMenu
+@onready var btn_world_map: BaseButton = find_child("BtnWorldMap", true, false) as BaseButton
 
 var _sfx_player: AudioStreamPlayer
 var _master_bus: int = 0
@@ -39,17 +41,12 @@ func _ready() -> void:
 	btn_restart.pressed.connect(_on_restart_pressed)
 	btn_main_menu.pressed.connect(_on_main_menu_pressed)
 
-func _on_restart_pressed() -> void:
-	_play_click()
-	close_pause()
-	restart_requested.emit()
+	if btn_world_map != null:
+		btn_world_map.pressed.connect(_on_world_map_pressed)
+	else:
+		push_warning("PauseOverlay: Node 'BtnWorldMap' tidak ditemukan! Cek nama node di pause_overlay.tscn.")
 
 
-func _on_main_menu_pressed() -> void:
-	_play_click()
-	close_pause()
-	main_menu_requested.emit()
-	
 func open_pause() -> void:
 	_sync_audio_ui()
 	visible = true
@@ -124,3 +121,28 @@ func _on_resume_pressed() -> void:
 	_play_click()
 	close_pause()
 	resumed.emit()
+
+
+func _on_restart_pressed() -> void:
+	_play_click()
+	close_pause()
+	restart_requested.emit()
+
+
+func _on_main_menu_pressed() -> void:
+	_play_click()
+	close_pause()
+	main_menu_requested.emit()
+
+
+func _on_world_map_pressed() -> void:
+	_play_click()
+	close_pause()
+	if world_map_requested.get_connections().size() > 0:
+		world_map_requested.emit()
+	else:
+		for path in ["res://scenes/ui/roadmap_screen.tscn", "res://scenes/screens/roadmap_screen.tscn"]:
+			if ResourceLoader.exists(path):
+				get_tree().call_deferred("change_scene_to_file", path)
+				return
+		push_error("PauseOverlay: roadmap_screen.tscn tidak ditemukan di scenes/ui/ maupun scenes/screens/.")

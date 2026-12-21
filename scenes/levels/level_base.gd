@@ -7,8 +7,10 @@ const MAIN_MENU_CANDIDATES: Array[String] = [
 	"res://scenes/ui/main_menu.tscn"
 ]
 
-@export_range(1, 5, 1) var level_number: int = 1
+@export_range(1, 50, 1) var level_number: int = 1
+@export_range(1, 10, 1) var max_shots: int = 5
 @export var next_level_path: String = ""
+@export_file("*.tscn") var roadmap_scene_path: String = "res://scenes/screens/roadmap_screen.tscn"
 
 @export_group("Custom Pertanyaan (Kosongkan agar ambil dari levels.json)")
 @export var custom_title: String = ""
@@ -19,6 +21,8 @@ const MAIN_MENU_CANDIDATES: Array[String] = [
 @onready var player: CharacterBody2D = $Player
 @onready var hud: CanvasLayer = $GameHUD
 
+var _shots_left: int = 5
+var _is_level_won: bool = false
 var _level_data: Dictionary = {}
 var _is_changing_scene: bool = false
 
@@ -32,13 +36,24 @@ func _ready() -> void:
 
 	if not EventBus.equation_submitted.is_connected(_on_equation_submitted):
 		EventBus.equation_submitted.connect(_on_equation_submitted)
+	if EventBus.has_signal("level_won") and not EventBus.level_won.is_connected(_on_level_won):
+		EventBus.level_won.connect(_on_level_won)
+
+	if ResourceLoader.exists(roadmap_scene_path):
+		ResourceLoader.load_threaded_request(roadmap_scene_path)
 
 	_connect_hud_and_overlays()
+
+	_shots_left = max_shots
+	_is_level_won = false
+	_update_shots_ui()
 
 
 func _exit_tree() -> void:
 	if EventBus.equation_submitted.is_connected(_on_equation_submitted):
 		EventBus.equation_submitted.disconnect(_on_equation_submitted)
+	if EventBus.has_signal("level_won") and EventBus.level_won.is_connected(_on_level_won):
+		EventBus.level_won.disconnect(_on_level_won)
 
 
 func _connect_hud_and_overlays() -> void:
@@ -52,6 +67,8 @@ func _connect_hud_and_overlays() -> void:
 	if pause_ov != null:
 		if pause_ov.has_signal("restart_requested") and not pause_ov.restart_requested.is_connected(_on_retry_requested):
 			pause_ov.restart_requested.connect(_on_retry_requested)
+		if pause_ov.has_signal("world_map_requested") and not pause_ov.world_map_requested.is_connected(_on_world_map_requested):
+			pause_ov.world_map_requested.connect(_on_world_map_requested)
 		if pause_ov.has_signal("main_menu_requested") and not pause_ov.main_menu_requested.is_connected(_on_main_menu_requested):
 			pause_ov.main_menu_requested.connect(_on_main_menu_requested)
 
@@ -102,8 +119,11 @@ func _apply_question_from_json() -> void:
 
 
 func _on_equation_submitted(eq_text: String) -> void:
-	if not is_inside_tree() or _is_changing_scene:
+	if not is_inside_tree() or _is_changing_scene or _is_level_won:
 		return
+	if _shots_left <= 0:
+		return
+
 	var bow_pos: Vector2 = player.get_arrow_spawn_math_pos(grid)
 	var facing: float = player.get_facing_direction()
 
@@ -111,13 +131,61 @@ func _on_equation_submitted(eq_text: String) -> void:
 	if not shot["valid"]:
 		return
 
+	_shots_left -= 1
+	_update_shots_ui()
+
 	player.play_shoot_animation()
 	var tree := get_tree()
 	if tree == null:
 		return
 	await tree.create_timer(0.22).timeout
-	if is_instance_valid(grid) and is_inside_tree():
-		grid.launch_prepared_arrow(shot["screen_path"])
+	if not is_instance_valid(grid) or not is_inside_tree():
+		return
+
+	var arrow: Area2D = grid.launch_prepared_arrow(shot["screen_path"])
+	if _shots_left <= 0:
+		if is_instance_valid(arrow):
+			arrow.tree_exited.connect(_on_last_arrow_finished, CONNECT_ONE_SHOT)
+		else:
+			_on_last_arrow_finished()
+
+
+func _on_last_arrow_finished() -> void:
+	if not is_inside_tree() or _is_level_won or _is_changing_scene:
+		return
+	var tree := get_tree()
+	if tree == null:
+		return
+	await tree.create_timer(0.25).timeout
+	if not _is_level_won and is_inside_tree():
+		EventBus.game_over_triggered.emit("kehabisan anak panah")
+
+
+func _update_shots_ui() -> void:
+	if hud != null and hud.has_method("set_shots_left"):
+		hud.set_shots_left(_shots_left, max_shots)
+
+
+func _on_level_won() -> void:
+	_is_level_won = true
+	_unlock_next_level()
+
+
+func _unlock_next_level() -> void:
+	var next_lv: int = level_number + 1
+
+	var tree := get_tree()
+	if tree != null:
+		var current_max: int = int(tree.get_meta("max_unlocked_level", 1))
+		if next_lv > current_max:
+			tree.set_meta("max_unlocked_level", next_lv)
+
+	var save_node := get_node_or_null("/root/SaveSystem")
+	if save_node != null:
+		if save_node.has_method("unlock_level"):
+			save_node.unlock_level(next_lv)
+		elif save_node.has_method("complete_level"):
+			save_node.complete_level(level_number)
 
 
 func _on_retry_requested() -> void:
@@ -132,24 +200,37 @@ func _on_retry_requested() -> void:
 
 
 func _on_next_level_requested() -> void:
+	_unlock_next_level()
+	_on_world_map_requested()
+
+
+func _on_world_map_requested() -> void:
 	if _is_changing_scene or not is_inside_tree():
 		return
 	var tree := get_tree()
 	if tree == null:
 		return
+
+	var target_path: String = roadmap_scene_path
+	if not ResourceLoader.exists(target_path):
+		for candidate in ["res://scenes/ui/roadmap_screen.tscn", "res://scenes/screens/roadmap_screen.tscn"]:
+			if ResourceLoader.exists(candidate):
+				target_path = candidate
+				break
+
+	if not ResourceLoader.exists(target_path):
+		push_error("LevelBase: File World Map tidak ditemukan -> " + roadmap_scene_path)
+		return
+
 	_is_changing_scene = true
 	tree.paused = false
 
-	var target_path: String = next_level_path.strip_edges()
-	if target_path.is_empty():
-		target_path = "res://scenes/levels/level_%02d.tscn" % (level_number + 1)
-
-	if ResourceLoader.exists(target_path):
-		tree.call_deferred("change_scene_to_file", target_path)
+	var status := ResourceLoader.load_threaded_get_status(target_path)
+	if status == ResourceLoader.THREAD_LOAD_LOADED:
+		var packed := ResourceLoader.load_threaded_get(target_path) as PackedScene
+		tree.call_deferred("change_scene_to_packed", packed)
 	else:
-		print("[LEVEL] File level berikutnya belum ditemukan: ", target_path)
-		_is_changing_scene = false
-		_on_main_menu_requested()
+		tree.call_deferred("change_scene_to_file", target_path)
 
 
 func _on_main_menu_requested() -> void:
