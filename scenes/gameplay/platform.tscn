@@ -5,13 +5,11 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fdage"]
 resource_local_to_scene = true
-size = Vector2(157, 15)
+size = Vector2(156, 30)
 
 [node name="Platform" type="StaticBody2D" unique_id=1330465579]
 script = ExtResource("1_fdage")
-padding_samping = null
-padding_atas = null
-padding_bawah = null
+satu_arah = false
 
 [node name="Visual" type="NinePatchRect" parent="." unique_id=279901912]
 offset_left = -80.0
@@ -19,8 +17,9 @@ offset_top = -18.0
 offset_right = 80.0
 offset_bottom = 18.0
 texture = ExtResource("1_ku4vl")
+region_rect = Rect2(80, 304, 3937, 449)
 axis_stretch_horizontal = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1502763744]
+position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_fdage")
-one_way_collision = true

@@ -9,39 +9,21 @@ next_level_path = "res://scenes/levels/level_02.tscn"
 
 [node name="Platform" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="0" unique_id=1330465579 instance=ExtResource("2_uvc87")]
 position = Vector2(360, 560)
-padding_samping = 2.0
-padding_atas = 4.0
-padding_bawah = 2.0
 
 [node name="Platform3" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="1" unique_id=2126266043 instance=ExtResource("2_uvc87")]
 position = Vector2(200, 440)
-padding_samping = 2.0
-padding_atas = 4.0
-padding_bawah = 2.0
 
 [node name="Platform4" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="2" unique_id=164313131 instance=ExtResource("2_uvc87")]
 position = Vector2(120, 360)
-padding_samping = 2.0
-padding_atas = 4.0
-padding_bawah = 2.0
 
 [node name="Platform5" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="3" unique_id=1677871714 instance=ExtResource("2_uvc87")]
-position = Vector2(320, 280)
-padding_samping = 2.0
-padding_atas = 4.0
-padding_bawah = 2.0
+position = Vector2(320, 320)
 
 [node name="Platform6" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="4" unique_id=1432869660 instance=ExtResource("2_uvc87")]
 position = Vector2(160, 200)
-padding_samping = 2.0
-padding_atas = 4.0
-padding_bawah = 2.0
 
 [node name="Platform7" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="5" unique_id=2038825627 instance=ExtResource("2_uvc87")]
 position = Vector2(721, 219)
-padding_samping = 2.0
-padding_atas = 4.0
-padding_bawah = 2.0
 
 [node name="FallZone" parent="." index="3" unique_id=999397272]
 position = Vector2(560, 680)

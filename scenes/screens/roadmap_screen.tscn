@@ -77,6 +77,9 @@ texture = ExtResource("5_br2oe")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rd8fg"]
 texture = ExtResource("5_br2oe")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_50wog"]
+texture = ExtResource("5_br2oe")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ce5mm"]
 texture = ExtResource("5_br2oe")
 
@@ -84,6 +87,9 @@ texture = ExtResource("5_br2oe")
 texture = ExtResource("5_br2oe")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s83i3"]
+texture = ExtResource("5_br2oe")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1ey3t"]
 texture = ExtResource("5_br2oe")
 
 [node name="RoadmapScreen" type="Control" unique_id=920073212]
@@ -311,6 +317,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_adcyl")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_oxnw1")
 theme_override_styles/hover = SubResource("StyleBoxTexture_rd8fg")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_50wog")
 text = "< BAB SEBELUMNYA"
 
 [node name="PageInfoLabel" type="Label" parent="PageNavBar" unique_id=691541857]
@@ -328,6 +335,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_ce5mm")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_wnjvh")
 theme_override_styles/hover = SubResource("StyleBoxTexture_s83i3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_1ey3t")
 text = "BAB BERIKUTNYA >"
 
 [node name="QuestPanelOverlay" parent="." unique_id=111671707 instance=ExtResource("1_j33bm")]
