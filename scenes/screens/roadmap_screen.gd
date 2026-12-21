@@ -88,10 +88,17 @@ func _load_json() -> void:
 func _get_max_unlocked_level() -> int:
 	if unlock_all_for_test:
 		return maxi(99, _levels.size())
+
+	var max_lv: int = 1
 	var save_node := get_node_or_null("/root/SaveSystem")
 	if save_node != null and save_node.has_method("get_max_unlocked_level"):
-		return int(save_node.get_max_unlocked_level())
-	return 1
+		max_lv = maxi(max_lv, int(save_node.get_max_unlocked_level()))
+
+	var tree := get_tree()
+	if tree != null:
+		max_lv = maxi(max_lv, int(tree.get_meta("max_unlocked_level", 1)))
+
+	return max_lv
 
 
 func _get_chapter_info(page_idx: int) -> Dictionary:

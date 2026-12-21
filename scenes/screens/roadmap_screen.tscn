@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="1_gmukd"]
 [ext_resource type="PackedScene" uid="uid://nsws8lctyn2m" path="res://scenes/ui/quest_panel_overlay.tscn" id="1_j33bm"]
-[ext_resource type="Script" uid="uid://cve10utq6t3pg" path="res://scenes/ui/roadmap_screen.gd" id="2_87o4h"]
+[ext_resource type="Script" uid="uid://cve10utq6t3pg" path="res://scenes/screens/roadmap_screen.gd" id="2_87o4h"]
 [ext_resource type="Texture2D" uid="uid://bvvqodfvmdbsu" path="res://assets/sprites/ui/Gemini_Generated_Image_3b01d01d965a15ad.jpeg" id="2_n7g88"]
 [ext_resource type="Texture2D" uid="uid://cfw233w0fnt3g" path="res://assets/sprites/ui/Gemini_Generated_Image_7a1dd6a256025440 (5).png" id="3_87o4h"]
 [ext_resource type="PackedScene" uid="uid://bjrtm3mcomtyj" path="res://scenes/ui/story_dialogue_overlay.tscn" id="3_af22q"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://esjv16kb11or" path="res://assets/sprites/ui/input box.png" id="5_br2oe"]
 [ext_resource type="Texture2D" uid="uid://5lhyfgh5msja" path="res://assets/sprites/ui/Gemini_Generated_Image_7a1dd6a256025440 (2).png" id="5_oxnw1"]
 [ext_resource type="AudioStream" uid="uid://bv1554nraje6x" path="res://assets/audio/sfx/uiclickbutton.wav" id="6_rd8fg"]
+[ext_resource type="Texture2D" uid="uid://datpp7hqsb73m" path="res://assets/sprites/ui/Gemini_Generated_Image_bcf1c96325ab2e75.png" id="8_wnjvh"]
 [ext_resource type="Texture2D" uid="uid://cpm02j07i3nb8" path="res://assets/sprites/ui/btn key press.png" id="10_oxnw1"]
 [ext_resource type="Texture2D" uid="uid://bpflkuqkxu1f2" path="res://assets/sprites/ui/btn presss.png" id="11_rd8fg"]
 [ext_resource type="Script" uid="uid://bjck07q0ud8fv" path="res://scenes/ui/button_auto_feedback.gd" id="15_rd8fg"]
@@ -50,9 +51,10 @@ default_font = ExtResource("1_gmukd")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_85xvg"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j33bm"]
-texture = ExtResource("3_87o4h")
+texture = ExtResource("8_wnjvh")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e21yp"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_81w0g"]
+texture = ExtResource("8_wnjvh")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vp5vp"]
 texture = ExtResource("3_87o4h")
@@ -266,7 +268,7 @@ custom_minimum_size = Vector2(67, 67)
 layout_mode = 2
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_j33bm")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_e21yp")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_81w0g")
 theme_override_styles/hover = SubResource("StyleBoxTexture_vp5vp")
 
 [node name="ChapterTitleLabel" type="Label" parent="TopBar" unique_id=104389695]
@@ -283,7 +285,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 48)
 layout_mode = 2
 focus_mode = 0
-theme_override_colors/font_color = Color(0.14117648, 0.09411765, 0.023529412, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_styles/normal = SubResource("StyleBoxTexture_lccky")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_tsqid")
 theme_override_styles/hover = SubResource("StyleBoxTexture_j6vl5")

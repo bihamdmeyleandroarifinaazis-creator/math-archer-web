@@ -67,14 +67,16 @@ func _on_main_menu_pressed() -> void:
 
 func show_game_win() -> void:
 	var has_next: bool = GameManager.current_level < GameManager.total_levels
-	btn_next_level.visible = has_next
+	btn_next_level.visible = true
 
 	if has_next:
 		title_label.text = "GAME WIN!"
 		message_label.text = "Tepat sasaran! Persamaanmu berhasil mengenai target dengan akurat."
+		btn_next_level.text = "LANJUT KE PETA"
 	else:
 		title_label.text = "MISI SELESAI!"
 		message_label.text = "Hebat! Seluruh tantangan panahan matematika berhasil ditaklukkan."
+		btn_next_level.text = "KEMBALI KE PETA"
 
 	visible = true
 	_animate_popup()

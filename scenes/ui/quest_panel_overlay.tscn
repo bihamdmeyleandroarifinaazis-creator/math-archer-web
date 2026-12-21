@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bqub54xnh8xc3" path="res://scenes/ui/quest_panel_overlay.gd" id="1_lefp5"]
 [ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="2_u5l7s"]
 [ext_resource type="Texture2D" uid="uid://r8xcsntbupms" path="res://assets/sprites/ui/panel hud bg.png" id="3_s52id"]
+[ext_resource type="Texture2D" uid="uid://datpp7hqsb73m" path="res://assets/sprites/ui/Gemini_Generated_Image_bcf1c96325ab2e75.png" id="4_oxfrm"]
 [ext_resource type="Texture2D" uid="uid://cfw233w0fnt3g" path="res://assets/sprites/ui/Gemini_Generated_Image_7a1dd6a256025440 (5).png" id="4_rxotd"]
 [ext_resource type="Texture2D" uid="uid://cri5ybwaqmjia" path="res://assets/sprites/ui/slide bar.png" id="5_oxfrm"]
 [ext_resource type="Script" uid="uid://bjck07q0ud8fv" path="res://scenes/ui/button_auto_feedback.gd" id="6_rxotd"]
@@ -19,9 +20,10 @@ expand_margin_right = 99.0
 expand_margin_bottom = 99.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2h421"]
-texture = ExtResource("4_rxotd")
+texture = ExtResource("4_oxfrm")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3gon0"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l35k2"]
+texture = ExtResource("4_oxfrm")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_olcv1"]
 texture = ExtResource("4_rxotd")
@@ -33,6 +35,9 @@ texture = ExtResource("5_oxfrm")
 texture = ExtResource("5_oxfrm")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f5crs"]
+texture = ExtResource("5_oxfrm")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7togo"]
 texture = ExtResource("5_oxfrm")
 
 [node name="QuestPanelOverlay" type="CanvasLayer" unique_id=111671707]
@@ -82,11 +87,11 @@ vertical_alignment = 1
 
 [node name="BtnClose" type="Button" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer/TopRow" unique_id=202370972]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(42, 42)
+custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_2h421")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_3gon0")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_l35k2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_olcv1")
 
 [node name="TitleLabel" type="Label" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=2146089510]
@@ -136,6 +141,7 @@ focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_wnjvh")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_s83i3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_f5crs")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_7togo")
 text = "MULAI MISI"
 
 [node name="ButtonAutoFeedback" type="Node" parent="." unique_id=375511126]

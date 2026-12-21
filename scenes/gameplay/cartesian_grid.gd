@@ -283,10 +283,11 @@ func prepare_shot(equation_text: String, start_math_pos: Vector2, facing_dir: fl
 	return {"valid": true, "error": "", "screen_path": screen_path}
 
 
-func launch_prepared_arrow(screen_path: PackedVector2Array) -> void:
+func launch_prepared_arrow(screen_path: PackedVector2Array) -> Area2D:
 	if screen_path.size() < 2:
-		return
+		return null
 	_spawn_arrow(screen_path)
+	return _active_arrow
 
 
 func _trim_branch_from_bow(

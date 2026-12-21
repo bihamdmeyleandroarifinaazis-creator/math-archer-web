@@ -162,6 +162,18 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_6ns2j")
 theme_override_styles/hover = SubResource("StyleBoxTexture_j2336")
 text = "ULANGI LEVEL"
 
+[node name="BtnWorldMap" type="Button" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=1329531311]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.30588236, 0.18039216, 0.101960786, 1)
+theme_override_fonts/font = ExtResource("3_f8idx")
+theme_override_styles/normal = SubResource("StyleBoxTexture_dwf47")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_kgd86")
+theme_override_styles/hover = SubResource("StyleBoxTexture_81w0g")
+text = "PETA LEVEL"
+
 [node name="BtnMainMenu" type="Button" parent="DimBackground/CenterContainer/PanelCard/MarginContainer/VBoxContainer" unique_id=1145145120]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 46)
