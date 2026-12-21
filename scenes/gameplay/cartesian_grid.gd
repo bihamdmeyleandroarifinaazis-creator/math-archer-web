@@ -277,11 +277,59 @@ func prepare_shot(equation_text: String, start_math_pos: Vector2, facing_dir: fl
 	for pt in trimmed_math:
 		screen_path.append(math_to_screen(pt))
 
-	_preview_branches_screen = [screen_path]
+	var preview_path := _clip_screen_path_at_blocker(screen_path)
+	_preview_branches_screen = [preview_path]
 	queue_redraw()
 
 	return {"valid": true, "error": "", "screen_path": screen_path}
 
+func _clip_screen_path_at_blocker(screen_path: PackedVector2Array) -> PackedVector2Array:
+	if screen_path.size() < 2 or not is_inside_tree():
+		return screen_path
+
+	var space_state := get_world_2d().direct_space_state
+	var exclude_rids: Array[RID] = []
+	var root := get_tree().current_scene
+	if root != null:
+		for node in root.find_children("*", "CharacterBody2D", true, false):
+			if node is CollisionObject2D:
+				exclude_rids.append(node.get_rid())
+
+	var clipped := PackedVector2Array([screen_path[0]])
+
+	for i in range(screen_path.size() - 1):
+		var p1_local: Vector2 = screen_path[i]
+		var p2_local: Vector2 = screen_path[i + 1]
+		var p1_global: Vector2 = to_global(p1_local)
+		var p2_global: Vector2 = to_global(p2_local)
+
+		if p1_global.distance_squared_to(p2_global) > 0.01:
+			var query := PhysicsRayQueryParameters2D.create(p1_global, p2_global)
+			query.collide_with_bodies = true
+			query.collide_with_areas = false
+			query.exclude = exclude_rids
+
+			var hit := space_state.intersect_ray(query)
+			if not hit.is_empty():
+				var collider = hit["collider"]
+				if collider is Node and _is_path_blocker(collider):
+					clipped.append(to_local(hit["position"]))
+					return clipped
+
+		clipped.append(p2_local)
+
+	return clipped
+
+
+func _is_path_blocker(body: Node) -> bool:
+	if body.is_in_group("player") or body is CharacterBody2D:
+		return false
+	return (
+		body.is_in_group("obstacle")
+		or body.is_in_group("platform")
+		or body is StaticBody2D
+		or body is TileMapLayer
+	)
 
 func launch_prepared_arrow(screen_path: PackedVector2Array) -> Area2D:
 	if screen_path.size() < 2:

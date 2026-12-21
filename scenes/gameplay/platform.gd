@@ -45,6 +45,8 @@ const GRID_SIZE: float = 40.0
 
 var _cached_tex: Texture2D = null
 var _cached_rect: Rect2 = Rect2()
+var _shake_tween: Tween
+
 
 
 func _ready() -> void:
@@ -79,7 +81,7 @@ func _hitung_area_isi(tex: Texture2D) -> Rect2:
 	var min_y: int = h
 	var max_x: int = -1
 	var max_y: int = -1
-
+	
 	for y in range(0, h, step):
 		for x in range(0, w, step):
 			if img.get_pixel(x, y).a > 0.15:
@@ -122,3 +124,20 @@ func _update_ukuran() -> void:
 
 	visual.size = Vector2(lebar_px, tebal_px)
 	visual.position = Vector2(-lebar_px * 0.5, -tebal_px * 0.5)
+
+
+func on_arrow_blocked(_arrow: Node) -> void:
+	if visual == null:
+		return
+
+	var base_pos := Vector2(-visual.size.x * 0.5, -visual.size.y * 0.5)
+	if _shake_tween != null and _shake_tween.is_valid():
+		_shake_tween.kill()
+	visual.position = base_pos
+
+	_shake_tween = create_tween()
+	_shake_tween.tween_property(visual, "position", base_pos + Vector2(-5.0, -2.0), 0.04)
+	_shake_tween.tween_property(visual, "position", base_pos + Vector2(5.0, 2.0), 0.04)
+	_shake_tween.tween_property(visual, "position", base_pos + Vector2(-3.0, 1.0), 0.04)
+	_shake_tween.tween_property(visual, "position", base_pos + Vector2(3.0, -1.0), 0.04)
+	_shake_tween.tween_property(visual, "position", base_pos, 0.04)
