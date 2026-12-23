@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cg4vk34x6t1ng"
-path="res://.godot/imported/Gemini_Generated_Image_baf86d783de25164.png-e23ae9fe1ac11b9482db785f7be10de2.ctex"
+uid="uid://bvp85e3ugagov"
+path="res://.godot/imported/target_03_crystal.png-70cea6854cebcaed31f9ab633348a3aa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/environment/Gemini_Generated_Image_baf86d783de25164.png"
-dest_files=["res://.godot/imported/Gemini_Generated_Image_baf86d783de25164.png-e23ae9fe1ac11b9482db785f7be10de2.ctex"]
+source_file="res://assets/sprites/environment/target_03_crystal.png"
+dest_files=["res://.godot/imported/target_03_crystal.png-70cea6854cebcaed31f9ab633348a3aa.ctex"]
 
 [params]
 

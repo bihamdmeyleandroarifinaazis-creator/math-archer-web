@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cfv0gr26abqro" path="res://scenes/levels/level_base.tscn" id="1_c5o3r"]
 [ext_resource type="PackedScene" uid="uid://4whyjh4b8ff6" path="res://scenes/gameplay/platform.tscn" id="2_3acmf"]
 [ext_resource type="PackedScene" uid="uid://brxhwa550vvtm" path="res://scenes/gameplay/obstacle.tscn" id="3_3acmf"]
-[ext_resource type="Texture2D" uid="uid://cg4vk34x6t1ng" path="res://assets/sprites/environment/Gemini_Generated_Image_baf86d783de25164.png" id="3_yjjx0"]
+[ext_resource type="Texture2D" uid="uid://cg4vk34x6t1ng" path="res://assets/sprites/environment/target_02_lantern.png" id="3_yjjx0"]
 
 [node name="level02" unique_id=876898989 instance=ExtResource("1_c5o3r")]
 level_number = 2
@@ -11,33 +11,58 @@ next_level_path = "res://scenes/levels/level_03.tscn"
 
 [node name="Platform" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="0" unique_id=1330465579 instance=ExtResource("2_3acmf")]
 position = Vector2(160, 320)
-padding_samping = 2.0
-padding_atas = 4.0
-padding_bawah = 2.0
 
 [node name="Platform2" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="1" unique_id=787050884 instance=ExtResource("2_3acmf")]
-position = Vector2(280, 240)
+position = Vector2(521, 367)
 lebar_grid = 2.0
-padding_samping = 2.0
-padding_atas = 4.0
-padding_bawah = 2.0
 
-[node name="Platform3" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="2" unique_id=1393784156 instance=ExtResource("2_3acmf")]
+[node name="Platform5" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="2" unique_id=1617641471 instance=ExtResource("2_3acmf")]
+position = Vector2(480, 400)
+lebar_grid = 2.0
+
+[node name="Platform6" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="3" unique_id=998986008 instance=ExtResource("2_3acmf")]
+position = Vector2(440, 320)
+lebar_grid = 2.0
+
+[node name="Platform7" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="4" unique_id=848723212 instance=ExtResource("2_3acmf")]
+position = Vector2(720, 400)
+lebar_grid = 2.0
+
+[node name="Platform8" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="5" unique_id=1463482373 instance=ExtResource("2_3acmf")]
+position = Vector2(760, 360)
+lebar_grid = 2.0
+
+[node name="Platform9" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="6" unique_id=31356486 instance=ExtResource("2_3acmf")]
+position = Vector2(760, 320)
+lebar_grid = 2.0
+
+[node name="Platform4" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="7" unique_id=501895812 instance=ExtResource("2_3acmf")]
+position = Vector2(680, 368)
+lebar_grid = 2.0
+
+[node name="Platform3" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="8" unique_id=1393784156 instance=ExtResource("2_3acmf")]
 position = Vector2(280, 600)
 lebar_grid = 2.0
-padding_samping = 2.0
-padding_atas = 4.0
-padding_bawah = 2.0
+
+[node name="Platform10" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="9" unique_id=826070356 instance=ExtResource("2_3acmf")]
+position = Vector2(440, 600)
+lebar_grid = 2.0
+
+[node name="Platform11" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="10" unique_id=1526790567 instance=ExtResource("2_3acmf")]
+position = Vector2(600, 600)
+lebar_grid = 2.0
 
 [node name="Obstacle" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="0" unique_id=1081163029 instance=ExtResource("3_3acmf")]
-position = Vector2(520, 600)
-tinggi_grid = 4.5
+position = Vector2(520, 240)
+
+[node name="Obstacle2" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="1" unique_id=268527670 instance=ExtResource("3_3acmf")]
+position = Vector2(680, 240)
 
 [node name="FallZone" parent="." index="3" unique_id=999397272]
 position = Vector2(526, 689)
 
 [node name="Target" parent="." index="4" unique_id=912504298]
-position = Vector2(680, 560)
+position = Vector2(600, 160)
 target_texture = ExtResource("3_yjjx0")
 target_scale = Vector2(0.06, 0.06)
 

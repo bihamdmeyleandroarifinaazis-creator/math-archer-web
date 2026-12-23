@@ -14,6 +14,7 @@ signal main_menu_clicked()
 @onready var btn_main_menu: Button = %BtnMainMenu
 
 var _sfx_player: AudioStreamPlayer
+var _story_after_text: String = ""
 
 
 func _ready() -> void:
@@ -34,9 +35,31 @@ func _ready() -> void:
 	if EventBus.has_signal("level_won"):
 		EventBus.level_won.connect(show_game_win)
 
+
 func _exit_tree() -> void:
 	if EventBus.has_signal("level_won") and EventBus.level_won.is_connected(show_game_win):
 		EventBus.level_won.disconnect(show_game_win)
+
+
+func set_story_after(text: String) -> void:
+	_story_after_text = text.strip_edges()
+
+
+func show_game_win() -> void:
+	var has_next: bool = GameManager.current_level < GameManager.total_levels
+	btn_next_level.visible = true
+
+	if has_next:
+		title_label.text = "GAME WIN!"
+		message_label.text = _story_after_text if not _story_after_text.is_empty() else "Tepat sasaran! Persamaanmu berhasil mengenai target dengan akurat."
+		btn_next_level.text = "LANJUT KE PETA"
+	else:
+		title_label.text = "MISI SELESAI!"
+		message_label.text = _story_after_text if not _story_after_text.is_empty() else "Hebat! Seluruh tantangan panahan matematika berhasil ditaklukkan."
+		btn_next_level.text = "KEMBALI KE PETA"
+
+	visible = true
+	_animate_popup()
 
 
 func _on_next_pressed() -> void:
@@ -64,22 +87,6 @@ func _on_main_menu_pressed() -> void:
 	if tree != null:
 		tree.paused = false
 	main_menu_clicked.emit()
-
-func show_game_win() -> void:
-	var has_next: bool = GameManager.current_level < GameManager.total_levels
-	btn_next_level.visible = true
-
-	if has_next:
-		title_label.text = "GAME WIN!"
-		message_label.text = "Tepat sasaran! Persamaanmu berhasil mengenai target dengan akurat."
-		btn_next_level.text = "LANJUT KE PETA"
-	else:
-		title_label.text = "MISI SELESAI!"
-		message_label.text = "Hebat! Seluruh tantangan panahan matematika berhasil ditaklukkan."
-		btn_next_level.text = "KEMBALI KE PETA"
-
-	visible = true
-	_animate_popup()
 
 
 func _play_click() -> void:

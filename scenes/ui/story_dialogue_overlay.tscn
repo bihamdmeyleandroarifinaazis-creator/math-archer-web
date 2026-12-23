@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bjrtm3mcomtyj"]
 
 [ext_resource type="Script" uid="uid://ccaxt1whpbgkj" path="res://scenes/ui/story_dialogue_overlay.gd" id="1_6j52r"]
-[ext_resource type="Texture2D" uid="uid://c78pb64aw2rnj" path="res://assets/sprites/ui/Gemini_Generated_Image_7a1dd6a256025440 (6).png" id="2_nbdm5"]
+[ext_resource type="Texture2D" uid="uid://c78pb64aw2rnj" path="res://assets/sprites/ui/archer_normal.png" id="2_nbdm5"]
 [ext_resource type="Texture2D" uid="uid://c7yljskkoejvq" path="res://assets/sprites/ui/Gemini_Generated_Image_7a1dd6a256025440 (7).png" id="3_olcv1"]
 [ext_resource type="AudioStream" uid="uid://bv1554nraje6x" path="res://assets/audio/sfx/uiclickbutton.wav" id="4_dss8e"]
 [ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="5_a7ujx"]

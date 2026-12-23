@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0qqpqy6heajq"
-path="res://.godot/imported/Gemini_Generated_Image_eec361d639e7e8c1.png-0b2394c1d02566fe67a789451cf27517.ctex"
+uid="uid://t4rjg3f3vciq"
+path="res://.godot/imported/target_04_seed.png-291d4a06ca3c5b37523d610a0006fabf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/environment/Gemini_Generated_Image_eec361d639e7e8c1.png"
-dest_files=["res://.godot/imported/Gemini_Generated_Image_eec361d639e7e8c1.png-0b2394c1d02566fe67a789451cf27517.ctex"]
+source_file="res://assets/sprites/environment/target_04_seed.png"
+dest_files=["res://.godot/imported/target_04_seed.png-291d4a06ca3c5b37523d610a0006fabf.ctex"]
 
 [params]
 

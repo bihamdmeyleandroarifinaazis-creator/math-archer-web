@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://btq0aqt581fiy" path="res://assets/sprites/player/jump.png" id="4_xwg0q"]
 [ext_resource type="Texture2D" uid="uid://cf0dcyi05ar0w" path="res://assets/sprites/player/Shoot.png" id="5_efdaw"]
 [ext_resource type="Texture2D" uid="uid://j3371c546yqv" path="res://assets/sprites/player/walk.png" id="6_7j5wu"]
+[ext_resource type="Texture2D" uid="uid://db8p7dqrw4bpb" path="res://assets/sprites/player/shoot_up.png" id="6_olumy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hkk1c"]
 atlas = ExtResource("2_olumy")
@@ -61,6 +62,22 @@ region = Rect2(2048, 0, 1024, 1024)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r76rk"]
 atlas = ExtResource("5_efdaw")
+region = Rect2(3072, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxmvi"]
+atlas = ExtResource("6_olumy")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwg0q"]
+atlas = ExtResource("6_olumy")
+region = Rect2(1024, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efdaw"]
+atlas = ExtResource("6_olumy")
+region = Rect2(2048, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7j5wu"]
+atlas = ExtResource("6_olumy")
 region = Rect2(3072, 0, 1024, 1024)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_485d1"]
@@ -145,6 +162,23 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_xxmvi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwg0q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efdaw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7j5wu")
+}],
+"loop": 1,
+"name": &"shoot_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_485d1")
 }, {
 "duration": 1.0,
@@ -172,7 +206,7 @@ script = ExtResource("1_03k2y")
 position = Vector2(0, -5.56)
 scale = Vector2(0.07, 0.07)
 sprite_frames = SubResource("SpriteFrames_1nupm")
-animation = &"fall"
+animation = &"shoot_up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=438448723]
 shape = SubResource("CapsuleShape2D_8ffk3")

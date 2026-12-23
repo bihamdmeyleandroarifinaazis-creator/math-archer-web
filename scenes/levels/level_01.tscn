@@ -2,36 +2,34 @@
 
 [ext_resource type="PackedScene" uid="uid://cfv0gr26abqro" path="res://scenes/levels/level_base.tscn" id="1_2djvx"]
 [ext_resource type="PackedScene" uid="uid://4whyjh4b8ff6" path="res://scenes/gameplay/platform.tscn" id="2_uvc87"]
-[ext_resource type="Texture2D" uid="uid://bs2x3vn8n8vpn" path="res://assets/sprites/environment/lonceng.png" id="3_qdh5e"]
+[ext_resource type="Texture2D" uid="uid://bs2x3vn8n8vpn" path="res://assets/sprites/environment/target_01_bell.png" id="3_qdh5e"]
 
 [node name="Level01" unique_id=876898989 instance=ExtResource("1_2djvx")]
 next_level_path = "res://scenes/levels/level_02.tscn"
+custom_placeholder = "y=c"
 
 [node name="Platform" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="0" unique_id=1330465579 instance=ExtResource("2_uvc87")]
-position = Vector2(360, 560)
+position = Vector2(640, 560)
 
 [node name="Platform3" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="1" unique_id=2126266043 instance=ExtResource("2_uvc87")]
-position = Vector2(200, 440)
+position = Vector2(440, 520)
 
 [node name="Platform4" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="2" unique_id=164313131 instance=ExtResource("2_uvc87")]
-position = Vector2(120, 360)
+position = Vector2(280, 440)
 
 [node name="Platform5" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="3" unique_id=1677871714 instance=ExtResource("2_uvc87")]
-position = Vector2(320, 320)
+position = Vector2(160, 320)
 
-[node name="Platform6" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="4" unique_id=1432869660 instance=ExtResource("2_uvc87")]
-position = Vector2(160, 200)
-
-[node name="Platform7" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="5" unique_id=2038825627 instance=ExtResource("2_uvc87")]
-position = Vector2(721, 219)
+[node name="Platform7" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="4" unique_id=2038825627 instance=ExtResource("2_uvc87")]
+position = Vector2(643, 343)
 
 [node name="FallZone" parent="." index="3" unique_id=999397272]
 position = Vector2(560, 680)
 
 [node name="Target" parent="." index="4" unique_id=912504298]
-position = Vector2(720, 160)
+position = Vector2(640, 280)
 scale = Vector2(0.2, 0.2)
 target_texture = ExtResource("3_qdh5e")
 
 [node name="Player" parent="." index="5" unique_id=423217573]
-position = Vector2(360, 480)
+position = Vector2(640, 480)
