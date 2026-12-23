@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://c6lhp52asvoi1"]
+
+[ext_resource type="Script" uid="uid://bw85cnt2gqidg" path="res://scenes/screens/settings_menu.gd" id="1_1ubcf"]
+[ext_resource type="FontFile" uid="uid://deeeu3t8bdhlm" path="res://assets/fonts/NewAmsterdam-Regular.ttf" id="1_d7k0v"]
+[ext_resource type="Texture2D" uid="uid://calnxdphps78n" path="res://assets/sprites/ui/btn key normal.png" id="2_1ubcf"]
+[ext_resource type="Texture2D" uid="uid://f1icmwchuxyc" path="res://assets/sprites/ui/background settings.png" id="2_8lle7"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8lle7"]
+texture = ExtResource("2_1ubcf")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ja1i3"]
+texture = ExtResource("2_1ubcf")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_72yg7"]
+texture = ExtResource("2_1ubcf")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3qyfs"]
+
+[node name="SettingsMenu" type="Control" unique_id=1800417062]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1ubcf")
+
+[node name="Background" type="ColorRect" parent="." unique_id=455984943]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=923925184]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_8lle7")
+
+[node name="MainMargin" type="MarginContainer" parent="." unique_id=660345663]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RootVBox" type="VBoxContainer" parent="MainMargin" unique_id=622745418]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="MainMargin/RootVBox" unique_id=1019352515]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MainMargin/RootVBox/Header" unique_id=1534846527]
+visible = false
+layout_mode = 2
+text = "PENGATURAN"
+
+[node name="Spacer" type="Control" parent="MainMargin/RootVBox/Header" unique_id=1663624629]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BackButton" type="Button" parent="MainMargin/RootVBox/Header" unique_id=1213465087]
+custom_minimum_size = Vector2(172, 92)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.9991513, 0.99285084, 0.9890744, 1)
+theme_override_colors/font_outline_color = Color(0.16470589, 0.09411765, 0.03137255, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("1_d7k0v")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_8lle7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ja1i3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_72yg7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3qyfs")
+text = "BACK
+"
+
+[node name="CenterArea" type="CenterContainer" parent="MainMargin/RootVBox" unique_id=2110827564]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="WoodPanel" type="PanelContainer" parent="MainMargin/RootVBox/CenterArea" unique_id=714970087]
+layout_mode = 2
+
+[node name="PaperPanel" type="PanelContainer" parent="MainMargin/RootVBox/CenterArea/WoodPanel" unique_id=1462552944]
+layout_mode = 2
+
+[node name="CardVBox" type="VBoxContainer" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel" unique_id=561756964]
+layout_mode = 2
+
+[node name="CardTitle" type="Label" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox" unique_id=1898902647]
+layout_mode = 2
+text = "PENGATURAN SUARA"
+horizontal_alignment = 1
+
+[node name="TopDivider" type="ColorRect" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox" unique_id=2039148771]
+layout_mode = 2
+
+[node name="BgmRow" type="VBoxContainer" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox" unique_id=31576557]
+layout_mode = 2
+
+[node name="BgmHeader" type="HBoxContainer" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox/BgmRow" unique_id=175131907]
+layout_mode = 2
+
+[node name="BgmLabel" type="Label" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox/BgmRow/BgmHeader" unique_id=1797486793]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Musik Latar"
+
+[node name="BgmValue" type="Label" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox/BgmRow/BgmHeader" unique_id=840087578]
+layout_mode = 2
+text = "80%"
+horizontal_alignment = 2
+
+[node name="BgmSlider" type="HSlider" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox/BgmRow" unique_id=1311309953]
+layout_mode = 2
+
+[node name="SfxRow" type="VBoxContainer" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox" unique_id=959535165]
+layout_mode = 2
+
+[node name="SfxHeader" type="HBoxContainer" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox/SfxRow" unique_id=1545735416]
+layout_mode = 2
+
+[node name="SfxLabel" type="Label" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox/SfxRow/SfxHeader" unique_id=1701941407]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Efek Suara"
+
+[node name="SfxValue" type="Label" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox/SfxRow/SfxHeader" unique_id=1427729234]
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="SfxSlider" type="HSlider" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox/SfxRow" unique_id=1135731678]
+layout_mode = 2
+
+[node name="BottomDivider" type="ColorRect" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox" unique_id=865360158]
+layout_mode = 2
+
+[node name="MuteRow" type="HBoxContainer" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox" unique_id=950405328]
+layout_mode = 2
+
+[node name="MuteLabel" type="Label" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox/MuteRow" unique_id=952532534]
+layout_mode = 2
+text = "Suara Game"
+
+[node name="MuteSpacer" type="Control" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox/MuteRow" unique_id=534744106]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MuteButton" type="Button" parent="MainMargin/RootVBox/CenterArea/WoodPanel/PaperPanel/CardVBox/MuteRow" unique_id=779519602]
+layout_mode = 2
+text = "AKTIF"

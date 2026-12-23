@@ -11,14 +11,19 @@ config_version=5
 [application]
 
 config/name="math-archer-mediapembelajaran"
-run/main_scene="uid://b71qc2wcoracf"
+run/main_scene="uid://c6lhp52asvoi1"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://dc2q1vc60xf5"
 
 [autoload]
 
 EventBus="*uid://dant3k330lx6c"
 GameManager="*uid://dllx3kgw2pnax"
+AudioManager="*uid://bgjqqb6lqnfnf"
 
 [display]
 
