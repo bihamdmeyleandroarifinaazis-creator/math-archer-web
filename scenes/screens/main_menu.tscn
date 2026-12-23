@@ -73,3 +73,4 @@ stretch_mode = 5
 
 [node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1340220092]
 stream = ExtResource("6_kr80i")
+bus = &"SFX"

@@ -1,6 +1,7 @@
 [gd_resource type="AudioBusLayout" format=3 uid="uid://dc2q1vc60xf5"]
 
 [resource]
+bus/0/send = &"BGM 2"
 bus/1/name = &"BGM"
 bus/1/solo = false
 bus/1/mute = false

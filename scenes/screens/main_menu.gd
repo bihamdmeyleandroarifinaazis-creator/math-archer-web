@@ -1,6 +1,8 @@
 extends Control
 
 @export_file("*.tscn") var roadmap_scene_path: String = "res://scenes/screens/roadmap_screen.tscn"
+@export_file("*.tscn") var library_scene_path: String = "res://scenes/screens/library_screen.tscn"
+@export_file("*.tscn") var settings_scene_path: String = "res://scenes/screens/settings_menu.tscn"
 
 @onready var play_button: TextureButton = $PlayButton
 @onready var library_button: TextureButton = $LibraryButton
@@ -47,6 +49,7 @@ func _on_btn_play_pressed() -> void:
 
 	var tree := get_tree()
 	if tree == null:
+		_is_changing_scene = false
 		return
 	await tree.create_timer(0.1).timeout
 
@@ -68,20 +71,34 @@ func _set_center_pivot(btn: Control) -> void:
 	btn.pivot_offset = new_pivot
 
 
-
-
 func _on_library_button_pressed() -> void:
-	_play_click_sound()
-	# Aktifkan nanti saat library_screen sudah siap:
-	# await click_sound.finished
-	# get_tree().change_scene_to_file("res://scenes/screens/library_screen.tscn")
+	_change_scene_with_click(library_scene_path, "Library")
 
 
 func _on_settings_button_pressed() -> void:
+	_change_scene_with_click(settings_scene_path, "Settings")
+
+
+func _change_scene_with_click(target_path: String, scene_label: String) -> void:
+	if _is_changing_scene:
+		return
+
 	_play_click_sound()
-	# Aktifkan nanti saat settings_menu sudah siap:
-	# await click_sound.finished
-	# get_tree().change_scene_to_file("res://scenes/screens/settings_menu.tscn")
+
+	if not ResourceLoader.exists(target_path):
+		push_error("MainMenu: File %s tidak ditemukan di -> %s" % [scene_label, target_path])
+		return
+
+	_is_changing_scene = true
+
+	var tree := get_tree()
+	if tree == null:
+		_is_changing_scene = false
+		return
+	await tree.create_timer(0.1).timeout
+
+	tree.paused = false
+	tree.call_deferred("change_scene_to_file", target_path)
 
 
 func _play_click_sound() -> void:
