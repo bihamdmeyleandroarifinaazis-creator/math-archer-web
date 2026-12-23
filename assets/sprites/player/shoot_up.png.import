@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bs2x3vn8n8vpn"
-path="res://.godot/imported/lonceng.png-e3b69a9d174c2a4b5c19d1dd9a66714b.ctex"
+uid="uid://db8p7dqrw4bpb"
+path="res://.godot/imported/shoot_up.png-d9842b4e954aadd16bb4379c65fd808e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/environment/lonceng.png"
-dest_files=["res://.godot/imported/lonceng.png-e3b69a9d174c2a4b5c19d1dd9a66714b.ctex"]
+source_file="res://assets/sprites/player/shoot_up.png"
+dest_files=["res://.godot/imported/shoot_up.png-d9842b4e954aadd16bb4379c65fd808e.ctex"]
 
 [params]
 

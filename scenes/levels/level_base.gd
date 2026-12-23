@@ -114,8 +114,13 @@ func _apply_question_from_json() -> void:
 	if final_placeholder.is_empty():
 		final_placeholder = str(_level_data.get("placeholder", "ax + by = c"))
 
-	if hud != null and hud.has_method("set_level_question"):
-		hud.set_level_question(final_title, final_question, final_placeholder)
+	if hud != null:
+		if hud.has_method("set_level_question"):
+			hud.set_level_question(final_title, final_question, final_placeholder)
+
+		var gamewin_ov := hud.find_child("GameWinOverlay", true, false)
+		if gamewin_ov != null and gamewin_ov.has_method("set_story_after"):
+			gamewin_ov.set_story_after(str(_level_data.get("story_after", "")))
 
 
 func _on_equation_submitted(eq_text: String) -> void:
@@ -134,7 +139,16 @@ func _on_equation_submitted(eq_text: String) -> void:
 	_shots_left -= 1
 	_update_shots_ui()
 
-	player.play_shoot_animation()
+	var path: PackedVector2Array = shot["screen_path"]
+	var shoot_dir := Vector2.RIGHT
+	if path.size() >= 3:
+		var look_idx: int = mini(5, path.size() - 1)
+		shoot_dir = (path[look_idx] - path[1]).normalized()
+	elif path.size() == 2:
+		shoot_dir = (path[1] - path[0]).normalized()
+
+	player.play_shoot_animation(shoot_dir)
+
 	var tree := get_tree()
 	if tree == null:
 		return

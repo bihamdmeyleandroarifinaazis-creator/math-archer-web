@@ -3,36 +3,26 @@
 [ext_resource type="PackedScene" uid="uid://cfv0gr26abqro" path="res://scenes/levels/level_base.tscn" id="1_ps4tf"]
 [ext_resource type="PackedScene" uid="uid://4whyjh4b8ff6" path="res://scenes/gameplay/platform.tscn" id="2_lcxk4"]
 [ext_resource type="PackedScene" uid="uid://brxhwa550vvtm" path="res://scenes/gameplay/obstacle.tscn" id="3_r8ojw"]
-[ext_resource type="Texture2D" uid="uid://bvp85e3ugagov" path="res://assets/sprites/environment/Gemini_Generated_Image_42d434e5576c54d1.png" id="4_1jnh5"]
+[ext_resource type="Texture2D" uid="uid://bvp85e3ugagov" path="res://assets/sprites/environment/target_03_crystal.png" id="4_1jnh5"]
 
 [node name="level03" unique_id=876898989 instance=ExtResource("1_ps4tf")]
 level_number = 3
 next_level_path = "res://scenes/levels/level_04.tscn"
 
 [node name="Platform3" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="0" unique_id=2047424424 instance=ExtResource("2_lcxk4")]
-position = Vector2(120, 360)
-lebar_grid = 1.0
-padding_samping = 2.0
-padding_atas = 4.0
-padding_bawah = 2.0
+position = Vector2(280, 440)
+lebar_grid = 3.5
 
 [node name="Platform4" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="1" unique_id=1330465579 instance=ExtResource("2_lcxk4")]
-position = Vector2(200, 280)
+position = Vector2(360, 600)
 lebar_grid = 1.0
-padding_samping = 2.0
-padding_atas = 4.0
-padding_bawah = 2.0
 
 [node name="Platform2" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="2" unique_id=1594260968 instance=ExtResource("2_lcxk4")]
-position = Vector2(280, 160)
-lebar_grid = 7.0
-padding_samping = 2.0
-padding_atas = 4.0
-padding_bawah = 2.0
+position = Vector2(200, 280)
+lebar_grid = 3.0
 
 [node name="Obstacle" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="0" unique_id=1081163029 instance=ExtResource("3_r8ojw")]
 position = Vector2(480, 280)
-tinggi_grid = 9.0
 
 [node name="FallZone" parent="." index="3" unique_id=999397272]
 position = Vector2(515, 689)
@@ -43,4 +33,4 @@ target_texture = ExtResource("4_1jnh5")
 target_scale = Vector2(0.04, 0.04)
 
 [node name="Player" parent="." index="5" unique_id=423217573]
-position = Vector2(320, 80)
+position = Vector2(200, 160)

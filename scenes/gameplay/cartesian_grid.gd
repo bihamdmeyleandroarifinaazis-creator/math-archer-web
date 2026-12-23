@@ -75,8 +75,24 @@ const FALLBACK_ARROW_SCENE_PATH: String = "res://scenes/gameplay/Arrow.tscn"
 	set(v): dash_length = v; queue_redraw()
 @export var gap_length: float = 7.0:
 	set(v): gap_length = v; queue_redraw()
+## Tampilkan grafik persamaan penuh (garis/parabola utuh) tipis di lapisan belakang
+@export var tampilkan_grafik_utuh: bool = true:
+	set(v): tampilkan_grafik_utuh = v; queue_redraw()
+## Tetap tampilkan bayangan grafik utuh saat persamaan valid tapi tidak melewati busur
+@export var tampilkan_grafik_saat_meleset: bool = true
+@export var full_graph_color: Color = Color(1.0, 0.95, 0.82, 0.35):
+	set(v): full_graph_color = v; queue_redraw()
+@export_range(1.0, 5.0, 0.5) var full_graph_width: float = 1.8:
+	set(v): full_graph_width = v; queue_redraw()
+@export var tampilkan_titik_benturan: bool = true:
+	set(v): tampilkan_titik_benturan = v; queue_redraw()
+@export var impact_dot_color: Color = Color(1.0, 0.35, 0.25, 0.95):
+	set(v): impact_dot_color = v; queue_redraw()
 
+var _full_graph_branches_screen: Array[PackedVector2Array] = []
 var _preview_branches_screen: Array[PackedVector2Array] = []
+var _has_impact_point: bool = false
+var _impact_point_screen: Vector2 = Vector2.ZERO
 var _active_arrow: Area2D = null
 
 
@@ -150,9 +166,20 @@ func _draw() -> void:
 	_draw_label_text(font, x_right + Vector2(6, 5), "X", label_font_size + 1)
 	_draw_label_text(font, y_top + Vector2(10, 4), "Y", label_font_size + 1)
 
-	# 5. Gambar Garis Lintasan Putus-Putus
+	# 5a. Lapisan Belakang: Grafik Persamaan Utuh (dari ujung ke ujung bidang)
+	if tampilkan_grafik_utuh:
+		for full_branch in _full_graph_branches_screen:
+			if full_branch.size() >= 2:
+				draw_polyline(full_branch, full_graph_color, full_graph_width, true)
+
+	# 5b. Lapisan Depan: Lintasan Fisik Panah (putus-putus, berhenti di penghalang)
 	for branch in _preview_branches_screen:
 		_draw_dashed_polyline(branch, preview_line_color, preview_line_width, dash_length, gap_length)
+
+	# 5c. Penanda Titik Benturan pada Platform / Dinding
+	if tampilkan_titik_benturan and _has_impact_point:
+		draw_circle(_impact_point_screen, 4.5, impact_dot_color)
+		draw_arc(_impact_point_screen, 5.0, 0.0, TAU, 16, Color(1.0, 0.98, 0.92, 0.9), 1.5, true)
 
 
 func _draw_texture_cover(tex: Texture2D, dest_rect: Rect2, tint: Color) -> void:
@@ -225,8 +252,22 @@ func screen_to_math(screen_pos: Vector2) -> Vector2:
 
 
 func clear_preview() -> void:
+	_full_graph_branches_screen.clear()
 	_preview_branches_screen.clear()
+	_has_impact_point = false
 	queue_redraw()
+
+
+func _convert_branches_to_screen(branches: Array) -> Array[PackedVector2Array]:
+	var result_screen: Array[PackedVector2Array] = []
+	for branch in branches:
+		if branch.size() < 2:
+			continue
+		var pts := PackedVector2Array()
+		for pt in branch:
+			pts.append(math_to_screen(pt))
+		result_screen.append(pts)
+	return result_screen
 
 
 func prepare_shot(equation_text: String, start_math_pos: Vector2, facing_dir: float = 1.0) -> Dictionary:
@@ -245,6 +286,8 @@ func prepare_shot(equation_text: String, start_math_pos: Vector2, facing_dir: fl
 		EventBus.equation_error.emit(result["error"])
 		return {"valid": false, "error": result["error"], "screen_path": PackedVector2Array()}
 
+	var full_branches_screen: Array[PackedVector2Array] = _convert_branches_to_screen(result["branches"])
+
 	var best_branch: PackedVector2Array = PackedVector2Array()
 	var best_idx: int = -1
 	var best_dist: float = INF
@@ -259,6 +302,9 @@ func prepare_shot(equation_text: String, start_math_pos: Vector2, facing_dir: fl
 
 	if best_idx == -1 or best_dist > toleransi_busur:
 		clear_preview()
+		if tampilkan_grafik_saat_meleset:
+			_full_graph_branches_screen = full_branches_screen
+			queue_redraw()
 		var msg := "Lintasan tidak melewati posisi busur (%.1f, %.1f)! Sesuaikan rumus atau geser pemanah." % [
 			start_math_pos.x,
 			start_math_pos.y
@@ -269,6 +315,9 @@ func prepare_shot(equation_text: String, start_math_pos: Vector2, facing_dir: fl
 	var trimmed_math := _trim_branch_from_bow(best_branch, best_idx, start_math_pos, facing_dir)
 	if trimmed_math.size() < 2:
 		clear_preview()
+		if tampilkan_grafik_saat_meleset:
+			_full_graph_branches_screen = full_branches_screen
+			queue_redraw()
 		var msg := "Lintasan langsung keluar batas bidang dari arah hadap pemanah."
 		EventBus.equation_error.emit(msg)
 		return {"valid": false, "error": msg, "screen_path": PackedVector2Array()}
@@ -277,15 +326,19 @@ func prepare_shot(equation_text: String, start_math_pos: Vector2, facing_dir: fl
 	for pt in trimmed_math:
 		screen_path.append(math_to_screen(pt))
 
-	var preview_path := _clip_screen_path_at_blocker(screen_path)
-	_preview_branches_screen = [preview_path]
+	var clip_result: Dictionary = _clip_screen_path_at_blocker(screen_path)
+	_full_graph_branches_screen = full_branches_screen
+	_preview_branches_screen = [clip_result["path"]]
+	_has_impact_point = clip_result["hit"]
+	_impact_point_screen = clip_result["hit_pos"]
 	queue_redraw()
 
 	return {"valid": true, "error": "", "screen_path": screen_path}
 
-func _clip_screen_path_at_blocker(screen_path: PackedVector2Array) -> PackedVector2Array:
+
+func _clip_screen_path_at_blocker(screen_path: PackedVector2Array) -> Dictionary:
 	if screen_path.size() < 2 or not is_inside_tree():
-		return screen_path
+		return {"path": screen_path, "hit": false, "hit_pos": Vector2.ZERO}
 
 	var space_state := get_world_2d().direct_space_state
 	var exclude_rids: Array[RID] = []
@@ -313,12 +366,13 @@ func _clip_screen_path_at_blocker(screen_path: PackedVector2Array) -> PackedVect
 			if not hit.is_empty():
 				var collider = hit["collider"]
 				if collider is Node and _is_path_blocker(collider):
-					clipped.append(to_local(hit["position"]))
-					return clipped
+					var hit_local: Vector2 = to_local(hit["position"])
+					clipped.append(hit_local)
+					return {"path": clipped, "hit": true, "hit_pos": hit_local}
 
 		clipped.append(p2_local)
 
-	return clipped
+	return {"path": clipped, "hit": false, "hit_pos": Vector2.ZERO}
 
 
 func _is_path_blocker(body: Node) -> bool:
@@ -330,6 +384,7 @@ func _is_path_blocker(body: Node) -> bool:
 		or body is StaticBody2D
 		or body is TileMapLayer
 	)
+
 
 func launch_prepared_arrow(screen_path: PackedVector2Array) -> Area2D:
 	if screen_path.size() < 2:
