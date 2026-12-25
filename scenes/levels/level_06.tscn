@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cgk328mrps6hp"]
+
+[ext_resource type="PackedScene" uid="uid://cfv0gr26abqro" path="res://scenes/levels/level_base.tscn" id="1_j2blp"]
+[ext_resource type="PackedScene" uid="uid://4whyjh4b8ff6" path="res://scenes/gameplay/platform.tscn" id="2_sjpyf"]
+[ext_resource type="PackedScene" uid="uid://brxhwa550vvtm" path="res://scenes/gameplay/obstacle.tscn" id="3_atdb5"]
+[ext_resource type="Texture2D" uid="uid://bmg1lgatvmfko" path="res://assets/sprites/environment/target_06_bell.png" id="4_sjpyf"]
+
+[node name="level06" unique_id=876898989 instance=ExtResource("1_j2blp")]
+level_number = 6
+max_shots = 3
+next_level_path = "res://scenes/levels/level_07.tscn"
+
+[node name="Platform" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="0" unique_id=1330465579 instance=ExtResource("2_sjpyf")]
+position = Vector2(278, 514)
+tema = 3
+tebal_px = 24.0
+
+[node name="Platform2" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="1" unique_id=140014916 instance=ExtResource("2_sjpyf")]
+position = Vector2(520, 413)
+tema = 3
+lebar_grid = 2.5
+tebal_px = 20.0
+
+[node name="Obstacle2" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="0" unique_id=1081163029 instance=ExtResource("3_atdb5")]
+position = Vector2(477, 677)
+tema = 3
+lebar_grid = 4.0
+tinggi_grid = 8.0
+
+[node name="Obstacle3" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="1" unique_id=1243143050 instance=ExtResource("3_atdb5")]
+position = Vector2(400, 590)
+tema = 3
+lebar_grid = 2.5
+tinggi_grid = 8.0
+
+[node name="Obstacle" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="2" unique_id=995844761 instance=ExtResource("3_atdb5")]
+position = Vector2(437, 481)
+tema = 3
+lebar_grid = 2.5
+tinggi_grid = 13.0
+
+[node name="FallZone" parent="." index="3" unique_id=999397272]
+position = Vector2(463, 688)
+
+[node name="Target" parent="." index="4" unique_id=912504298]
+position = Vector2(520, 360)
+target_texture = ExtResource("4_sjpyf")
+target_scale = Vector2(0.1, 0.1)
+
+[node name="Player" parent="." index="5" unique_id=423217573]
+position = Vector2(277, 429)

@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://x375lex48gn5"]
+
+[ext_resource type="PackedScene" uid="uid://cfv0gr26abqro" path="res://scenes/levels/level_base.tscn" id="1_w0eqj"]
+[ext_resource type="PackedScene" uid="uid://4whyjh4b8ff6" path="res://scenes/gameplay/platform.tscn" id="2_pohdg"]
+[ext_resource type="PackedScene" uid="uid://brxhwa550vvtm" path="res://scenes/gameplay/obstacle.tscn" id="3_80sek"]
+[ext_resource type="Texture2D" uid="uid://cnne4cvadbfod" path="res://assets/sprites/environment/target_08_crystal.png" id="4_pohdg"]
+
+[node name="level08" unique_id=876898989 instance=ExtResource("1_w0eqj")]
+level_number = 8
+max_shots = 3
+next_level_path = "res://scenes/levels/level_09.tscn"
+
+[node name="Platform" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="0" unique_id=1330465579 instance=ExtResource("2_pohdg")]
+position = Vector2(223, 503)
+tema = 1
+lebar_grid = 2.0
+
+[node name="Platform2" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="1" unique_id=695523843 instance=ExtResource("2_pohdg")]
+position = Vector2(388, 435)
+tema = 1
+lebar_grid = 2.0
+
+[node name="Platform3" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="2" unique_id=180268908 instance=ExtResource("2_pohdg")]
+position = Vector2(601, 413)
+tema = 1
+lebar_grid = 2.0
+
+[node name="Obstacle" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="0" unique_id=1081163029 instance=ExtResource("3_80sek")]
+position = Vector2(296, 404)
+tema = 1
+bisa_hancur = true
+
+[node name="Obstacle2" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="1" unique_id=1261777161 instance=ExtResource("3_80sek")]
+position = Vector2(523, 466)
+tema = 3
+lebar_grid = 4.0
+tinggi_grid = 12.5
+
+[node name="FallZone" parent="." index="3" unique_id=999397272]
+position = Vector2(474, 690)
+
+[node name="Target" parent="." index="4" unique_id=912504298]
+position = Vector2(603, 364)
+target_texture = ExtResource("4_pohdg")
+target_scale = Vector2(0.1, 0.1)
+
+[node name="Player" parent="." index="5" unique_id=423217573]
+position = Vector2(224, 435)

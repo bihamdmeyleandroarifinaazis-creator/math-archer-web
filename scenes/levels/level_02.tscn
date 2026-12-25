@@ -14,30 +14,37 @@ position = Vector2(160, 320)
 
 [node name="Platform2" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="1" unique_id=787050884 instance=ExtResource("2_3acmf")]
 position = Vector2(521, 367)
+tema = 2
 lebar_grid = 2.0
 
 [node name="Platform5" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="2" unique_id=1617641471 instance=ExtResource("2_3acmf")]
 position = Vector2(480, 400)
+tema = 2
 lebar_grid = 2.0
 
 [node name="Platform6" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="3" unique_id=998986008 instance=ExtResource("2_3acmf")]
 position = Vector2(440, 320)
+tema = 2
 lebar_grid = 2.0
 
 [node name="Platform7" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="4" unique_id=848723212 instance=ExtResource("2_3acmf")]
-position = Vector2(720, 400)
+position = Vector2(711, 397)
+tema = 2
 lebar_grid = 2.0
 
 [node name="Platform8" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="5" unique_id=1463482373 instance=ExtResource("2_3acmf")]
-position = Vector2(760, 360)
+position = Vector2(755, 368)
+tema = 2
 lebar_grid = 2.0
 
 [node name="Platform9" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="6" unique_id=31356486 instance=ExtResource("2_3acmf")]
-position = Vector2(760, 320)
+position = Vector2(780, 339)
+tema = 2
 lebar_grid = 2.0
 
 [node name="Platform4" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="7" unique_id=501895812 instance=ExtResource("2_3acmf")]
 position = Vector2(680, 368)
+tema = 2
 lebar_grid = 2.0
 
 [node name="Platform3" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="8" unique_id=1393784156 instance=ExtResource("2_3acmf")]
@@ -53,10 +60,12 @@ position = Vector2(600, 600)
 lebar_grid = 2.0
 
 [node name="Obstacle" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="0" unique_id=1081163029 instance=ExtResource("3_3acmf")]
-position = Vector2(520, 240)
+position = Vector2(521, 237)
+tema = 2
 
 [node name="Obstacle2" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="1" unique_id=268527670 instance=ExtResource("3_3acmf")]
-position = Vector2(680, 240)
+position = Vector2(680, 237)
+tema = 2
 
 [node name="FallZone" parent="." index="3" unique_id=999397272]
 position = Vector2(526, 689)

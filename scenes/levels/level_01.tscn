@@ -13,12 +13,14 @@ position = Vector2(640, 560)
 
 [node name="Platform3" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="1" unique_id=2126266043 instance=ExtResource("2_uvc87")]
 position = Vector2(440, 520)
+lebar_grid = 2.5
 
 [node name="Platform4" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="2" unique_id=164313131 instance=ExtResource("2_uvc87")]
 position = Vector2(280, 440)
 
 [node name="Platform5" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="3" unique_id=1677871714 instance=ExtResource("2_uvc87")]
 position = Vector2(160, 320)
+lebar_grid = 2.5
 
 [node name="Platform7" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="4" unique_id=2038825627 instance=ExtResource("2_uvc87")]
 position = Vector2(643, 343)

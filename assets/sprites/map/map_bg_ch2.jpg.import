@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7yljskkoejvq"
-path="res://.godot/imported/Gemini_Generated_Image_7a1dd6a256025440 (7).png-027ab951fcd90b5d6c8264c94437d1ef.ctex"
+uid="uid://cyxm1by11p05d"
+path="res://.godot/imported/map_bg_ch2.jpg-429efa04126d44a6d8a65121c4882fad.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/Gemini_Generated_Image_7a1dd6a256025440 (7).png"
-dest_files=["res://.godot/imported/Gemini_Generated_Image_7a1dd6a256025440 (7).png-027ab951fcd90b5d6c8264c94437d1ef.ctex"]
+source_file="res://assets/sprites/map/map_bg_ch2.jpg"
+dest_files=["res://.godot/imported/map_bg_ch2.jpg-429efa04126d44a6d8a65121c4882fad.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c78pb64aw2rnj"
-path="res://.godot/imported/archer_normal.png-44312539f116605b1f909fe4aae0e229.ctex"
+uid="uid://ctot4m0mrywdo"
+path="res://.godot/imported/Gemini_Generated_Image_83c0bc71ec1dff35 (4).png-b991022456aa62cfc74690cbc5b135a5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ui/archer_normal.png"
-dest_files=["res://.godot/imported/archer_normal.png-44312539f116605b1f909fe4aae0e229.ctex"]
+source_file="res://assets/sprites/environment/Gemini_Generated_Image_83c0bc71ec1dff35 (4).png"
+dest_files=["res://.godot/imported/Gemini_Generated_Image_83c0bc71ec1dff35 (4).png-b991022456aa62cfc74690cbc5b135a5.ctex"]
 
 [params]
 

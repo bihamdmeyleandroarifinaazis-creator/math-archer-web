@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://4whyjh4b8ff6"]
 
 [ext_resource type="Script" uid="uid://bio2iglm83d1j" path="res://scenes/gameplay/platform.gd" id="1_fdage"]
-[ext_resource type="Texture2D" uid="uid://bcokfnfu20m6a" path="res://assets/sprites/environment/pijakan.png" id="1_ku4vl"]
+[ext_resource type="Texture2D" uid="uid://cqsvh7tcae8df" path="res://assets/sprites/environment/Gemini_Generated_Image_83c0bc71ec1dff35.png" id="2_8ctyf"]
+[ext_resource type="Texture2D" uid="uid://bnsh7fjk2t3d0" path="res://assets/sprites/environment/Gemini_Generated_Image_83c0bc71ec1dff35 (1).png" id="3_phpd5"]
+[ext_resource type="Texture2D" uid="uid://bh0takkxcxki2" path="res://assets/sprites/environment/Gemini_Generated_Image_83c0bc71ec1dff35 (2).png" id="4_yminm"]
+[ext_resource type="Texture2D" uid="uid://7g5c7ccdlryj" path="res://assets/sprites/environment/Gemini_Generated_Image_83c0bc71ec1dff35 (3).png" id="5_cuhgf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fdage"]
 resource_local_to_scene = true
@@ -10,15 +13,24 @@ size = Vector2(156, 30)
 [node name="Platform" type="StaticBody2D" unique_id=1330465579]
 script = ExtResource("1_fdage")
 satu_arah = false
+tex_kayu_rumput = ExtResource("2_8ctyf")
+tex_akar_kuno = ExtResource("3_phpd5")
+tex_batu_lumut = ExtResource("4_yminm")
+tex_tebing_gelap = ExtResource("5_cuhgf")
 
 [node name="Visual" type="NinePatchRect" parent="." unique_id=279901912]
-offset_left = -80.0
-offset_top = -18.0
-offset_right = 80.0
-offset_bottom = 18.0
-texture = ExtResource("1_ku4vl")
-region_rect = Rect2(80, 304, 3937, 449)
-axis_stretch_horizontal = 2
+texture_repeat = 2
+offset_left = -535.55554
+offset_top = -120.5
+offset_right = 535.55554
+offset_bottom = 120.5
+scale = Vector2(0.1493776, 0.1493776)
+pivot_offset = Vector2(535.55554, 120.5)
+texture = ExtResource("2_8ctyf")
+region_rect = Rect2(120, 136, 1809, 241)
+patch_margin_left = 126
+patch_margin_right = 126
+axis_stretch_horizontal = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1502763744]
 position = Vector2(0, 1)

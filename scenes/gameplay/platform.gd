@@ -3,6 +3,25 @@ extends StaticBody2D
 
 const GRID_SIZE: float = 40.0
 
+enum TemaPlatform {
+	KAYU_RUMPUT,
+	AKAR_KUNO,
+	BATU_LUMUT,
+	TEBING_GELAP
+}
+
+@export var aktif_di_level: bool = true:
+	set(value):
+		aktif_di_level = value
+		if is_node_ready():
+			_apply_status_aktif()
+
+@export var tema: TemaPlatform = TemaPlatform.KAYU_RUMPUT:
+	set(value):
+		tema = value
+		if is_node_ready():
+			_update_ukuran()
+
 @export_range(1.0, 22.0, 0.5) var lebar_grid: float = 4.0:
 	set(value):
 		lebar_grid = value
@@ -40,19 +59,65 @@ const GRID_SIZE: float = 40.0
 		if is_node_ready():
 			_update_ukuran()
 
+@export_group("Aset Tekstur Tema (Isi Sekali di platform.tscn)")
+@export var tex_kayu_rumput: Texture2D:
+	set(value):
+		tex_kayu_rumput = value
+		if is_node_ready():
+			_update_ukuran()
+
+@export var tex_akar_kuno: Texture2D:
+	set(value):
+		tex_akar_kuno = value
+		if is_node_ready():
+			_update_ukuran()
+
+@export var tex_batu_lumut: Texture2D:
+	set(value):
+		tex_batu_lumut = value
+		if is_node_ready():
+			_update_ukuran()
+
+@export var tex_tebing_gelap: Texture2D:
+	set(value):
+		tex_tebing_gelap = value
+		if is_node_ready():
+			_update_ukuran()
+
 @onready var visual: NinePatchRect = $Visual
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 
+var _posisi_awal_visual: Vector2 = Vector2.ZERO
 var _cached_tex: Texture2D = null
 var _cached_rect: Rect2 = Rect2()
 var _shake_tween: Tween
-
 
 
 func _ready() -> void:
 	if not Engine.is_editor_hint():
 		add_to_group("platform")
 	_update_ukuran()
+	_apply_status_aktif()
+
+
+func _apply_status_aktif() -> void:
+	visible = aktif_di_level
+	if collision_shape != null:
+		collision_shape.disabled = not aktif_di_level
+	collision_layer = 1 if aktif_di_level else 0
+
+
+func _get_texture_tema() -> Texture2D:
+	match tema:
+		TemaPlatform.KAYU_RUMPUT:
+			return tex_kayu_rumput
+		TemaPlatform.AKAR_KUNO:
+			return tex_akar_kuno
+		TemaPlatform.BATU_LUMUT:
+			return tex_batu_lumut
+		TemaPlatform.TEBING_GELAP:
+			return tex_tebing_gelap
+	return null
 
 
 func _potong_margin_transparan() -> void:
@@ -63,17 +128,16 @@ func _potong_margin_transparan() -> void:
 		_cached_rect = _hitung_area_isi(visual.texture)
 	if _cached_rect.has_area():
 		visual.region_rect = _cached_rect
-		var max_mx: int = int(_cached_rect.size.x * 0.35)
-		visual.patch_margin_left = mini(visual.patch_margin_left, max_mx)
-		visual.patch_margin_right = mini(visual.patch_margin_right, max_mx)
-		visual.patch_margin_top = 0
-		visual.patch_margin_bottom = 0
 
 
 func _hitung_area_isi(tex: Texture2D) -> Rect2:
 	var img: Image = tex.get_image()
 	if img == null or img.is_empty():
 		return Rect2()
+	if img.is_compressed():
+		if img.decompress() != OK:
+			return Rect2()
+
 	var w: int = img.get_width()
 	var h: int = img.get_height()
 	var step: int = maxi(1, int(maxi(w, h) / 256.0))
@@ -81,7 +145,7 @@ func _hitung_area_isi(tex: Texture2D) -> Rect2:
 	var min_y: int = h
 	var max_x: int = -1
 	var max_y: int = -1
-	
+
 	for y in range(0, h, step):
 		for x in range(0, w, step):
 			if img.get_pixel(x, y).a > 0.15:
@@ -104,6 +168,10 @@ func _update_ukuran() -> void:
 	if visual == null or collision_shape == null:
 		return
 
+	var chosen_tex: Texture2D = _get_texture_tema()
+	if chosen_tex != null:
+		visual.texture = chosen_tex
+
 	_potong_margin_transparan()
 
 	var lebar_px: float = lebar_grid * GRID_SIZE
@@ -122,22 +190,45 @@ func _update_ukuran() -> void:
 	collision_shape.position = Vector2(0.0, (padding_atas - padding_bawah) * 0.5)
 	collision_shape.one_way_collision = satu_arah
 
-	visual.size = Vector2(lebar_px, tebal_px)
-	visual.position = Vector2(-lebar_px * 0.5, -tebal_px * 0.5)
+	# Kunci proporsi tinggi gambar lalu ulangi bagian tengah 1:1 (anti melar & anti gepeng)
+	if _cached_rect.has_area() and _cached_rect.size.y > 0.0:
+		var s: float = tebal_px / _cached_rect.size.y
+		var local_w: float = lebar_px / s
+		var local_h: float = _cached_rect.size.y
+		var cap_x: int = mini(int(_cached_rect.size.x * 0.07), int(local_w * 0.42))
+
+		visual.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+		visual.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE
+		visual.axis_stretch_vertical = NinePatchRect.AXIS_STRETCH_MODE_STRETCH
+		visual.patch_margin_left = cap_x
+		visual.patch_margin_right = cap_x
+		visual.patch_margin_top = 0
+		visual.patch_margin_bottom = 0
+
+		visual.size = Vector2(local_w, local_h)
+		visual.pivot_offset = visual.size * 0.5
+		_posisi_awal_visual = -visual.size * 0.5
+		visual.position = _posisi_awal_visual
+		visual.scale = Vector2(s, s)
+	else:
+		visual.scale = Vector2.ONE
+		visual.size = Vector2(lebar_px, tebal_px)
+		visual.pivot_offset = visual.size * 0.5
+		_posisi_awal_visual = -visual.size * 0.5
+		visual.position = _posisi_awal_visual
 
 
 func on_arrow_blocked(_arrow: Node) -> void:
-	if visual == null:
+	if not aktif_di_level or visual == null:
 		return
 
-	var base_pos := Vector2(-visual.size.x * 0.5, -visual.size.y * 0.5)
 	if _shake_tween != null and _shake_tween.is_valid():
 		_shake_tween.kill()
-	visual.position = base_pos
+	visual.position = _posisi_awal_visual
 
 	_shake_tween = create_tween()
-	_shake_tween.tween_property(visual, "position", base_pos + Vector2(-5.0, -2.0), 0.04)
-	_shake_tween.tween_property(visual, "position", base_pos + Vector2(5.0, 2.0), 0.04)
-	_shake_tween.tween_property(visual, "position", base_pos + Vector2(-3.0, 1.0), 0.04)
-	_shake_tween.tween_property(visual, "position", base_pos + Vector2(3.0, -1.0), 0.04)
-	_shake_tween.tween_property(visual, "position", base_pos, 0.04)
+	_shake_tween.tween_property(visual, "position", _posisi_awal_visual + Vector2(-5.0, -2.0), 0.04)
+	_shake_tween.tween_property(visual, "position", _posisi_awal_visual + Vector2(5.0, 2.0), 0.04)
+	_shake_tween.tween_property(visual, "position", _posisi_awal_visual + Vector2(-3.0, 1.0), 0.04)
+	_shake_tween.tween_property(visual, "position", _posisi_awal_visual + Vector2(3.0, -1.0), 0.04)
+	_shake_tween.tween_property(visual, "position", _posisi_awal_visual, 0.04)

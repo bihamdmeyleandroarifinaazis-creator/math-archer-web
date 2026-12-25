@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bjrtm3mcomtyj"]
 
 [ext_resource type="Script" uid="uid://ccaxt1whpbgkj" path="res://scenes/ui/story_dialogue_overlay.gd" id="1_6j52r"]
-[ext_resource type="Texture2D" uid="uid://c78pb64aw2rnj" path="res://assets/sprites/ui/archer_normal.png" id="2_nbdm5"]
-[ext_resource type="Texture2D" uid="uid://c7yljskkoejvq" path="res://assets/sprites/ui/Gemini_Generated_Image_7a1dd6a256025440 (7).png" id="3_olcv1"]
+[ext_resource type="Texture2D" uid="uid://c78pb64aw2rnj" path="res://assets/sprites/characters/archer_normal.png" id="2_nbdm5"]
 [ext_resource type="AudioStream" uid="uid://bv1554nraje6x" path="res://assets/audio/sfx/uiclickbutton.wav" id="4_dss8e"]
 [ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="5_a7ujx"]
 [ext_resource type="Texture2D" uid="uid://6566mmbu15vf" path="res://assets/sprites/ui/Gemini_Generated_Image_5825a94df00e6d9c.png" id="6_83tlj"]
+[ext_resource type="Texture2D" uid="uid://c5dlqux8eiydl" path="res://assets/sprites/characters/guardian_normal.png" id="6_dss8e"]
 [ext_resource type="Texture2D" uid="uid://bpflkuqkxu1f2" path="res://assets/sprites/ui/btn presss.png" id="7_8xedr"]
 [ext_resource type="Script" uid="uid://bjck07q0ud8fv" path="res://scenes/ui/button_auto_feedback.gd" id="8_olcv1"]
 
@@ -60,7 +60,7 @@ process_mode = 3
 layer = 30
 script = ExtResource("1_6j52r")
 default_left_portrait = ExtResource("2_nbdm5")
-default_right_portrait = ExtResource("3_olcv1")
+default_right_portrait = ExtResource("6_dss8e")
 click_sfx = ExtResource("4_dss8e")
 
 [node name="DimBackground" type="ColorRect" parent="." unique_id=1568666520]
@@ -96,7 +96,7 @@ offset_top = -510.0
 offset_right = -60.0
 offset_bottom = -170.0
 mouse_filter = 2
-texture = ExtResource("3_olcv1")
+texture = ExtResource("6_dss8e")
 expand_mode = 1
 stretch_mode = 5
 
