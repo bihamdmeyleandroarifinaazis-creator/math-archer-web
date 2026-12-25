@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://0rc77v56ihva"]
+
+[ext_resource type="PackedScene" uid="uid://cfv0gr26abqro" path="res://scenes/levels/level_base.tscn" id="1_ux21u"]
+[ext_resource type="PackedScene" uid="uid://4whyjh4b8ff6" path="res://scenes/gameplay/platform.tscn" id="2_rxvob"]
+[ext_resource type="PackedScene" uid="uid://brxhwa550vvtm" path="res://scenes/gameplay/obstacle.tscn" id="3_iemrb"]
+[ext_resource type="Texture2D" uid="uid://bcsx8aoa7y34n" path="res://assets/sprites/environment/target_07_lantern.png" id="4_rxvob"]
+
+[node name="level07" unique_id=876898989 instance=ExtResource("1_ux21u")]
+level_number = 7
+max_shots = 3
+next_level_path = "res://scenes/levels/level_08.tscn"
+
+[node name="Platform" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="0" unique_id=1330465579 instance=ExtResource("2_rxvob")]
+position = Vector2(303, 338)
+tema = 2
+lebar_grid = 2.0
+
+[node name="Platform4" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="1" unique_id=806813511 instance=ExtResource("2_rxvob")]
+position = Vector2(191, 416)
+tema = 2
+lebar_grid = 2.0
+
+[node name="Platform2" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="2" unique_id=456772021 instance=ExtResource("2_rxvob")]
+position = Vector2(155, 257)
+tema = 2
+lebar_grid = 2.0
+
+[node name="Platform3" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="3" unique_id=1412051619 instance=ExtResource("2_rxvob")]
+position = Vector2(263, 168)
+tema = 2
+lebar_grid = 2.0
+
+[node name="Obstacle" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="0" unique_id=1081163029 instance=ExtResource("3_iemrb")]
+position = Vector2(441, 362)
+tema = 4
+lebar_grid = 4.5
+
+[node name="Obstacle2" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="1" unique_id=179989013 instance=ExtResource("3_iemrb")]
+position = Vector2(436, 127)
+tema = 2
+lebar_grid = 2.0
+
+[node name="Obstacle3" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="2" unique_id=1527932207 instance=ExtResource("3_iemrb")]
+position = Vector2(491, 179)
+tema = 2
+tinggi_grid = 3.5
+
+[node name="Obstacle4" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="3" unique_id=1723749251 instance=ExtResource("3_iemrb")]
+position = Vector2(386, 200)
+tema = 2
+tinggi_grid = 2.5
+
+[node name="FallZone" parent="." index="3" unique_id=999397272]
+position = Vector2(485, 687)
+
+[node name="Target" parent="." index="4" unique_id=912504298]
+position = Vector2(522, 359)
+target_texture = ExtResource("4_rxvob")
+target_scale = Vector2(0.1, 0.1)
+
+[node name="Player" parent="." index="5" unique_id=423217573]
+position = Vector2(263, 103)

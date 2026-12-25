@@ -7,28 +7,35 @@
 
 [node name="level05" unique_id=876898989 instance=ExtResource("1_jejc5")]
 level_number = 5
+next_level_path = "res://scenes/levels/level_06.tscn"
 
 [node name="Platform" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="0" unique_id=1330465579 instance=ExtResource("2_pe0ra")]
 position = Vector2(120, 280)
+tema = 2
 
 [node name="Platform2" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="1" unique_id=1616821261 instance=ExtResource("2_pe0ra")]
 position = Vector2(160, 440)
+tema = 2
 lebar_grid = 8.0
 
 [node name="Platform4" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="2" unique_id=1445308980 instance=ExtResource("2_pe0ra")]
 position = Vector2(440, 400)
+tema = 2
 lebar_grid = 2.0
 
 [node name="Obstacle" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="0" unique_id=1081163029 instance=ExtResource("3_hqfam")]
 position = Vector2(520, 560)
+tema = 2
 tinggi_grid = 14.0
 
 [node name="Obstacle2" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="1" unique_id=101387685 instance=ExtResource("3_hqfam")]
 position = Vector2(560, 480)
+tema = 2
 tinggi_grid = 14.0
 
 [node name="Obstacle6" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="2" unique_id=387821605 instance=ExtResource("3_hqfam")]
 position = Vector2(600, 640)
+tema = 2
 tinggi_grid = 14.0
 
 [node name="FallZone" parent="." index="3" unique_id=999397272]

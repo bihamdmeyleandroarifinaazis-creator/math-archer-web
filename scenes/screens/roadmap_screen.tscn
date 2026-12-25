@@ -3,7 +3,7 @@
 [ext_resource type="FontFile" uid="uid://bmsxnbokdqbc8" path="res://assets/fonts/Skranji-Regular.ttf" id="1_gmukd"]
 [ext_resource type="PackedScene" uid="uid://nsws8lctyn2m" path="res://scenes/ui/quest_panel_overlay.tscn" id="1_j33bm"]
 [ext_resource type="Script" uid="uid://cve10utq6t3pg" path="res://scenes/screens/roadmap_screen.gd" id="2_87o4h"]
-[ext_resource type="Texture2D" uid="uid://bvvqodfvmdbsu" path="res://assets/sprites/ui/Gemini_Generated_Image_3b01d01d965a15ad.jpeg" id="2_n7g88"]
+[ext_resource type="Texture2D" uid="uid://bvvqodfvmdbsu" path="res://assets/sprites/map/map_bg_ch1.jpg" id="2_n7g88"]
 [ext_resource type="Texture2D" uid="uid://cfw233w0fnt3g" path="res://assets/sprites/ui/Gemini_Generated_Image_7a1dd6a256025440 (5).png" id="3_87o4h"]
 [ext_resource type="PackedScene" uid="uid://bjrtm3mcomtyj" path="res://scenes/ui/story_dialogue_overlay.tscn" id="3_af22q"]
 [ext_resource type="Texture2D" uid="uid://c34cu8dcp07kj" path="res://assets/sprites/ui/Gemini_Generated_Image_7a1dd6a256025440.png" id="3_tsqid"]
@@ -101,7 +101,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_af22q")
 script = ExtResource("2_87o4h")
-unlock_all_for_test = true
 pin_unlocked_tex = ExtResource("3_tsqid")
 pin_completed_tex = ExtResource("4_j6vl5")
 pin_locked_tex = ExtResource("5_oxnw1")
@@ -341,11 +340,9 @@ text = "BAB BERIKUTNYA >"
 
 [node name="QuestPanelOverlay" parent="." unique_id=111671707 instance=ExtResource("1_j33bm")]
 unique_name_in_owner = true
-visible = false
 
 [node name="StoryDialogueOverlay" parent="." unique_id=1306861288 instance=ExtResource("3_af22q")]
 unique_name_in_owner = true
-visible = false
 
 [node name="ButtonAutoFeedback" type="Node" parent="." unique_id=1845023513]
 script = ExtResource("15_rd8fg")

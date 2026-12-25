@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b1gai1ud4u554"]
+
+[ext_resource type="PackedScene" uid="uid://cfv0gr26abqro" path="res://scenes/levels/level_base.tscn" id="1_ljrt2"]
+[ext_resource type="PackedScene" uid="uid://4whyjh4b8ff6" path="res://scenes/gameplay/platform.tscn" id="2_bpgow"]
+[ext_resource type="PackedScene" uid="uid://brxhwa550vvtm" path="res://scenes/gameplay/obstacle.tscn" id="3_gw5sx"]
+[ext_resource type="Texture2D" uid="uid://biipnero3vi5" path="res://assets/sprites/environment/target_10_core.png" id="4_bpgow"]
+
+[node name="level10" unique_id=876898989 instance=ExtResource("1_ljrt2")]
+level_number = 10
+
+[node name="Platform" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="0" unique_id=1330465579 instance=ExtResource("2_bpgow")]
+position = Vector2(720, 560)
+lebar_grid = 2.5
+
+[node name="Platform2" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="1" unique_id=399872088 instance=ExtResource("2_bpgow")]
+position = Vector2(760, 440)
+lebar_grid = 2.5
+
+[node name="Platform3" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="2" unique_id=1061801735 instance=ExtResource("2_bpgow")]
+position = Vector2(680, 320)
+lebar_grid = 2.5
+
+[node name="Platform4" parent="Platforms" parent_id_path=PackedInt32Array(474007437) index="3" unique_id=1557755924 instance=ExtResource("2_bpgow")]
+position = Vector2(640, 240)
+lebar_grid = 2.5
+
+[node name="Obstacle" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="0" unique_id=1081163029 instance=ExtResource("3_gw5sx")]
+position = Vector2(440, 360)
+tema = 1
+tinggi_grid = 14.0
+bisa_hancur = true
+
+[node name="Obstacle2" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="1" unique_id=1972238006 instance=ExtResource("3_gw5sx")]
+position = Vector2(320, 520)
+
+[node name="Obstacle4" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="2" unique_id=918857518 instance=ExtResource("3_gw5sx")]
+position = Vector2(560, 520)
+
+[node name="Obstacle3" parent="Obstacles" parent_id_path=PackedInt32Array(1837152141) index="3" unique_id=750374980 instance=ExtResource("3_gw5sx")]
+position = Vector2(440, 280)
+tema = 4
+lebar_grid = 8.0
+tinggi_grid = 11.0
+
+[node name="FallZone" parent="." index="3" unique_id=999397272]
+position = Vector2(444, 688)
+
+[node name="Target" parent="." index="4" unique_id=912504298]
+position = Vector2(280, 200)
+target_texture = ExtResource("4_bpgow")
+target_scale = Vector2(0.1, 0.1)
+
+[node name="Player" parent="." index="5" unique_id=423217573]
+position = Vector2(680, 520)

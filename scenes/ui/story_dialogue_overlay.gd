@@ -53,13 +53,44 @@ func play_dialogue(lines: Array) -> void:
 
 	_lines = lines
 	_index = 0
-	left_portrait.texture = default_left_portrait
-	right_portrait.texture = default_right_portrait
-	left_portrait.visible = default_left_portrait != null
-	right_portrait.visible = default_right_portrait != null
+
+	var fallback_left := _resolve_portrait_texture("res://assets/sprites/characters/archer_normal.png", default_left_portrait)
+	var fallback_right := _resolve_portrait_texture("res://assets/sprites/characters/guardian_normal.png", default_right_portrait)
+
+	left_portrait.texture = default_left_portrait if default_left_portrait != null else fallback_left
+	right_portrait.texture = default_right_portrait if default_right_portrait != null else fallback_right
+	left_portrait.visible = left_portrait.texture != null
+	right_portrait.visible = right_portrait.texture != null
+	left_portrait.self_modulate = Color.WHITE
+	right_portrait.self_modulate = Color.WHITE
 
 	visible = true
+	call_deferred("_ensure_right_portrait_on_screen")
 	_show_current_line()
+
+
+func _ensure_right_portrait_on_screen() -> void:
+	if right_portrait == null or left_portrait == null:
+		return
+	var vp := get_viewport()
+	if vp == null:
+		return
+	var vp_size: Vector2 = vp.get_visible_rect().size
+	var r_rect: Rect2 = right_portrait.get_global_rect()
+	var keluar_layar: bool = (
+		r_rect.size.x < 20.0
+		or r_rect.size.y < 20.0
+		or r_rect.position.x >= vp_size.x - 10.0
+		or r_rect.end.x <= 10.0
+		or r_rect.position.y >= vp_size.y - 10.0
+		or r_rect.end.y <= 10.0
+	)
+	if keluar_layar:
+		var l_rect: Rect2 = left_portrait.get_global_rect()
+		if l_rect.size.x >= 20.0 and l_rect.size.y >= 20.0:
+			right_portrait.set_anchors_preset(Control.PRESET_TOP_LEFT)
+			right_portrait.size = l_rect.size
+			right_portrait.global_position = Vector2(vp_size.x - l_rect.position.x - l_rect.size.x, l_rect.position.y)
 
 
 func _show_current_line() -> void:
@@ -104,15 +135,28 @@ func _schedule_auto_next(token: int) -> void:
 		_advance()
 
 
-func _update_portraits(side: String, portrait_path: String) -> void:
-	var loaded_tex: Texture2D = null
-	if not portrait_path.is_empty() and ResourceLoader.exists(portrait_path):
-		loaded_tex = load(portrait_path) as Texture2D
+func _resolve_portrait_texture(portrait_path: String, fallback_tex: Texture2D) -> Texture2D:
+	if not portrait_path.is_empty():
+		if ResourceLoader.exists(portrait_path):
+			return load(portrait_path) as Texture2D
 
+		var file_name: String = portrait_path.get_file()
+		for path in [
+			"res://assets/sprites/characters/" + file_name,
+			"res://assets/sprites/" + file_name
+		]:
+			if ResourceLoader.exists(path):
+				return load(path) as Texture2D
+
+	return fallback_tex
+
+
+func _update_portraits(side: String, portrait_path: String) -> void:
 	var active_color := Color.WHITE
 	var dim_color := Color(0.55, 0.55, 0.55, 0.92)
 
 	if side == "left":
+		var loaded_tex := _resolve_portrait_texture(portrait_path, left_portrait.texture)
 		if loaded_tex != null:
 			left_portrait.texture = loaded_tex
 		left_portrait.visible = left_portrait.texture != null
@@ -120,6 +164,7 @@ func _update_portraits(side: String, portrait_path: String) -> void:
 		right_portrait.modulate = dim_color
 		_bounce_portrait(left_portrait)
 	elif side == "right":
+		var loaded_tex := _resolve_portrait_texture(portrait_path, right_portrait.texture)
 		if loaded_tex != null:
 			right_portrait.texture = loaded_tex
 		right_portrait.visible = right_portrait.texture != null
