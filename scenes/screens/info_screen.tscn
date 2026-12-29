@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://fg1htwmdp7rh"]
+
+[ext_resource type="AudioStream" uid="uid://bv1554nraje6x" path="res://assets/audio/sfx/uiclickbutton.wav" id="1_ptldn"]
+[ext_resource type="Script" uid="uid://betrulgw8c8ah" path="res://scenes/screens/info_screen.gd" id="1_v7ijo"]
+[ext_resource type="Texture2D" uid="uid://bxrl4nswd348g" path="res://assets/sprites/ui/charright.png" id="2_gw1oy"]
+[ext_resource type="Texture2D" uid="uid://bg7x43vt2pqo2" path="res://assets/sprites/ui/charleft.png" id="3_4doi7"]
+[ext_resource type="Texture2D" uid="uid://cu7nnp6cp5hro" path="res://assets/sprites/ui/agungterbang.png" id="4_ba6xh"]
+[ext_resource type="Texture2D" uid="uid://calnxdphps78n" path="res://assets/sprites/ui/btn key normal.png" id="5_udeb7"]
+
+[node name="InfoScreen" type="Control" unique_id=898440401]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v7ijo")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1658353323]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CharactersLayer" type="Control" parent="." unique_id=725294188]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CharLeft" type="TextureRect" parent="CharactersLayer" unique_id=335948151]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 457.0
+offset_right = 176.0
+offset_bottom = 670.0
+texture = ExtResource("2_gw1oy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CharRight" type="TextureRect" parent="CharactersLayer" unique_id=314184183]
+layout_mode = 0
+offset_left = 1018.0
+offset_top = 448.0
+offset_right = 1211.0
+offset_bottom = 690.0
+texture = ExtResource("3_4doi7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CharCenter" type="TextureRect" parent="CharactersLayer" unique_id=1984812208]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 48.0
+offset_right = 224.0
+offset_bottom = 284.0
+texture = ExtResource("4_ba6xh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClipArea" type="Control" parent="." unique_id=1010762713]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CreditsText" type="RichTextLabel" parent="ClipArea" unique_id=39585258]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="BackButton" type="TextureButton" parent="." unique_id=762932294]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -188.0
+offset_top = 12.0
+offset_right = -28.0
+offset_bottom = 104.0
+grow_horizontal = 0
+texture_normal = ExtResource("5_udeb7")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="BackButton" unique_id=1054310652]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 38.0
+offset_top = 27.0
+offset_right = -38.0
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "KEMBALI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=684049880]
+stream = ExtResource("1_ptldn")
+bus = &"SFX"

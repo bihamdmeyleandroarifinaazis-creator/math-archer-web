@@ -1,5 +1,6 @@
 extends Control
 
+@export_file("*.tscn") var info_scene_path: String = "res://scenes/screens/info_screen.tscn"
 @export_file("*.tscn") var roadmap_scene_path: String = "res://scenes/screens/roadmap_screen.tscn"
 @export_file("*.tscn") var library_scene_path: String = "res://scenes/screens/library_screen.tscn"
 @export_file("*.tscn") var settings_scene_path: String = "res://scenes/screens/settings_menu.tscn"
@@ -7,6 +8,7 @@ extends Control
 @onready var play_button: TextureButton = $PlayButton
 @onready var library_button: TextureButton = $LibraryButton
 @onready var settings_button: TextureButton = $SettingsButton
+@onready var info_button: TextureButton = $InfoButton
 @onready var click_sound: AudioStreamPlayer = $ClickSound
 
 var _button_tweens: Dictionary = {}
@@ -18,6 +20,7 @@ func _ready() -> void:
 		play_button,
 		library_button,
 		settings_button,
+		info_button,
 	]
 	for btn in buttons:
 		_set_center_pivot(btn)
@@ -29,6 +32,8 @@ func _ready() -> void:
 	play_button.pressed.connect(_on_btn_play_pressed)
 	library_button.pressed.connect(_on_library_button_pressed)
 	settings_button.pressed.connect(_on_settings_button_pressed)
+	info_button.pressed.connect(_on_info_button_pressed)
+
 
 	# Mulai muat World Map diam-diam di background sejak Main Menu tampil
 	if ResourceLoader.exists(roadmap_scene_path):
@@ -77,6 +82,10 @@ func _on_library_button_pressed() -> void:
 
 func _on_settings_button_pressed() -> void:
 	_change_scene_with_click(settings_scene_path, "Settings")
+	
+func _on_info_button_pressed() -> void:
+	_change_scene_with_click(info_scene_path, "Info")
+
 
 
 func _change_scene_with_click(target_path: String, scene_label: String) -> void:
