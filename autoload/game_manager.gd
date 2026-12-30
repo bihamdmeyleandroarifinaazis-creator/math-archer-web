@@ -13,11 +13,14 @@ const LEVELS_DATA_PATH: String = "res://data/levels.json"
 var current_state: GameState = GameState.MENU
 var current_level: int = 1
 var max_unlocked_level: int = 1
-var total_levels: int = 3
+var total_levels: int = 10
 var levels_data: Array = []
+
+var _web_audio_unlocked: bool = false
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	max_unlocked_level = SaveSystem.get_max_unlocked_level()
 	_load_levels_metadata()
 
@@ -27,33 +30,107 @@ func _ready() -> void:
 	EventBus.next_level_requested.connect(load_next_level)
 
 
+func _input(event: InputEvent) -> void:
+	if _web_audio_unlocked or not OS.has_feature("web"):
+		return
+
+	var ada_sentuhan: bool = (
+		(event is InputEventScreenTouch and event.pressed)
+		or (event is InputEventMouseButton and event.pressed)
+		or (event is InputEventKey and event.pressed)
+	)
+	if not ada_sentuhan:
+		return
+
+	_web_audio_unlocked = true
+	_bangunkan_audio_web()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F11:
+		toggle_fullscreen()
+
+
+func toggle_fullscreen() -> void:
+	var mode := DisplayServer.window_get_mode()
+	if mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+
+
+func _bangunkan_audio_web() -> void:
+	# Tunggu sebentar agar browser selesai membuka izin AudioContext dari sentuhan pertama
+	await get_tree().create_timer(0.12).timeout
+	if not is_inside_tree():
+		return
+
+	AudioServer.set_bus_mute(0, false)
+	var players: Array[AudioStreamPlayer] = []
+	_cari_audio_player(get_tree().root, players)
+
+	for p in players:
+		if p.stream == null:
+			continue
+		var nama: String = p.name.to_lower()
+		var durasi: float = p.stream.get_length()
+		var adalah_bgm: bool = (
+			p.autoplay
+			or durasi > 5.0
+			or "bgm" in nama
+			or "music" in nama
+			or "musik" in nama
+			or "lagu" in nama
+		)
+		if not adalah_bgm:
+			continue
+
+		if p.playing:
+			var pos: float = p.get_playback_position()
+			p.stop()
+			p.play(pos if pos > 0.1 else 0.0)
+		else:
+			p.play()
+
+
+func _cari_audio_player(node: Node, hasil: Array[AudioStreamPlayer]) -> void:
+	if node is AudioStreamPlayer:
+		hasil.append(node)
+	for child in node.get_children():
+		_cari_audio_player(child, hasil)
+
+
 func _load_levels_metadata() -> void:
 	if FileAccess.file_exists(LEVELS_DATA_PATH):
 		var file := FileAccess.open(LEVELS_DATA_PATH, FileAccess.READ)
 		if file != null:
 			var parsed: Variant = JSON.parse_string(file.get_as_text())
 			file.close()
-			if parsed is Array and not parsed.is_empty():
+			if parsed is Dictionary and parsed.has("levels") and parsed["levels"] is Array:
+				levels_data = parsed["levels"]
+				total_levels = levels_data.size()
+				return
+			elif parsed is Array and not parsed.is_empty():
 				levels_data = parsed
 				total_levels = levels_data.size()
 				return
 
-	# Data cadangan awal sebelum file data/levels.json selesai disusun
+	# Data cadangan jika data/levels.json gagal dibaca
 	levels_data = [
 		{
-			"level": 1,
+			"id": 1,
 			"title": "Soal 1",
 			"question": "Tembak target dengan persamaan garis horizontal yang tepat!",
 			"scene_path": "res://scenes/levels/level_01.tscn",
 		},
 		{
-			"level": 2,
+			"id": 2,
 			"title": "Soal 2",
 			"question": "Bidik target dari bawah dengan persamaan garis miring!",
 			"scene_path": "res://scenes/levels/level_02.tscn",
 		},
 		{
-			"level": 3,
+			"id": 3,
 			"title": "Soal 3",
 			"question": "Naiki platform untuk melewati rintangan lalu tembak target!",
 			"scene_path": "res://scenes/levels/level_03.tscn",
@@ -69,10 +146,12 @@ func set_state(new_state: GameState) -> void:
 
 func get_level_data(level_number: int) -> Dictionary:
 	for item in levels_data:
-		if item is Dictionary and int(item.get("level", -1)) == level_number:
-			return item
+		if item is Dictionary:
+			var item_id: int = int(item.get("id", item.get("level", -1)))
+			if item_id == level_number:
+				return item
 	return {
-		"level": level_number,
+		"id": level_number,
 		"title": "Soal %d" % level_number,
 		"question": "Selesaikan persamaan untuk mengenai target!",
 		"scene_path": "res://scenes/levels/level_%02d.tscn" % level_number,
