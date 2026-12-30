@@ -42,7 +42,7 @@ position = Vector2(474, 690)
 [node name="Target" parent="." index="4" unique_id=912504298]
 position = Vector2(603, 364)
 target_texture = ExtResource("4_pohdg")
-target_scale = Vector2(0.1, 0.1)
+target_scale = Vector2(0.2, 0.2)
 
 [node name="Player" parent="." index="5" unique_id=423217573]
 position = Vector2(224, 435)

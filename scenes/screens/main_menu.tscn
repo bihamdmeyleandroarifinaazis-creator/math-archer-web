@@ -2,14 +2,25 @@
 
 [ext_resource type="Texture2D" uid="uid://bf3nu8osvnt4r" path="res://assets/sprites/ui/home.png" id="1_dxijm"]
 [ext_resource type="Script" uid="uid://cn58fxichubxl" path="res://scenes/screens/main_menu.gd" id="1_kacuo"]
+[ext_resource type="Texture2D" uid="uid://bna5117ojo35m" path="res://assets/sprites/ui/Gemini_Generated_Image_822107d73b306cb5.png" id="3_31k40"]
 [ext_resource type="Texture2D" uid="uid://6s5ufcpxmkuh" path="res://assets/sprites/environment/halangan.png" id="3_e21yp"]
 [ext_resource type="Texture2D" uid="uid://dhgyj8jgbfpk2" path="res://assets/sprites/ui/Gemini_Generated_Image_8b44e66ccd2c4efc.png" id="4_vp5vp"]
 [ext_resource type="Texture2D" uid="uid://buaf4famlwt7j" path="res://assets/sprites/ui/Gemini_Generated_Image_8b44e66ccd2c4efc (1).png" id="5_gqnmn"]
 [ext_resource type="Texture2D" uid="uid://pk2l6kw13l3i" path="res://assets/sprites/ui/Gemini_Generated_Image_8b44e66ccd2c4efc (2).png" id="6_31k40"]
 [ext_resource type="AudioStream" uid="uid://bv1554nraje6x" path="res://assets/audio/sfx/uiclickbutton.wav" id="6_kr80i"]
 [ext_resource type="Texture2D" uid="uid://ckajefybcal3t" path="res://assets/sprites/ui/buttoninfo.png" id="7_vp5vp"]
+[ext_resource type="Texture2D" uid="uid://bs4avujshmu28" path="res://assets/sprites/ui/Gemini_Generated_Image_8f8fc8c2a000a671.png" id="9_gqnmn"]
 
-[node name="main_menu" type="Control" unique_id=2097467285]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8ffk3"]
+texture = ExtResource("9_gqnmn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4iv2k"]
+texture = ExtResource("9_gqnmn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kdsux"]
+texture = ExtResource("9_gqnmn")
+
+[node name="main_menu" type="Control" unique_id=2097467285 node_paths=PackedStringArray("fullscreen_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,6 +32,9 @@ offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_kacuo")
+fullscreen_button = NodePath("FullscreenButton")
+icon_fullscreen = ExtResource("9_gqnmn")
+icon_exit_fullscreen = ExtResource("3_31k40")
 
 [node name="home_png" type="TextureRect" parent="." unique_id=1706917424]
 layout_mode = 1
@@ -81,10 +95,10 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -151.0
-offset_top = 14.0
-offset_right = -16.0
-offset_bottom = 133.0
+offset_left = -127.0
+offset_top = 22.0
+offset_right = -25.0
+offset_bottom = 105.0
 grow_horizontal = 0
 texture_normal = ExtResource("7_vp5vp")
 ignore_texture_size = true
@@ -93,3 +107,14 @@ stretch_mode = 5
 [node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1340220092]
 stream = ExtResource("6_kr80i")
 bus = &"SFX"
+
+[node name="FullscreenButton" type="Button" parent="." unique_id=1620196142]
+layout_mode = 0
+offset_left = 1050.0
+offset_top = 7.0
+offset_right = 1160.0
+offset_bottom = 123.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_8ffk3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4iv2k")
+theme_override_styles/hover = SubResource("StyleBoxTexture_kdsux")
+expand_icon = true

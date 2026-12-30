@@ -56,7 +56,7 @@ position = Vector2(485, 687)
 [node name="Target" parent="." index="4" unique_id=912504298]
 position = Vector2(522, 359)
 target_texture = ExtResource("4_rxvob")
-target_scale = Vector2(0.1, 0.1)
+target_scale = Vector2(0.2, 0.2)
 
 [node name="Player" parent="." index="5" unique_id=423217573]
 position = Vector2(263, 103)

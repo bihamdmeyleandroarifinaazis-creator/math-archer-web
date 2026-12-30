@@ -13,11 +13,13 @@ config_version=5
 config/name="math-archer-mediapembelajaran"
 run/main_scene="uid://c7hvj6xgs1eiy"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+boot_splash/image="uid://dfbefthrww3eq"
+config/icon="uid://bm2nf707hynrk"
 
 [audio]
 
 buses/default_bus_layout="uid://dc2q1vc60xf5"
+general/default_playback_type=1
 
 [autoload]
 
